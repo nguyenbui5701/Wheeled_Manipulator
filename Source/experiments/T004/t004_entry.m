@@ -33,7 +33,8 @@ try
  end
  if startsWith(cluster,'Q6')
   assert(~isempty(g3Path)&&~isempty(g3SHA),'T004:G3','Separate pinned SA G3 disposition required');
-  g=t004_io('hash',g3Path); assert(strcmp(g.sha256,g3SHA)); rec.g3_disposition=g;
+  g=t004_io('hash',g3Path); assert(strcmp(g.sha256,g3SHA)); gd=jsondecode(fileread(g3Path));
+  assert(isfield(gd,'allow_T004_Q6')&&isequal(gd.allow_T004_Q6,true)&&strcmp(gd.head,head),'T004:G3','Explicit SA Q6 disposition required'); rec.g3_disposition=g;
  end
  att=input(sprintf('Confirm unused %s, no competing heavy MATLAB session: type T004_UNUSED_CONFIRMED: ',cluster),'s');
  assert(strcmp(att,'T004_UNUSED_CONFIRMED'),'T004:Attestation','Admission not confirmed'); rec.attestation=att;
@@ -51,14 +52,14 @@ if ready
   assert(java.io.File(marker).createNewFile(),'T004:Consumed','Authorization consumed');
   rec.consumed=true; rec.status='STARTED'; t004_io('json',fullfile(out,'STARTED.json'),rec);
   diary(fullfile(out,'runtime.log')); diary on; lastwarn('');
-  rec.function_called=true;
+  rec.function_called=true; t004_io('json',fullfile(out,'invocation_started.json'),rec);
   if any(strcmp(cluster,{'Q1','Q2','Q3'}))
    body=t004_fixtures(cluster,out,manifest);
    if strcmp(body.status,'FIXTURES_RECORDED_PENDING_SA'), rec.status='RECORDED_PENDING_SA'; else, rec.status='FIXTURE_HOLD'; end
    rec.fixture_count=body.count;
   else
    body=t004_run_case(out,cluster,spec.mode,spec.T,token);
-   if strcmp(body.status,'FULL_HORIZON_RECORDED_PENDING_SA'), rec.status='RECORDED_PENDING_SA'; else, rec.status='SIMULATION_HOLD'; end
+   if strcmp(body.status,'FULL_HORIZON_RECORDED_PENDING_SA')&&strcmp(body.derived_status,'RECORDED_PENDING_SA'), rec.status='RECORDED_PENDING_SA'; elseif strcmp(body.status,'FULL_HORIZON_RECORDED_PENDING_SA'), rec.status='DERIVED_HOLD'; else, rec.status='SIMULATION_HOLD'; end
   end
   rec.function_returned=true; rec.body_status=body.status;
   t004_io('json',fullfile(out,'body_terminal.json'),body);
@@ -67,7 +68,7 @@ if ready
  end
  try
   after=sourceCheck(repo,head,sm); t004_io('json',fullfile(out,'source_post.json'),after);
-  rec.handles_after=sort(fopen('all')); rec.integrity=isequal(source,after)&&isequal(rec.handles_before,rec.handles_after);
+  rec.handles_after=sort(fopen('all')); rec.integrity=isequal(source,after)&&isequal(rec.handles_before,rec.handles_after)&&isequal(rec.source_manifest,t004_io('hash',rec.source_manifest.path))&&isequal(rec.fixture_manifest,t004_io('hash',rec.fixture_manifest.path));
   assert(rec.integrity,'T004:Integrity','Source or file ownership changed');
   [~,mem]=memory; rec.available_ram_post=mem.PhysicalMemory.Available; rec.free_disk_post=double(java.io.File(folder).getUsableSpace());
  catch E
@@ -94,6 +95,7 @@ catch E
  result.status='PACKAGING_HOLD'; result.error=getReport(E,'extended','hyperlinks','off'); result.error_id=E.identifier; result.archive_ok=false; disp(result.error);
 end
 diary off
+if exist('before','var')&&~isequal(before,sort(fopen('all'))), result.shared_safe=false; result.status='PACKAGING_OWNERSHIP_HOLD'; result.archive_ok=false; end
 result.packaging_log=t004_io('hash',packlog); result.warning_lines=regexp(fileread(packlog),'(?m)^\s*Warning:.*$','match');
 if ~isempty(result.warning_lines), result.status='PACKAGING_WARNING_HOLD'; result.shared_safe=false; end
 result.disposition_path=[out '_final_disposition.json']; t004_io('json',result.disposition_path,result);

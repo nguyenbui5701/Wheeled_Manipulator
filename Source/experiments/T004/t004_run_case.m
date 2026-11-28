@@ -55,19 +55,36 @@ for k=0:round(T/cfg.Ts)-1
 end
 % Independently verify durable ordered journal and committed MAT identities.
 commits=dir(fullfile(out,'commit_*.json')); mats=dir(fullfile(out,'tick_*.mat')); assert(numel(commits)==numel(mats));
-prevHash='GENESIS'; steps=0; ticks=0;
+prevHash='GENESIS'; steps=0; ticks=0; Jgrid=0;
+% Bounded accepted grid, no resampling. Columns t,X,Xd,e,kb,command,applied,cumulative J.
+P=nan(round(T/cfg.hPlant)+1,26); initial=load(fullfile(out,'initial_node.mat'),'payload'); aa=initial.payload;
+P(1,1:17)=[aa.t aa.X' aa.Xd' aa.e' aa.kb']; P(1,26)=0;
 for j=0:numel(commits)-1
  jf=fullfile(out,sprintf('commit_%06d.json',j)); mf=fullfile(out,sprintf('tick_%06d.mat',j));
  q=jsondecode(fileread(jf)); assert(q.tick==j&&strcmp(q.previous_sha256,prevHash)&&strcmpi(q.mat.path,mf));
  mid=t004_io('hash',mf); assert(isequal(mid,q.mat)); a=load(mf,'payload'); assert(a.payload.tick==j&&size(a.payload.raw,1)==q.rows&&a.payload.completed_substeps==q.completed_substeps);
- steps=steps+q.completed_substeps; ticks=ticks+double(strcmp(q.phase,'COMPLETE')); assert(q.accepted_steps==steps&&q.accepted_ticks==ticks);
+ rows=a.payload.raw; ix=find(rows(:,3)==0&rows(:,2)>0&rows(:,4)==1); assert(numel(ix)>=q.completed_substeps);
+ for l=1:q.completed_substeps
+  v=rows(ix(l),:); stageRows=rows(rows(:,2)==l&rows(:,3)>0,:); assert(size(stageRows,1)==4&&all(stageRows(:,4)==1));
+  Jgrid=Jgrid+500*cfg.hPlant/6*([1 2 2 1]*sum(stageRows(:,34:37).^2,2))+.1*cfg.hPlant*sum(v(50:53).^2);
+  P(steps+l+1,:)=[v(1) v(14:17) v(22:25) v(34:37) v(30:33) v(46:49) v(50:53) Jgrid];
+ end
+ steps=steps+q.completed_substeps; assert(abs(Jgrid-q.J)<=1e-10*max(1,abs(q.J)));
+ ticks=ticks+double(strcmp(q.phase,'COMPLETE')); assert(q.accepted_steps==steps&&q.accepted_ticks==ticks);
  jid=t004_io('hash',jf); prevHash=jid.sha256;
 end
-assert(strcmp(prevHash,lastHash)&&steps==metric.steps&&ticks==acceptedTicks); result.journal_count=numel(commits);
+assert(strcmp(prevHash,lastHash)&&steps==metric.steps&&ticks==acceptedTicks); result.journal_count=numel(commits); P=P(1:steps+1,:);
+t004_io('mat',fullfile(out,'accepted_grid.mat'),P);
 metric=t004_metrics(metric,'final',T); result.metric=metric; result.last_accepted_state=x;
 if metric.full_horizon&&isempty(result.failed_tick), result.status='FULL_HORIZON_RECORDED_PENDING_SA'; end
 timing=sort(timing(1:nTiming)); result.solver_count=nTiming;
 if nTiming>0, result.timing=struct('p50',quant(timing,.5),'p95',quant(timing,.95),'max',timing(end),'deadline_misses',sum(timing>cfg.Ts)); else, result.timing=[]; end
+result.derived_status='HOLD';
+try
+ t004_plot(out,P); result.derived_status='RECORDED_PENDING_SA';
+catch E
+ result.derived_error=getReport(E,'extended','hyperlinks','off');
+end
 t004_io('json',fullfile(out,'case_terminal.json'),result);
 end
 function v=row(a,l,j,cmd,u,D,rhs)

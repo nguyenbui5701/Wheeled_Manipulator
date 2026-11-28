@@ -54,6 +54,9 @@ switch id
   root=fullfile(out,'api_archive'); assert(java.io.File(root).mkdir());
   t004_io('json',fullfile(root,'a.json'),struct('value',3)); t004_io('bytes',fullfile(root,'b.bin'),uint8([0 255]));
   q=t004_io('archive',root,fullfile(out,'api_fixture.zip')); assert(isfile(fullfile(out,'api_fixture.zip.sha256')));
+ case 'PLOT_API'
+  P=zeros(3,26); P(:,1)=[0;.01;.02]; P(:,14:17)=.5; P(:,26)=[0;1;2]; t004_plot(out,P);
+  q=struct('files',{{'tracking.png','bounds.png','torque.png','cost.png'}}); assert(all(cellfun(@(n)isfile(fullfile(out,n)),q.files)));
  case 'IO_NEGATIVES'
   file=fullfile(out,'existing.bin'); before=t004_io('bytes',file,uint8(7));
   q.duplicate=reject(@()t004_io('bytes',file,uint8(8)),'T004:Exists');
