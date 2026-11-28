@@ -29,17 +29,19 @@ switch id
   q=struct('version',version,'toolboxes',ver,'fmincon',which('fmincon'),'algorithm',o.Algorithm,'TypicalX',o.TypicalX,'max_iterations',o.MaxIterations,'max_evals',o.MaxFunctionEvaluations,'constraint_tolerance',o.ConstraintTolerance,'optimality_tolerance',o.OptimalityTolerance,'step_tolerance',o.StepTolerance,'finite_difference',o.FiniteDifferenceType,'fd_step',o.FiniteDifferenceStepSize);
  case 'ANALYTIC_SQP'
   o=n0_options(); o.TypicalX=60*ones(2,1);
-  [v,f,flag,output,lambda]=fmincon(@(a)(a(1)-2)^2+(a(2)-1)^2,[1;0],[1 1],2,[],[],zeros(2,1),3*ones(2,1),[],o);
-  stationarity=2*(v-[2;1])+[1;1]*lambda.ineqlin-lambda.lower+lambda.upper;
+  [v,f,flag,output,lambda]=fmincon(@(a)(a(1)-2)^2+(a(2)-1)^2,[1;0],[],[],[],[],zeros(2,1),3*ones(2,1),@analyticConstraint,o);
+  stationarity=2*(v-[2;1])+[1;1]*lambda.ineqnonlin-lambda.lower+lambda.upper;
   assert(flag>0&&norm(v-[1.5;.5],inf)<=1e-5&&abs(f-.5)<=1e-5&&sum(v)-2<=1e-8&&all(v>=0&v<=3)&&norm(stationarity,inf)<=1e-5);
   q=struct('solution',v,'cost',f,'exitflag',flag,'output',output,'lambda',lambda,'stationarity',stationarity);
  case 'JSON_BOUNDARIES'
   % Exact payload bytes around observed truncation boundary; checked UTF-8 and parse.
   sizes=[0 1 262143 262144 262145 1048576]; q=cell(1,numel(sizes));
+  empty=struct('payload','','unicode',char([65 9731])); overhead=numel(unicode2native([jsonencode(empty,'PrettyPrint',true) newline],'UTF-8'));
   for i=1:numel(sizes)
-   v=struct('payload',repmat('x',1,sizes(i)),'unicode',char([65 9731]));
+   n=sizes(i); if i>=3, n=n-overhead; end; assert(n>=0);
+   v=struct('payload',repmat('x',1,n),'unicode',char([65 9731]));
    file=fullfile(out,sprintf('json_%d.json',sizes(i))); a=t004_io('json',file,v); b=jsondecode(fileread(file));
-   assert(strcmp(b.payload,v.payload)&&strcmp(b.unicode,v.unicode)&&a.bytes==numel(unicode2native([jsonencode(v,'PrettyPrint',true) newline],'UTF-8'))); q{i}=a;
+   assert(strcmp(b.payload,v.payload)&&strcmp(b.unicode,v.unicode)&&a.bytes==numel(unicode2native([jsonencode(v,'PrettyPrint',true) newline],'UTF-8'))); if i>=3, assert(a.bytes==sizes(i)); end; q{i}=a;
   end
  case 'BINARY_BOUNDARIES'
   sizes=[0 1 1048575 1048576 1048577]; q=cell(1,5);
@@ -115,7 +117,8 @@ switch id
   q.shape=n0_verify_solution(z',0,1,0,0,x,up,p,cfg); assert(strcmp(q.shape.status,'DECISION'));
   zz=z; zz(1)=60+eps(60); q.bound=n0_verify_solution(zz,0,1,0,0,x,up,p,cfg); assert(strcmp(q.bound.status,'TORQUE_BOUND'));
   q.positive=n0_verify_solution(z,n0_cost(z,0,x,up,p,cfg),1,max([0;n0_constraints(z,0,x,p,cfg)]),0,x,up,p,cfg); assert(strcmp(q.positive.status,'PREDICTION_INFEASIBLE')&&q.positive.max_c>0);
-  bad=x; bad(1)=bad(1)+2; q.initial=reject(@()n0_admission(0,bad,up,p,cfg),'N0:InitialConstraint');
+  bad=x; bad(1)=bad(1)+2; q.bad_report=n0_verify_solution(z,NaN,1,0,0,x,up,p,cfg); assert(strcmp(q.bad_report.status,'SOLVER_REPORT'));
+  q.initial=reject(@()n0_admission(0,bad,up,p,cfg),'N0:InitialConstraint');
  case 'WARM_AND_EXCEPTION'
   assert(isequal(n0_warm_start([]),z)); v=(1:80)'/2; shifted=n0_warm_start(v); assert(isequal(shifted,[v(5:end);v(end-3:end)])); q.shifted=shifted;
   a=n0_solver_call(@injected,0,x,up,p,cfg,[]); assert(~a.accepted&&strcmp(a.error_id,'T004:InjectedSolver')&&isempty(a.u)&&strcmp(a.status,'EXCEPTION')); q.exception=a;
@@ -140,4 +143,7 @@ error('T004:UnexpectedAcceptance','Expected %s',id);
 end
 function varargout=injected(varargin) %#ok<STOUT,INUSD>
 error('T004:InjectedSolver','Deliberate adapter exception');
+end
+function [c,ceq]=analyticConstraint(a)
+c=a(1)+a(2)-2; ceq=[];
 end
