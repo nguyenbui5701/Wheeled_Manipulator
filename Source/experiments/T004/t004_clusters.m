@@ -1,8 +1,9 @@
 function spec=t004_clusters(cluster)
 % Prospective independent runtime admissions; no token granted by this source.
 switch cluster
- case 'Q1', T=0; mode=''; prereq='';
- case 'Q2', T=0; mode=''; prereq='Q1';
+ case {'Q1','Q2'}, error('T004:Retired','Old Q1/Q2 authorization permanently retired');
+ case 'Q1_REMAINDER_R1', T=0; mode=''; prereq='';
+ case 'Q2_R1', T=0; mode=''; prereq='Q1_COMBINED_R1';
  case 'Q3', T=0; mode=''; prereq='Q2';
  case 'Q4', T=1; mode='ZERO'; prereq='Q3';
  case 'Q5a', T=5; mode='ZERO'; prereq='Q4';
