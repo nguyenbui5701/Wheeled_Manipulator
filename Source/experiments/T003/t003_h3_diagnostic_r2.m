@@ -4,21 +4,9 @@ row=struct('status','HOLD','expected_sha256','fb14db40ea43b60cafd88ba8ee845e9cfc
 row.pre=t003_reader_file_identity_r2(file);
 assert(row.pre.bytes==row.expected_bytes&&strcmp(row.pre.sha256,row.expected_sha256),'R2C1:H3Identity','H3 identity differs from prior receipt');
 try
-    fid=fopen(file,'rb'); assert(fid>=0); c=onCleanup(@()fclose(fid));
-    offset=0; signature=uint8([137 72 68 70 13 10 26 10]); found=[];
-    while offset<row.pre.bytes
-        assert(fseek(fid,offset,'bof')==0,'R2C1:Seek','H3 signature seek failed');
-        b=fread(fid,8,'*uint8')'; [msg,err]=ferror(fid);
-        entry=struct('offset',offset,'bytes_read',numel(b),'hex',reshape(dec2hex(b,2).',1,[]),'short_read',numel(b)<8,'signature',isequal(b,signature),'io_error',err,'io_message',msg);
-        row.scan{end+1}=entry;
-        assert(err==0&&numel(b)==min(8,row.pre.bytes-offset),'R2C1:ScanRead','Unexpected H3 scan read');
-        if entry.signature, found(end+1)=offset; end
-        if offset==0, offset=512; else, offset=2*offset; end
-    end
-    row.signature_offsets=found; clear c
+    [row.scan,row.signature_offsets]=t003_c2_signature_scan_r2(file,row.pre.bytes);
     row.scan_complete=true;
 catch E
-    clear c
     row.scan_complete=false; row.scan_error_id=E.identifier; row.scan_error=getReport(E,'extended','hyperlinks','off');
 end
 % Attempt H5F.open even when no signature was found.
