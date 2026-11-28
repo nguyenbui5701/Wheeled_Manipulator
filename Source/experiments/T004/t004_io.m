@@ -96,6 +96,7 @@ function out=archive(root,z)
 % All immediate regular files, no nested paths. Manifest is separate, never includes itself.
 assert(isfolder(root)&&isfolder(fileparts(z))&&~isfile(z)&&~isfile([z '.sha256'])&&~isfile([z '.partial.zip']),'T004:ArchivePath','Invalid archive destination');
 d=dir(fullfile(root,'*')); d=d(~[d.isdir]); names=sort({d.name});
+for k=1:numel(names), assert(strcmpi(char(java.io.File(fullfile(root,names{k})).getCanonicalPath()),fullfile(root,names{k})),'T004:ArchivePath','Noncanonical input'); end
 assert(~isempty(names)&&~any(strcmp(names,'archive_manifest.json'))&&numel(unique(lower(string(names))))==numel(names),'T004:ArchiveInventory','Invalid inventory');
 assert(all(cellfun(@(n)~isempty(regexp(n,'^[A-Za-z0-9_.-]+$','once'))&&~any(strcmp(n,{'.','..'})),names)),'T004:ArchivePath','Unsafe archive name');
 rows=cell(1,numel(names)); total=0;

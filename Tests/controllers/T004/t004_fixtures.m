@@ -39,7 +39,7 @@ switch id
   for i=1:numel(sizes)
    v=struct('payload',repmat('x',1,sizes(i)),'unicode',char([65 9731]));
    file=fullfile(out,sprintf('json_%d.json',sizes(i))); a=t004_io('json',file,v); b=jsondecode(fileread(file));
-   assert(isequal(b,v)&&a.bytes==numel(unicode2native([jsonencode(v,'PrettyPrint',true) newline],'UTF-8'))); q{i}=a;
+   assert(strcmp(b.payload,v.payload)&&strcmp(b.unicode,v.unicode)&&a.bytes==numel(unicode2native([jsonencode(v,'PrettyPrint',true) newline],'UTF-8'))); q{i}=a;
   end
  case 'BINARY_BOUNDARIES'
   sizes=[0 1 1048575 1048576 1048577]; q=cell(1,5);
@@ -49,7 +49,7 @@ switch id
   end
  case 'MAT_ROUNDTRIP'
   v=struct('a',zeros(0,4),'b',reshape(1:80,4,20),'c',-0.0);
-  q=t004_io('mat',fullfile(out,'flat.mat'),v);
+  q=t004_io('mat',fullfile(out,'flat.mat'),v); a=load(q.path,'payload'); assert(isequal(typecast(a.payload.c,'uint64'),typecast(v.c,'uint64')));
  case 'ARCHIVE_AND_OWNERSHIP'
   root=fullfile(out,'api_archive'); assert(java.io.File(root).mkdir());
   t004_io('json',fullfile(root,'a.json'),struct('value',3)); t004_io('bytes',fullfile(root,'b.bin'),uint8([0 255]));

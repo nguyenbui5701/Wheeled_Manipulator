@@ -9,7 +9,8 @@ result=struct('status','HOLD','mode',mode,'requested_T',T,'accepted_ticks',0,'ac
 % state9,X4,dX4,Xd4,dXd4,kb4,e4,ev4,margin4,cmd4,applied4,D4,rhs9. Total 66.
 columns={'t','substep','stage','valid','x(9)','X(4)','dX(4)','Xd(4)','dXd(4)','kb(4)','e(4)','ev(4)','margin(4)','command(4)','applied(4)','D(4)','rhs(9)'};
 t004_io('json',fullfile(out,'case_config.json'),struct('cluster',cluster,'mode',mode,'T',T,'cfg',cfg,'p',p,'columns',{columns},'ncols',66));
-a=t004_observe(0,x,pTruth); metric=t004_metrics(metric,'observe',a); 
+a=t004_observe(0,x,pTruth); metric=t004_metrics(metric,'observe',a);
+t004_io('mat',fullfile(out,'initial_node.mat'),a); 
 for k=0:round(T/cfg.Ts)-1
  tk=k*cfg.Ts; raw=nan(26,66); n=0; solve=[]; cmd=[]; u=[]; phase='SOLVE'; err=[]; stop=false; tickCompleted=0;
  try
@@ -52,6 +53,17 @@ for k=0:round(T/cfg.Ts)-1
  fprintf('%s tick=%d steps=%d phase=%s\n',cluster,k,metric.steps,phase);
  if stop, result.failed_tick=k; result.failed_phase=phase; result.status='FAILED_PARTIAL'; break; end
 end
+% Independently verify durable ordered journal and committed MAT identities.
+commits=dir(fullfile(out,'commit_*.json')); mats=dir(fullfile(out,'tick_*.mat')); assert(numel(commits)==numel(mats));
+prevHash='GENESIS'; steps=0; ticks=0;
+for j=0:numel(commits)-1
+ jf=fullfile(out,sprintf('commit_%06d.json',j)); mf=fullfile(out,sprintf('tick_%06d.mat',j));
+ q=jsondecode(fileread(jf)); assert(q.tick==j&&strcmp(q.previous_sha256,prevHash)&&strcmpi(q.mat.path,mf));
+ mid=t004_io('hash',mf); assert(isequal(mid,q.mat)); a=load(mf,'payload'); assert(a.payload.tick==j&&size(a.payload.raw,1)==q.rows&&a.payload.completed_substeps==q.completed_substeps);
+ steps=steps+q.completed_substeps; ticks=ticks+double(strcmp(q.phase,'COMPLETE')); assert(q.accepted_steps==steps&&q.accepted_ticks==ticks);
+ jid=t004_io('hash',jf); prevHash=jid.sha256;
+end
+assert(strcmp(prevHash,lastHash)&&steps==metric.steps&&ticks==acceptedTicks); result.journal_count=numel(commits);
 metric=t004_metrics(metric,'final',T); result.metric=metric; result.last_accepted_state=x;
 if metric.full_horizon&&isempty(result.failed_tick), result.status='FULL_HORIZON_RECORDED_PENDING_SA'; end
 timing=sort(timing(1:nTiming)); result.solver_count=nTiming;
