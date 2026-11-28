@@ -1,0 +1,248 @@
+{
+  "task": "T001",
+  "pinned_base": "b0509e5e1528754ad22e737a00747339bf937b75",
+  "task_release": "46c6a2d664294f027960a7a99d5c3862ab45e058",
+  "runtime_wrapper_head": "0331b18b807b57c31d2c6a1f7ba21d5b2aa91018",
+  "runtime_wrapper_head_receipt": "Prior prescribed checkout; no separate git rev-parse receipt in current ZIP",
+  "archive": {
+    "name": "T001_L50_evidence.zip",
+    "bytes": 5886702,
+    "sha256": "fe56f25f37b209ba8418fcc867f077f21ab1b13d018f0142ee9d50f2089f4772",
+    "files": 78,
+    "crc": "PASS",
+    "ledger_sha256": "ba0f52797360601520896cdfddc1f511e39f2a00700fbff032c21b066fd5b0c7",
+    "prior_l20_hashes_verified": 7,
+    "plot_hashes_verified": 32,
+    "raw_hashes_verified": 2
+  },
+  "owner_runtime": {
+    "matlab": "R2023b Update 7",
+    "simulink_license": true,
+    "optimization_license": true,
+    "local_matlab_rerun_by_ai_code": false
+  },
+  "original_inventory_pre_post_match": true,
+  "original_hashes": {
+    "controller.m": "d83440cfd37faf46e1e31d9caa0563bb5feb4ecaa627a0757ff192854cc87cc3",
+    "sys.m": "11fdd906bf3e82015ab77492b13110c243fc19be6ef6ce6df0e82862315a43dd",
+    "plot_result.m": "a0ce80402b6bc7c1cde5f9c3a99dc52725fa684aaecb16e8f7896389675f52e7",
+    "chap4_2sim.slx": "2068b8e1bf07627d419adcdb654d7e1369cded23d84becd5381bc36b890fb211"
+  },
+  "cases": [
+    {
+      "id": "METRIC_TESTS",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "cf0c4a3ba80e7d3bf5f49e70185f86c7beeea1a40a5d1f5535ff090215e5407c",
+      "log_sha256": "6aa32421ecbac16245e23319c1c2872bacde5429a1e2254cf94fb952dc12e8f9",
+      "console_identical_to_log": true
+    },
+    {
+      "id": "L20_POST",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "66e92baa56390d685b00576534536b9fea921bdc01c1ba612bd3984562d9104f",
+      "log_sha256": "1569eae5eab0d3fb76562c1a47e2101a50748ad2300e1b332ec52cc1dec6d3d2",
+      "postprocess_receipt_sha256": "a73fa3bbbdbdc228b2aba9a0756dafba846273c63bbceb638cd5ed84d48e66b8",
+      "console_identical_to_log": true
+    },
+    {
+      "id": "L20_REPEAT_POST",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "9063ad441103c0dcb368f41da8a721854188ce3771037097a026e8391385ce52",
+      "log_sha256": "1569eae5eab0d3fb76562c1a47e2101a50748ad2300e1b332ec52cc1dec6d3d2",
+      "postprocess_receipt_sha256": "08b3fbae5b80a6d12773ca188e01051d67ae90b91ca73cf4618b59c8bcae9e2a",
+      "console_identical_to_log": true
+    },
+    {
+      "id": "L50_COMPILE",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "9af7c77dbd67e2e884dc3bdfaed5f1a8c399816c29f3ab90d6c29032ecaf2535",
+      "log_sha256": "059ba071fc7679dbd202144a02bddac54386eeefed2b551131526ed1a2144705",
+      "console_identical_to_log": true
+    },
+    {
+      "id": "L50",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "627ad1a840e0aee2948eb50d1b352550f34111c3fd347d4b2088a43ae1081535",
+      "log_sha256": "540588f5536c19544af9c2bbdc86ee44f9a654c368e259e900fcbb532e648646",
+      "postprocess_receipt_sha256": "9bca8f17af1b6d57aa9f25cb9e16da25fec0ae436f3d19a7ea9f4cda7ea913dc",
+      "console_identical_to_log": true
+    },
+    {
+      "id": "L50_CAP60_COMPILE",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "f78671226bd3b31f3812a6c01a2848e2f379f8c9f9fdc24fef6c6bcac33093cd",
+      "log_sha256": "5ce1e39d2aa9bb0b402c8bd9b83e35abc9a2e4ef5920ef8f7cc9b7d60c4095be",
+      "console_identical_to_log": true
+    },
+    {
+      "id": "L50_CAP60",
+      "rc": 0,
+      "status": "PASS",
+      "receipt_sha256": "b328b622b5aa2383ef7e0f776484aade16b1648132853dceed43c2807adcded0",
+      "log_sha256": "efdb5528cc78ec32b27d58c94f678fd9ee5a3912b4818f5b6c8ff196b609d308",
+      "postprocess_receipt_sha256": "7567f8847591239898c0f98873d7dd24a1248669f387856cc7c98e18bbe012df",
+      "console_identical_to_log": true
+    }
+  ],
+  "L50": {
+    "raw_sha256": "3cfd8b6ca05108e1863d63069d62feeb1da2264b5771aa2a8bbc8665780df3d4",
+    "diagnostic_model_sha256_owner_receipt": "88d442264064dd62497c36bf163e7b11d8fd3caa2bd08650558ac81944e636d3",
+    "metrics_sha256": "80b46e93ee5979420e2f8f10e84a4d351e57b89438b8e70951229e9f90cb7df7",
+    "horizon": 50,
+    "samples": 5001,
+    "metrics": {
+      "E2": 0.03971303656498261,
+      "DE2": 0.9317750840946714,
+      "DE2_legacy": 1.0734465511143538,
+      "U2": 4003.2515893700247,
+      "J": 420.1816772194938,
+      "RMSE_vector": 0.028182631731256968,
+      "RMSE_aggregate": 0.014091315865628484,
+      "RMSE_axis": [
+        0.008231514136287513,
+        0.019882837592602808,
+        0.01606632301057656,
+        0.008546867292157376
+      ],
+      "IAE": [
+        0.23508663864770812,
+        0.32362389779352346,
+        0.3366275894067372,
+        0.2436769581141704
+      ],
+      "ITAE": [
+        4.054180338772585,
+        3.781477271978956,
+        5.393616078498348,
+        4.278165618811517
+      ],
+      "BLF_ratio_axis": [
+        0.2272960264283485,
+        0.7229944437964729,
+        0.5753551205003198,
+        0.21768440732402825
+      ],
+      "BLF_ratio": 0.7229944437964729,
+      "BLF_clearance_axis": [
+        0.08016688287642962,
+        0.05213833658479047,
+        0.06289122752082327,
+        0.08284675511301724
+      ],
+      "torque_peak_axis": [
+        42.21773331389594,
+        18.69170691358691,
+        53.01218764251104,
+        11.014887631619395
+      ],
+      "torque_peak": 53.01218764251104,
+      "DU2_gradient": 380391.07480420434,
+      "DU2_control_grid": 761649.8048557747
+    }
+  },
+  "L50_CAP60": {
+    "raw_sha256": "80db0e223821527039ae1a3e8a991f501b83947168e9e3b04387adb6401803ad",
+    "diagnostic_model_sha256_owner_receipt": "a9a648d104e8c66f9ac8c67229f333ed0d30f1bb52c25485fbe28e24e1e1dff7",
+    "metrics_sha256": "d104258b9dbac7ec4b87a274bf56a387cdcfd17da7695e69cb0b8729c097a8c9",
+    "horizon": 50,
+    "samples": 5001,
+    "metrics": {
+      "E2": 0.039739681336531746,
+      "DE2": 0.9320464675318693,
+      "DE2_legacy": 1.0737150921491074,
+      "U2": 4005.233982765113,
+      "J": 420.3932389447772,
+      "RMSE_vector": 0.02819208446941508,
+      "RMSE_aggregate": 0.01409604223470754,
+      "RMSE_axis": [
+        0.008242038945228038,
+        0.019883793208445223,
+        0.01607745182119089,
+        0.00854474875798301
+      ],
+      "IAE": [
+        0.23514343500163595,
+        0.3236409048235557,
+        0.336702097175759,
+        0.24366418937292764
+      ],
+      "ITAE": [
+        4.054158615918709,
+        3.7815420060106253,
+        5.393791206116807,
+        4.278157434379099
+      ],
+      "BLF_ratio_axis": [
+        0.22721556888309033,
+        0.7231401839200596,
+        0.5756671337642498,
+        0.21770779118164174
+      ],
+      "BLF_ratio": 0.7231401839200596,
+      "BLF_clearance_axis": [
+        0.08016248294137732,
+        0.052111425496700864,
+        0.06288922363706856,
+        0.0828480549476723
+      ],
+      "torque_peak_axis": [
+        42.49459261115525,
+        18.69117036020618,
+        54.33680636673768,
+        11.015242606638951
+      ],
+      "torque_peak": 54.33680636673768,
+      "DU2_gradient": 393149.3808867109,
+      "DU2_control_grid": 785054.1392124819
+    },
+    "command_applied_equal": true,
+    "clip_samples_per_axis": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "L20_L50_exact_prefix_arrays": 6,
+  "raw_sample_BLF_violation_duration": 0,
+  "raw_sample_torque_excess_duration": 0,
+  "paper": {
+    "reference": [
+      0.0081,
+      0.0209,
+      0.0175,
+      0.0104
+    ],
+    "relative_error": [
+      0.01753567225037516,
+      -0.048622334524151926,
+      -0.08128846736052071,
+      -0.1783895425016337
+    ],
+    "within_tolerance": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "status": "HOLD"
+  },
+  "disposition": {
+    "runtime": "PASS",
+    "g1": "EVIDENCE_COMPLETE_PENDING_SA_ACCEPTANCE",
+    "g2": "HOLD",
+    "rights": "UNRESOLVED_NO_REDISTRIBUTION"
+  },
+  "limitations": [
+    "No diagnostic SLX bytes uploaded; model SHA and logical config/wiring audited from Owner receipts, not independently rehashed.",
+    "Model shadowing warnings; explicit path admission, actual 50 s and L20/L50 prefix support intended model, no independent replay.",
+    "Array timestamps shared by row/grid, no independent per-signal timebase or intersample certificate.",
+    "CAP60 and L50 differ from first integration step despite zero sampled clipping; cause unproven."
+  ]
+}
