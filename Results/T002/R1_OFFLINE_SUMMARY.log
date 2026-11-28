@@ -1,0 +1,14 @@
+T002-R1 actual offline command: python t002_r1_audit.py <private Owner folder> <exact Owner PDF> <outside-repo evidence directory>
+Python 3.13.5 NumPy 2.3.5 mpmath 1.3.0; 90 decimal digits; tolerance 1e-7.
+First attempt rc=1: normal-RHS QR fails six moving probes; direct 12 failures; shifted 0 failures. Preserve first attempt in raw evidence archive. Final command rc=0: full-force unshifted QR and shifted QR pass all 312; direct and normal-RHS failures retained. No MATLAB execution.
+Final regular count 300; HP congruent vs HP reduced max 2.19896189037973e-90; QR reconstruction 6.069951872736685e-16; orthogonality 8.011668026399757e-16.
+method,regular_failures,regular_hp_max,regular_reduced_max,regular_backward_max,near_failures,near_hp_max,near_reduced_max,near_backward_max
+direct,0,4.151655742856844e-15,3.809673184797191e-15,1.5807274301031747e-16,12,0.0017217950370493479,0.001721795037049534,5.46416178900701e-17
+unshifted_normal_rhs,0,5.762535864488024e-15,6.3039666638645645e-15,7.032369966573903e-16,6,0.0017212827820856024,0.001721282782085789,1.5522456414535682e-16
+unshifted,0,2.4288711604633617e-15,2.8228883098490727e-15,8.122291685983832e-16,0,3.359796235383383e-08,3.3597962837984824e-08,1.4022330284345163e-13
+shifted,0,2.439638863029022e-15,3.0047419452406255e-15,8.010218203793061e-16,0,4.597483760826985e-11,4.5975333603917256e-11,3.0864962677437606e-13
+mixed,0,1.7346783754298498e-15,2.2887896470490113e-15,3.3412089922513445e-16,0,3.519173711459028e-08,3.519173743260854e-08,1.401973284065089e-13
+reduced,0,1.956378036186517e-15,0,6.020576719519718e-16,0,7.743911510085953e-16,0,3.0851830617305985e-13
+Near count 12; HP congruent vs HP reduced max 9.199210483778477e-79; QR reconstruction 5.392169977304502e-16; orthogonality 5.284418551894381e-16.
+6/6 singular fixtures rejected, finite SPD reduced solves. 5/5 Owner input hashes pre/post match frozen manifest. Final raw rows SHA256 d302fcecb5d4e6fdb983c79f775602f35148a6e1cdb973754e3128fc815ea78c; exact stdout/summary SHA256 6efe13455ffa237a513878f7f1835fd604b502740989c24dc475050fa7891ba5; script SHA256 52633afc9c3bcd63363e74a357ffc3f0c778178c09ed119a4a5922c8f445d4f0. First raw SHA e5dffd711149dcb3b6a6def39d690ddb1532fd711e6cc4b6b9bbd8de6674d6d2; first stdout SHA f41858ae321ce61bb0f554827a5a0efd768468c17902dc66128428684b8336c7; first script SHA 012aef3fff6eee643e46080a1b440f63971abe289aa5bba86f3a5f3a5b34201f. Singular receipt SHA 510462dd82b0d42b83e57d4141c31ca1346c0310ba4325430a6b21971301aee7.
+OFFLINE_PASS_OWNER_HELD; EXIT_CODE=0. This is a compact transcription of actual summary, not byte-identical stdout. Full raw/stdout and first attempt delivered to Owner in separate evidence ZIP.

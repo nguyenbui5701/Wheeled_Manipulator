@@ -15,6 +15,7 @@ try
  end
  r.pre=t002_inventory(owner,pdf);
  r.git_pre=gitReceipt(expectedHead);
+ r.path_pre=pathReceipt(repo,r.git_pre.source);
  r.matlab=version; r.os=system_dependent('getos'); r.products=ver;
  r.command=sprintf('t002_run(''%s'',''%s'',''%s'')',owner,pdf,expectedHead);
  r.configurations={wmm_config('PAPER_FULLTRACK'),wmm_config('SOURCE_HALFTRACK'),wmm_config('LEGACY_GEOMETRY')};
@@ -32,8 +33,8 @@ catch E
  r.status='STOP'; r.error=getReport(E,'extended','hyperlinks','off'); r.rc=1;
 end
 try
- r.post=t002_inventory(owner,pdf); r.git_post=gitReceipt(expectedHead);
- assert(isfield(r,'pre')&&isequal(r.pre,r.post)&&isequal(r.git_pre,r.git_post),'T002:Integrity','Pre/post differ.');
+ r.post=t002_inventory(owner,pdf); r.git_post=gitReceipt(expectedHead); r.path_post=pathReceipt(repo,r.git_post.source);
+ assert(isfield(r,'pre')&&isequal(r.pre,r.post)&&isequal(r.git_pre,r.git_post)&&isequal(r.path_pre,r.path_post),'T002:Integrity','Pre/post differ.');
 catch E
  r.status='STOP_INTEGRITY'; r.rc=1; r.integrity_error=getReport(E,'extended','hyperlinks','off');
 end
@@ -45,6 +46,20 @@ fid=fopen(fullfile(out,'receipt.json'),'w','n','UTF-8'); assert(fid>=0);
 fprintf(fid,'%s\n',jsonencode(r,'PrettyPrint',true)); fclose(fid);
 fprintf('T002_STATUS=%s\nT002_EVIDENCE=%s\n',r.status,out);
 if r.rc~=0, error('T002:Stopped','%s: inspect receipt.json',r.status); end
+end
+function paths=pathReceipt(repo,source)
+paths=struct('name',{},'resolved',{});
+for k=1:numel(source)
+ [~,n,ext]=fileparts(source(k).name);
+ if ~strcmp(ext,'.m'), continue; end
+ expected=char(java.io.File(fullfile(repo,source(k).name)).getCanonicalPath());
+ resolved=which(n);
+ assert(~isempty(resolved),'T002:PathMissing','Missing MATLAB function %s',n);
+ actual=char(java.io.File(resolved).getCanonicalPath());
+ if ispc, match=strcmpi(expected,actual); else, match=strcmp(expected,actual); end
+ assert(match,'T002:PathShadow','Wrong function resolution: %s',n);
+ paths(end+1)=struct('name',n,'resolved',actual);
+end
 end
 function s=gitReceipt(expected)
 [rc,h]=system('git rev-parse HEAD'); assert(rc==0&&strcmp(strtrim(h),expected),'T002:Head','Unexpected checkout.');
