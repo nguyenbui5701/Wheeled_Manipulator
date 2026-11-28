@@ -1,10 +1,10 @@
 {
-  "task": "T004-A",
-  "authorization_main": "a9980796d74bff08d3b73f8610eb3c531a0bf460",
+  "task": "T004-Q12-R1",
+  "authorization_main": "28027b45d4fd1b618cbcf4eefcbe8c771023232d",
   "design_base": "89a254a3f9a2557b8c646ea9ba76aca50e0eb0c5",
-  "source_head": "4f55870e63b081986fa4291e6efb66ad4c7e4112",
+  "source_head": "718b0ec23f6c70aadbffa4d506868ff47dc6d7f4",
   "base_count": 65,
-  "final_tree_count": 88,
+  "final_tree_count": 91,
   "model_pins": [
     {
       "path": "Source/model/wmm_config.m",
@@ -106,21 +106,21 @@
     },
     {
       "path": "Source/experiments/T004/t004_clusters.m",
-      "blob": "084bb3208e454612038b18c5f0250cdec4cffb48",
-      "bytes": 705,
-      "sha256": "73d892a5125fdd00bd94e38da5cc0e5b3980d254c7d5b8458e7f5f36b8e1893c"
+      "blob": "7fcd9c407ed7d86db3118d0f5140df0fda9f3b23",
+      "bytes": 821,
+      "sha256": "716790f34801da2a6cf41af7189609c95a681f0a1d830294921aaf928c861b40"
     },
     {
       "path": "Source/experiments/T004/t004_entry.m",
-      "blob": "cc87d462b74c2fa2f30395b9d289951788f4d8b3",
-      "bytes": 10076,
-      "sha256": "04c6f13e64ed04c8685ebbb119cde6c78b12c8d9c17216cd2d31f709e8e5d71d"
+      "blob": "e5e27c8f2614bc4afb8d70d1ac6469008d54a8b7",
+      "bytes": 17603,
+      "sha256": "2ca207ece4b7a85a77398703587a40729df4dcfa7cff0e491271fc7860625b21"
     },
     {
       "path": "Source/experiments/T004/t004_io.m",
-      "blob": "118b2ded346301efcc38faea4b41380b940d63c3",
-      "bytes": 7158,
-      "sha256": "9d106b54c38162b0e7187b9856b9706ddcb2f26974eda6b993972fc043c2cf19"
+      "blob": "11d6b3cb88ca2e048526de465f4575c27748bd32",
+      "bytes": 8516,
+      "sha256": "369a759acbf810a7a803897c86bd52ebc3267681f68175d53cb66f53751cf6c9"
     },
     {
       "path": "Source/experiments/T004/t004_observe.m",
@@ -135,10 +135,16 @@
       "sha256": "338934bc865114ef42304d307f31955f4001fe6192ef81a86a6f0874fb93b9cc"
     },
     {
+      "path": "Source/experiments/T004/t004_r1_gate.m",
+      "blob": "b1b3de2ac1bc7bfba6bfb22deda8a884cc8f20ea",
+      "bytes": 11041,
+      "sha256": "98948b61d5a4d899e00c0b1c1f5de2b40f97d3c3b9750c37fbfe7e1f06058465"
+    },
+    {
       "path": "Source/experiments/T004/t004_run_case.m",
-      "blob": "bdc39e6200fab041c6b2a0a767e8e3c071c25dcc",
-      "bytes": 7066,
-      "sha256": "c7e1b63b05f41ff6ecdc6c34e0788f11e07daa7aa6bf9f3de5515df869bea1c9"
+      "blob": "4c1d3126f759786cf01bb18275034b2bab5cf441",
+      "bytes": 7447,
+      "sha256": "052699f0bd290455a265f4f17c9668126d60f54f2e264618f57c40e4d302b5a8"
     },
     {
       "path": "Source/metrics/t004_metrics.m",
@@ -148,25 +154,58 @@
     },
     {
       "path": "Tests/controllers/T004/t004_fixtures.m",
-      "blob": "c0cd7ffc7bc7f709d38d527e067c8792c5b57a20",
-      "bytes": 10961,
-      "sha256": "10f03a5fc5428b23ccc2666b097c579124952740dfe15aa35a0b0b4cf7fcf785"
-    },
-    {
-      "path": "Tests/controllers/T004/t004_oracle.m",
-      "blob": "61044b4af0e59e794fdbc14b358d9b981ced91bd",
-      "bytes": 878,
-      "sha256": "adc9aa543b38de57a0fd26468d25ef4c0f81c185aa50e5a02d6d5ed1b6edabff"
+      "blob": "dfc869cc4d7e9bfa67db0ee0740a176e9e158a2f",
+      "bytes": 14527,
+      "sha256": "ebbc6d928fe404e04abdc42c925baf8a702161f1202f4d380538b85d1ffd466d"
     },
     {
       "path": "Tests/controllers/T004/t004_oracle_prediction.m",
       "blob": "1b5910d4b2385a0d6c3c7d0489819fb21ca4b2a4",
       "bytes": 748,
       "sha256": "b03ede70ffb495a8af21ed35085d15f43bd4726f1db4b2ed4ba6671eca21fd32"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle.m",
+      "blob": "61044b4af0e59e794fdbc14b358d9b981ced91bd",
+      "bytes": 878,
+      "sha256": "adc9aa543b38de57a0fd26468d25ef4c0f81c185aa50e5a02d6d5ed1b6edabff"
     }
   ],
   "fixture_manifest_sha256": "0eab2ee3c1c01f09666c6a6f89fbf6781949f2c9e92c1e010e8610cd137cdcbd",
   "ordered_ids_sha256": "ecc9d934919ed98923e93e1431f09cbec70ed9b730c56423ce1843e907aa204d",
   "offline_zip_sha256": "20d1af5f73b57b80dd622c3047de9bbf2aaa6083015546bc6531e5b969f0561d",
-  "runtime": "HELD"
+  "runtime": "HELD",
+  "reviewed_base": "35803bc69527d2c758f938fb6016606d416ef3cb",
+  "continuation_sha256": "6dfdf33da6120ca81bd76e7cb3abb36afe74bfb6bfa6903ce8a00d5da3be83df",
+  "accepted_block_proof": [
+    {
+      "name": "setup",
+      "sha256": "8a17bd0ef10979dc7af7d73bcb4d4eed6dc9b30f0a25d40fa60c58800e08b837",
+      "bytes": 268
+    },
+    {
+      "name": "accepted_cases",
+      "sha256": "28a24731b175b6a7735b2dca9a2a6958d7517d6366ddf37a9b45db89ced35fba",
+      "bytes": 1509
+    },
+    {
+      "name": "analytic_callback",
+      "sha256": "bbe7d3c6584ac8ccbe89e4c5bb51e42b32b33cfaeae9ab57d955fa8b36dea6f8",
+      "bytes": 65
+    }
+  ],
+  "focused_static_checks": [
+    "65 base blobs, 19 exact accepted dependencies",
+    "original 17 fixture IDs and tolerances unchanged",
+    "accepted setup/cases/callback exact",
+    "no implicit JSON fileread in changed source",
+    "retired old entry and fixture routes",
+    "six positive and six negative supplemental IDs",
+    "strict byte/UTF8 decode and independent semantic phase",
+    "preflight receipt before consumed marker",
+    "Q2 prerequisite prior to marker",
+    "historical and new receipt hash linkage",
+    "all historical JSON and warning inputs read only",
+    "journal typed decode only"
+  ]
 }
