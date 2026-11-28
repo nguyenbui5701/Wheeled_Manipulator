@@ -48,7 +48,9 @@ for i=1:24
             row.bytes=d.bytes; row.mtime=d.datenum;
             row.sha256_pre=t002_sha256(file);
             fid=fopen(file,'rb'); assert(fid>=0); fc=onCleanup(@()fclose(fid));
-            row.header_hex=reshape(dec2hex(fread(fid,520,'*uint8'),2).',1,[]); clear fc
+            header=fread(fid,1024,'*uint8'); row.header_hex=reshape(dec2hex(header,2).',1,[]); clear fc
+            row.hdf_signature_at_512=numel(header)>=520&&isequal(header(513:520)',uint8([137 72 68 70 13 10 26 10]));
+            assert(row.hdf_signature_at_512,'R2:Header','MAT v7.3 HDF5 signature missing');
             [get,p,res,meta,closeReader]=t003_old_reader_r2(file);
             row.hdf=meta;
             assert(t003_compare_r2(p,p0,true)==0);
@@ -82,6 +84,11 @@ for i=1:24
                 assert(strcmp(saved.result.status,'PASS')&&saved.result.completed==N);
                 old=jsondecode(fileread(fullfile(src,[label '_receipt.json'])));
                 assert(strcmp(old.label,label)&&strcmp(old.status,'PASS')&&old.completed==N);
+                fns=fieldnames(saved.metrics);
+                for fi=1:numel(fns), nme=fns{fi}; av=saved.metrics.(nme); bv=old.metrics.(nme); if isnumeric(av)||islogical(av), t003_compare_r2(av(:),cast(bv(:),'like',av),false); end; end
+                frozenJ=[19.468948908967064 19.275617597330097 19.28752061691629 667.0263731503787 666.858794327381];
+                frozenU=[90.70476109172061 88.66777284161931 88.79114785578783 4050.106747668878 4048.3410791533256];
+                t003_compare_r2(saved.metrics.J,frozenJ(i),true); t003_compare_r2(saved.metrics.U2,frozenU(i),true);
                 row.original_receipt_sha256=t002_sha256(fullfile(src,[label '_receipt.json']));
                 row.original_metrics_sha256=t002_sha256(fullfile(src,[label '_metrics.mat']));
                 row.status='COMPLETED_RAW_VERIFIED_PENDING_SA';
@@ -91,14 +98,17 @@ for i=1:24
             clear closeReader get
             d=dir(file); row.sha256_post=t002_sha256(file);
             assert(strcmp(row.sha256_pre,row.sha256_post)&&d.bytes==row.bytes&&d.datenum==row.mtime);
-            mm{i}=metrics; row.derived_metrics=metrics;
+            row.derived_metrics=metrics;
             % Compact numeric accepted-node plot arrays, no whole raw cell load.
             plotdata=zeros(N+1,25);
             [get,~,~,~,closeReader]=t003_old_reader_r2(file);
             for ii=0:N, z=get(ii,0); plotdata(ii+1,:)=[z.t z.X' z.Xd' z.e' z.kb' z.tau_cmd' z.tau_log']; end
             clear closeReader get
             save(fullfile(out,[label '_derived_plotdata.mat']),'plotdata');
-            t003_r2_plot(out,[label '_derived'],plotdata,metrics,zeros(N+1,1));
+            try, t003_r2_plot(out,[label '_derived'],plotdata,metrics,zeros(N+1,1)); catch plotError, row.plot_error=getReport(plotError,'extended','hyperlinks','off'); row.status='RECOVERY_EVIDENCE_HOLD'; end
+            d=dir(file); row.sha256_post=t002_sha256(file);
+            assert(strcmp(row.sha256_pre,row.sha256_post)&&d.bytes==row.bytes&&d.datenum==row.mtime);
+            mm{i}=metrics;
             save(fullfile(out,[label '_derived_metrics.mat']),'metrics','row');
         catch E
             clear closeReader get
@@ -121,6 +131,8 @@ for i=[1 4], for j=0:1
     ref{k}=a;
 end,end
 t003_json(fullfile(out,'derived_refinement.json'),ref);
+[rc,v]=system('git rev-parse HEAD'); assert(rc==0&&strcmp(strtrim(v),expectedHead));
+[rc,v]=system('git status --porcelain --untracked-files=all'); assert(rc==0&&isempty(strtrim(v)));
 audit.original_post=t002_inventory(owner,pdf); audit.git_post=sourceCheck(repo);
 audit.ledger_sha256_post=t002_sha256(fullfile(src,'long_ledger.json'));
 assert(strcmp(audit.ledger_sha256_pre,audit.ledger_sha256_post));
@@ -150,5 +162,8 @@ for k=1:numel(names)
     n=char(names{k}); [rc,a]=system(sprintf('git rev-parse "HEAD:%s"',n)); assert(rc==0);
     [rc,b]=system(sprintf('git hash-object --no-filters -- "%s"',n)); assert(rc==0&&strcmp(strtrim(a),strtrim(b)));
     inv{k}=struct('path',n,'blob',strtrim(a),'sha256',t002_sha256(fullfile(repo,n)));
+    [folder,name,ext]=fileparts(n); folder=strrep(folder,'\','/');
+    dirs={'Source/model','Source/reference','Source/paper_alignment','Source/controllers/baseline','Source/experiments/T003','Source/metrics','Tests/controllers/baseline','Tests/metrics/T003','Tests/experiments/T003_R2'};
+    if strcmp(ext,'.m')&&any(strcmp(folder,dirs)), resolved=which(name); assert(~isempty(resolved)&&strcmpi(char(java.io.File(resolved).getCanonicalPath()),char(java.io.File(fullfile(repo,n)).getCanonicalPath()))); inv{k}.which=resolved; end
 end
 end

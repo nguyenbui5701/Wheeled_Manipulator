@@ -5,6 +5,7 @@ closeReader=onCleanup(@()H5F.close(f));
 n=H5D.open(f,'/nodes'); cn=onCleanup(@()H5D.close(n));
 s=H5D.open(f,'/stages'); cs=onCleanup(@()H5D.close(s));
 meta.nodes=sizeOf(n); meta.stages=sizeOf(s);
+meta.file_size=H5F.get_filesize(f); [ma,mi,re]=H5.get_libversion(); meta.library_version=[ma mi re];
 assert(numel(meta.nodes)==2&&meta.nodes(2)==1,'R2:NodeOrientation','Expected MATLAB column cell');
 assert(numel(meta.stages)==2&&meta.stages(2)==4,'R2:StageOrientation','Expected MATLAB N x 4 cell');
 meta.node_type=kind(n); meta.stage_type=kind(s);
@@ -20,7 +21,7 @@ if v==H5ML.get_constant_value('H5T_REFERENCE'), k='H5T_REFERENCE'; else, k=num2s
 end
 function dims=sizeOf(d)
 s=H5D.get_space(d); c=onCleanup(@()H5S.close(s));
-[dims,~]=H5S.get_simple_extent_dims(s); dims=fliplr(double(dims));
+[~,dims,~]=H5S.get_simple_extent_dims(s); dims=fliplr(double(dims));
 end
 function r=record(f,m,i,j)
 r=[];
@@ -35,7 +36,7 @@ d=H5D.open(f,path); cd=onCleanup(@()H5D.close(d));
 s=H5D.get_space(d); cs=onCleanup(@()H5S.close(s));
 H5S.select_hyperslab(s,'H5S_SELECT_SET',offset,[],[1 1],[]);
 ms=H5S.create_simple(2,[1 1],[]); cm=onCleanup(@()H5S.close(ms));
-ref=H5D.read(d,'H5ML_DEFAULT',ms,s,'H5P_DEFAULT');
+ref=H5D.read(d,'H5T_STD_REF_OBJ',ms,s,'H5P_DEFAULT');
 if iscell(ref), assert(numel(ref)==1); ref=ref{1}; end
 if isnumeric(ref)&&all(ref(:)==0), return; end
 obj=H5R.dereference(d,'H5R_OBJECT',ref(:)); co=onCleanup(@()H5O.close(obj));
@@ -47,7 +48,7 @@ function v=decode(obj)
 cls=attr(obj,'MATLAB_class');
 if isstring(cls), cls=char(cls); end
 if isnumeric(cls), cls=char(cls(:)'); end
-cls=strtrim(cls);
+cls=strtrim(cls); cls=cls(cls~=char(0));
 if H5A.exists(obj,'MATLAB_empty')&&attr(obj,'MATLAB_empty')
     dims=double(H5D.read(obj)); dims=dims(:)';
     if strcmp(cls,'char'), v=char(zeros(dims,'uint16'));
