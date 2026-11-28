@@ -1,0 +1,118 @@
+{
+  "task": "T001",
+  "status": "BLOCKED_RUNTIME",
+  "g1": "INCOMPLETE",
+  "g2": "HOLD",
+  "paper_equivalence": "NOT_EVALUATED_HOLD",
+  "base_sha": "b0509e5e1528754ad22e737a00747339bf937b75",
+  "task_release_sha": "46c6a2d664294f027960a7a99d5c3862ab45e058",
+  "task_blob": "9b4d1bd88af3e74d1df2bb739d974274912c210d",
+  "design_tree": "bed8ce3967934af81c447fcb5fc473fb20bced7f",
+  "inputs": [
+    {
+      "name": "controller.m",
+      "bytes": 18674,
+      "expected_sha256": "d83440cfd37faf46e1e31d9caa0563bb5feb4ecaa627a0757ff192854cc87cc3",
+      "pre_sha256": "d83440cfd37faf46e1e31d9caa0563bb5feb4ecaa627a0757ff192854cc87cc3",
+      "post_sha256": "d83440cfd37faf46e1e31d9caa0563bb5feb4ecaa627a0757ff192854cc87cc3",
+      "match": true,
+      "local_mode": "0444"
+    },
+    {
+      "name": "sys.m",
+      "bytes": 11539,
+      "expected_sha256": "11fdd906bf3e82015ab77492b13110c243fc19be6ef6ce6df0e82862315a43dd",
+      "pre_sha256": "11fdd906bf3e82015ab77492b13110c243fc19be6ef6ce6df0e82862315a43dd",
+      "post_sha256": "11fdd906bf3e82015ab77492b13110c243fc19be6ef6ce6df0e82862315a43dd",
+      "match": true,
+      "local_mode": "0444"
+    },
+    {
+      "name": "plot_result.m",
+      "bytes": 13203,
+      "expected_sha256": "a0ce80402b6bc7c1cde5f9c3a99dc52725fa684aaecb16e8f7896389675f52e7",
+      "pre_sha256": "a0ce80402b6bc7c1cde5f9c3a99dc52725fa684aaecb16e8f7896389675f52e7",
+      "post_sha256": "a0ce80402b6bc7c1cde5f9c3a99dc52725fa684aaecb16e8f7896389675f52e7",
+      "match": true,
+      "local_mode": "0444"
+    },
+    {
+      "name": "chap4_2sim.slx",
+      "bytes": 23614,
+      "expected_sha256": "2068b8e1bf07627d419adcdb654d7e1369cded23d84becd5381bc36b890fb211",
+      "pre_sha256": "2068b8e1bf07627d419adcdb654d7e1369cded23d84becd5381bc36b890fb211",
+      "post_sha256": "2068b8e1bf07627d419adcdb654d7e1369cded23d84becd5381bc36b890fb211",
+      "match": true,
+      "local_mode": "0444"
+    }
+  ],
+  "paper": {
+    "doi": "10.1109/ACCESS.2024.3521989",
+    "sha256": "f0b7ce4237f5b2a0b3d4cd48c9485e14ac138fafb35a3f961c32f03398f1f8f9",
+    "table2_blfrbf_rmse": [
+      0.0081,
+      0.0209,
+      0.0175,
+      0.0104
+    ]
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "arch": "x86_64",
+    "matlab_lookup_rc": 1,
+    "octave_lookup_rc": 1,
+    "common_install_path_probe_rc": 2,
+    "matlab_version": null,
+    "simulink_version": null,
+    "optimization_toolbox_version": null,
+    "license_status": "UNVERIFIED",
+    "model_recorded_release": "R2021a Update 5",
+    "slx_zip_integrity": "PASS"
+  },
+  "rights": "UNRESOLVED_NO_REDISTRIBUTION",
+  "cases": [
+    {
+      "id": "L20",
+      "status": "BLOCKED_RUNTIME",
+      "attempted": false,
+      "exit_code": null,
+      "actual_stop_time": null,
+      "raw_data": null,
+      "metrics": null,
+      "plots": null
+    },
+    {
+      "id": "L20_REPEAT",
+      "status": "BLOCKED_DEPENDENCY",
+      "attempted": false,
+      "exit_code": null,
+      "actual_stop_time": null,
+      "raw_data": null,
+      "metrics": null,
+      "plots": null
+    },
+    {
+      "id": "L50",
+      "status": "BLOCKED_DEPENDENCY",
+      "attempted": false,
+      "exit_code": null,
+      "actual_stop_time": null,
+      "raw_data": null,
+      "metrics": null,
+      "plots": null
+    },
+    {
+      "id": "L50_CAP60",
+      "status": "BLOCKED_DEPENDENCY",
+      "attempted": false,
+      "exit_code": null,
+      "actual_stop_time": null,
+      "raw_data": null,
+      "metrics": null,
+      "plots": null
+    }
+  ],
+  "compiled_wiring": "NOT_RUN",
+  "metric_tests": "NOT_RUN",
+  "original_mutations": false
+}
