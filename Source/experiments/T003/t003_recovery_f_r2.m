@@ -55,9 +55,11 @@ for i=1:5
   metrics=t003_metrics_r2(@(n,j)t003_fv_metric_record_r2(A,N,n,j),N,h,50);
   saved=load(inputs.historical{2*i-1}.path,'metrics','result');
   row.metrics_residual=t003_compare_r2(metrics,saved.metrics,false);
-  t003_compare_r2(saved.result,res,true);
+  t003_compare_r2(rmfield(saved.result,'metrics'),res,true);
+  t003_compare_r2(saved.result.metrics,saved.metrics,true);
   old=jsondecode(fileread(inputs.historical{2*i}.path)); assert(strcmp(old.label,label)&&strcmp(old.status,'PASS')&&old.completed==N);
   fn=fieldnames(saved.metrics); assert(isequal(sort(fn),sort(fieldnames(old.metrics))));
+  assert(strcmp(old.ID,res.ID)&&strcmp(old.mode,res.mode)&&old.h==res.h&&old.requested_T==res.requested_T&&isempty(old.failure));
   for k=1:numel(fn)
    v=saved.metrics.(fn{k}); b=old.metrics.(fn{k}); assert(numel(v)==numel(b)); t003_compare_r2(v(:),cast(b(:),'like',v),false);
   end

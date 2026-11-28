@@ -7,10 +7,11 @@ t003_json_atomic_r2(fullfile(out,'verification_manifest.json'),plan);
 assert(double(java.io.File(out).getUsableSpace())>=10e9); a=t003_fv_memory_r2(); assert(a.available>=2*2^30);
 report=struct('status','HOLD','smoke',{{}},'synthetic',{{}},'faults',{{}},'resources',{{}},'scientific_trajectories',0,'retry_count',0,'G3','HOLD');
 try
- templates=cell(1,4);
+ templates=cell(1,4); sentOpen=false;
  for k=1:8
   file=fullfile(src,[labels{k} '_raw.mat']); t003_reader_file_identity_r2(file,hashes{k});
   old=load(file,'nodes','stages','p','result'); assert(numel(old.nodes)==11&&isequal(size(old.stages),[10 4]));
+  [sent,baseline]=t003_c3_h5_sentinel_r2(file); sentOpen=true;
   [get,p,res,~,cl]=t003_old_reader_r2(file); t003_compare_r2(p,old.p,true); t003_compare_r2(res,old.result,true);
   meta=makeMeta(old,labels{k},10,.01);
   t=tic; w=t003_writer_r2(out,meta); w.append(old.nodes{1});
@@ -19,7 +20,8 @@ try
    for j=1:4, t003_compare_r2(get(i,j),old.stages{i,j},true); w.append(old.stages{i,j}); end
    t003_compare_r2(get(i,0),old.nodes{i+1},true); w.append(old.nodes{i+1});
   end
-  clear cl get
+  clear get cl
+  sentOpen=false; owned=t003_c3_h5_finish_r2(sent,baseline);
   w.finish(); elapsed=toc(t); t003_fv_chunk_check_r2(w.root);
   [read,summary]=t003_chunk_reader_r2(w.root); assert(summary.completed==10&&summary.attempted==51);
   t003_compare_r2(read(0,0),old.nodes{1},true);
@@ -33,8 +35,9 @@ try
   stored=t003_check_stored_r2(read,10,.01,old.p,old.result.ID,old.result.mode);
   t003_reader_file_identity_r2(file,hashes{k});
   info=dir(file);
-  report.smoke{end+1}=struct('label',labels{k},'records',51,'metric_residual',residual,'stored_checks',stored,'raw_old_bytes',info.bytes,'raw_new_bytes',w.bytes,'writer_wall_s',elapsed,'source_sha256',hashes{k});
+  report.smoke{end+1}=struct('label',labels{k},'records',51,'metric_residual',residual,'stored_checks',stored,'hdf_owned',owned,'raw_old_bytes',info.bytes,'raw_new_bytes',w.bytes,'writer_wall_s',elapsed,'source_sha256',hashes{k});
   templates{ceil(k/2)}=old;
+  t003_json_atomic_r2(fullfile(out,[labels{k} '_receipt.json']),report.smoke{end});
   clear read w
   t003_json(fullfile(out,'progress.json'),report);
  end
@@ -59,21 +62,22 @@ try
    if phase==5, ns{2}=q; end
    t003_compare_r2(t003_metrics(ns,ss,0,.01,.01),t003_metrics_r2(read,0,.01,.01),false);
    report.synthetic{end+1}=struct('label',label,'records',s.attempted,'status','PASS');
+   t003_json_atomic_r2(fullfile(out,[label '_receipt.json']),report.synthetic{end});
    clear read w
   end
   w=t003_writer_r2(out,makeMeta(old,sprintf('SYN_B%d_ZERO',k-1),0,.01)); z=old.nodes{1}; z.e=z.kb; z.tau_cmd=[60;-60;60;-60]; z.tau_log=z.tau_cmd; w.append(z); w.finish();
   [read,s]=t003_chunk_reader_r2(w.root); assert(s.completed==0&&s.attempted==1);
-  t003_compare_r2(read(0,0),z,true); a=t003_metrics({z},cell(0,4),0,.01,0); b=t003_metrics_r2(read,0,.01,0); t003_compare_r2(a,b,false); assert(b.raw_observed_violation&&b.raw_peak_applied==60); report.synthetic{end+1}=struct('label',w.metadata.label,'records',1,'status','PASS'); clear read w
+  t003_compare_r2(read(0,0),z,true); a=t003_metrics({z},cell(0,4),0,.01,0); b=t003_metrics_r2(read,0,.01,0); t003_compare_r2(a,b,false); assert(b.raw_observed_violation&&b.raw_peak_applied==60); report.synthetic{end+1}=struct('label',w.metadata.label,'records',1,'status','PASS'); t003_json_atomic_r2(fullfile(out,[w.metadata.label '_receipt.json']),report.synthetic{end}); t003_fv_chunk_check_r2(w.root); clear read w
  end
  % Faults: no committed publication before journal, retained prefix after journal.
  for k=1:numel(plan.faults)
   old=templates{1}; w=t003_writer_r2(out,makeMeta(old,['FAULT_' plan.faults{k}],0,.01),plan.faults{k});
   w.append(old.nodes{1}); caught=false;
-  try, w.finish(); catch E, caught=strcmp(E.identifier,'R2:Injected'); end
+  try, w.finish(); catch E, caught=strcmp(E.identifier,'R2:Injected')&&contains(E.message,plan.faults{k}); faultError=getReport(E,'extended','hyperlinks','off'); end
   assert(caught); t003_fv_chunk_check_r2(w.root); [~,s]=t003_chunk_reader_r2(w.root);
   assert(strcmp(s.status,'INTERRUPTED_OR_UNKNOWN'));
   assert(s.attempted==double(strcmp(plan.faults{k},'AFTER_JOURNAL')));
-  report.faults{end+1}=struct('fault',plan.faults{k},'committed',s.attempted,'status','PASS'); clear w
+  report.faults{end+1}=struct('fault',plan.faults{k},'committed',s.attempted,'status','PASS','error',faultError); t003_json_atomic_r2(fullfile(out,['FAULT_' plan.faults{k} '_receipt.json']),report.faults{end}); clear w
  end
  % Deterministic synthetic streams; not a physical trajectory.
  for k=[1 4]
@@ -130,8 +134,11 @@ try
  try, t003_c2_archive_r2(fullfile(zfail,'invalid.zip'),{'verification_manifest.json'},out); catch E, caught=true; report.zip_error=getReport(E,'extended','hyperlinks','off'); end
  assert(caught&&isequal(t003_reader_file_identity_r2(sourceFile),before));
  report.faults{end+1}=struct('fault','ZIP_FAILURE','status','PASS');
+ assert(numel(report.smoke)==8&&numel(report.synthetic)==28&&numel(report.faults)==7&&numel(report.resources)==4&&numel(report.corruption)==7);
  report.status='CONTENT_RECORDED_RESOURCE_HOLD_PENDING_SA';
 catch E
+ clear get cl read w
+ if exist('sentOpen','var')&&sentOpen, sentOpen=false; try, t003_c3_h5_finish_r2(sent,baseline); catch C, E=addCause(E,C); end; end
  report.status='HOLD'; report.error_id=E.identifier; report.error=getReport(E,'extended','hyperlinks','off'); fprintf('%s\n',report.error);
 end
 
