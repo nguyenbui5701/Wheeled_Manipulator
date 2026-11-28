@@ -1,0 +1,262 @@
+{
+  "A": {
+    "indices": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "steps": [
+      5000,
+      10000,
+      20000,
+      5000,
+      10000
+    ],
+    "records": [
+      25001,
+      50001,
+      100001,
+      25001,
+      50001
+    ],
+    "metric_adapter_cases": 8
+  },
+  "B": {
+    "ordered": [
+      {
+        "id": "SMOKE_B0_PAPER_OPPOSING",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B0_ZERO",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B1_PAPER_OPPOSING",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B1_ZERO",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B2_PAPER_OPPOSING",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B2_ZERO",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B3_PAPER_OPPOSING",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SMOKE_B3_ZERO",
+        "expect": "51_BIT_EXACT"
+      },
+      {
+        "id": "SYN_B0_FAIL_0",
+        "expect": "FAILED_PREFIX_1_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B0_FAIL_1",
+        "expect": "FAILED_PREFIX_2_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B0_FAIL_2",
+        "expect": "FAILED_PREFIX_3_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B0_FAIL_3",
+        "expect": "FAILED_PREFIX_4_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B0_FAIL_4",
+        "expect": "FAILED_PREFIX_5_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B0_FAIL_5",
+        "expect": "FAILED_PREFIX_6_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B0_ZERO",
+        "expect": "ONE_RECORD_EQUALITY_VIOLATION"
+      },
+      {
+        "id": "SYN_B1_FAIL_0",
+        "expect": "FAILED_PREFIX_1_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B1_FAIL_1",
+        "expect": "FAILED_PREFIX_2_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B1_FAIL_2",
+        "expect": "FAILED_PREFIX_3_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B1_FAIL_3",
+        "expect": "FAILED_PREFIX_4_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B1_FAIL_4",
+        "expect": "FAILED_PREFIX_5_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B1_FAIL_5",
+        "expect": "FAILED_PREFIX_6_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B1_ZERO",
+        "expect": "ONE_RECORD_EQUALITY_VIOLATION"
+      },
+      {
+        "id": "SYN_B2_FAIL_0",
+        "expect": "FAILED_PREFIX_1_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B2_FAIL_1",
+        "expect": "FAILED_PREFIX_2_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B2_FAIL_2",
+        "expect": "FAILED_PREFIX_3_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B2_FAIL_3",
+        "expect": "FAILED_PREFIX_4_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B2_FAIL_4",
+        "expect": "FAILED_PREFIX_5_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B2_FAIL_5",
+        "expect": "FAILED_PREFIX_6_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B2_ZERO",
+        "expect": "ONE_RECORD_EQUALITY_VIOLATION"
+      },
+      {
+        "id": "SYN_B3_FAIL_0",
+        "expect": "FAILED_PREFIX_1_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B3_FAIL_1",
+        "expect": "FAILED_PREFIX_2_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B3_FAIL_2",
+        "expect": "FAILED_PREFIX_3_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B3_FAIL_3",
+        "expect": "FAILED_PREFIX_4_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B3_FAIL_4",
+        "expect": "FAILED_PREFIX_5_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B3_FAIL_5",
+        "expect": "FAILED_PREFIX_6_COMPLETED_0"
+      },
+      {
+        "id": "SYN_B3_ZERO",
+        "expect": "ONE_RECORD_EQUALITY_VIOLATION"
+      },
+      {
+        "id": "FAULT_BEFORE_SAVE",
+        "expect": "R2:Injected_BEFORE_SAVE",
+        "committed": 0
+      },
+      {
+        "id": "FAULT_BEFORE_PUBLICATION",
+        "expect": "R2:Injected_BEFORE_PUBLICATION",
+        "committed": 0
+      },
+      {
+        "id": "FAULT_AFTER_PUBLICATION",
+        "expect": "R2:Injected_AFTER_PUBLICATION",
+        "committed": 0
+      },
+      {
+        "id": "FAULT_JOURNAL_INTERRUPTION",
+        "expect": "R2:Injected_JOURNAL_INTERRUPTION",
+        "committed": 0
+      },
+      {
+        "id": "FAULT_AFTER_JOURNAL",
+        "expect": "R2:Injected_AFTER_JOURNAL",
+        "committed": 1
+      },
+      {
+        "id": "FAULT_TRUNCATED_CHUNK",
+        "expect": "R2:Injected_TRUNCATED_CHUNK",
+        "committed": 0
+      },
+      {
+        "id": "SYN_B0_1024",
+        "expect": "FULL_BIT_EXACT",
+        "records": 5121,
+        "chunks": 4
+      },
+      {
+        "id": "SYN_B0_20000",
+        "expect": "FULL_BIT_EXACT",
+        "records": 100001,
+        "chunks": 79
+      },
+      {
+        "id": "SYN_B3_1024",
+        "expect": "FULL_BIT_EXACT",
+        "records": 5121,
+        "chunks": 4
+      },
+      {
+        "id": "SYN_B3_20000",
+        "expect": "FULL_BIT_EXACT",
+        "records": 100001,
+        "chunks": 79
+      },
+      {
+        "id": "CORRUPT_CHUNK_BYTES",
+        "expect": "SIZE"
+      },
+      {
+        "id": "CORRUPT_MANIFEST_HASH",
+        "expect": "HASH"
+      },
+      {
+        "id": "CORRUPT_MISSING_CHUNK",
+        "expect": "SIZE"
+      },
+      {
+        "id": "CORRUPT_EXTRA_CHUNK",
+        "expect": "FINAL_INVENTORY"
+      },
+      {
+        "id": "CORRUPT_REORDER_JOURNAL",
+        "expect": "JOURNAL_SEQUENCE"
+      },
+      {
+        "id": "CORRUPT_MISSING_JOURNAL",
+        "expect": "JOURNAL_SEQUENCE"
+      },
+      {
+        "id": "CORRUPT_PARTIAL_PREFIX",
+        "expect": "INTERRUPTED_PREFIX"
+      },
+      {
+        "id": "ZIP_FAILURE",
+        "expect": "REJECT_INVALID_PARENT_NO_SIDECAR"
+      }
+    ],
+    "count": 54
+  },
+  "runtime": "HELD"
+}
