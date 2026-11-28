@@ -1,6 +1,7 @@
 function a=t003_fv_nested_archive_r2(root,names,stage,z)
 % Bounded metadata staging with explicit collision-free flat name mapping.
 canon=@(x)char(java.io.File(x).getCanonicalPath()); root=canon(root);
+assert(isfolder(fileparts(z)),'R2FV:ArchiveParent','ZIP parent must be an existing directory');
 assert(~isfolder(stage)&&~isfile(stage)&&java.io.File(stage).mkdir());
 assert(numel(unique(lower(string(names))))==numel(names)&&~isempty(names));
 rows=cell(1,numel(names)); flat=cell(1,numel(names)); total=0;
