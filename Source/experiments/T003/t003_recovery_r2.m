@@ -18,6 +18,7 @@ assert(java.io.File(out).mkdir());
 diary(fullfile(out,'recovery.log')); c=onCleanup(@()diary('off'));
 audit=struct('head',expectedHead,'source',src,'version',version,'os',system_dependent('getos'),'cwd',pwd,'command',sprintf('t003_recovery_r2(''%s'',''%s'',''%s'',''%s'',''%s'')',src,outputRoot,expectedHead,owner,pdf),'utc',char(datetime('now','TimeZone','UTC')),'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','status','STARTED','new_trajectories',0);
 t003_json(fullfile(out,'recovery_receipt.json'),audit);
+try
 answ=input('Confirm no active writer and no other T003 attempt: type READ_ONLY_CONFIRMED: ','s');
 audit.attestation=answ; assert(strcmp(answ,'READ_ONLY_CONFIRMED'));
 audit.original_pre=t002_inventory(owner,pdf); audit.git_pre=sourceCheck(repo);
@@ -139,12 +140,21 @@ assert(strcmp(audit.ledger_sha256_pre,audit.ledger_sha256_post));
 assert(isequal(audit.git_pre,audit.git_post)&&isequal(audit.original_pre,audit.original_post));
 audit.status='RECOVERY_RECORDED_G3_HOLD'; audit.utc_end=char(datetime('now','TimeZone','UTC'));
 t003_json(fullfile(out,'recovery_receipt.json'),audit);
+catch E
+    audit.status='RECOVERY_STOP_HOLD'; audit.error_id=E.identifier; audit.error=getReport(E,'extended','hyperlinks','off'); audit.utc_end=char(datetime('now','TimeZone','UTC'));
+    t003_json(fullfile(out,'recovery_receipt.json'),audit); fprintf('%s\n',audit.error);
+end
 fprintf('R2A_EVIDENCE=%s\n',out); diary off
 files=dir(fullfile(out,'*')); files=files(~[files.isdir]); manifest=struct('path',{},'bytes',{},'sha256',{});
 for k=1:numel(files), manifest(k)=struct('path',files(k).name,'bytes',files(k).bytes,'sha256',t002_sha256(fullfile(out,files(k).name))); end
 t003_json(fullfile(out,'artifact_manifest.json'),manifest);
-z=[out '.zip']; zip(z,[{files.name} {'artifact_manifest.json'}],out);
-writelines(string(t002_sha256(z)),[z '.sha256']); fprintf('R2A_ZIP=%s\n',z);
+z=[out '.zip'];
+try
+    t003_zip_r2(z,[{files.name} {'artifact_manifest.json'}],out); fprintf('R2A_ZIP=%s\n',z);
+catch E
+    t003_json([z '.packaging_failure.json'],struct('status','PACKAGING_HOLD_RAW_PRESERVED','error_id',E.identifier,'error',getReport(E,'extended','hyperlinks','off')));
+    fprintf('PACKAGING_HOLD=%s\n',E.message);
+end
 end
 function residual=check(r,i,j,t,p,ID,mode)
 assert(isstruct(r)&&r.ok&&r.step==i&&r.stage==j&&r.t==t&&isempty(r.error_id)&&isempty(r.error));
