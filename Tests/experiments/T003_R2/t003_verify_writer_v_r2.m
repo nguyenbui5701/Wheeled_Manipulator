@@ -87,13 +87,16 @@ try
    resource=t003_fv_memory_r2(); start=tic; w=t003_writer_r2(out,meta); w.append(old.nodes{1});
    samples={resource,t003_fv_memory_r2()};
    for i=1:N
-    for j=[1:4 0], w.append(syntheticRecord(old,i,j)); end
+    for j=[1:4 0]
+     if j==0&&mod(i,256)==0, samples{end+1}=t003_fv_memory_r2(); end
+     w.append(syntheticRecord(old,i,j));
+    end
     if mod(i,256)==0||i==N
      samples{end+1}=t003_fv_memory_r2();
      t003_json_atomic_r2(fullfile(out,sprintf('%s_progress_%06d.json',label,i)),struct('step',i,'max_rows',w.maxRows,'memory',samples{end},'chunks',w.chunks,'committed',w.committed));
     end
    end
-   w.finish(); wall=toc(start); samples{end+1}=t003_fv_memory_r2();
+   samples{end+1}=t003_fv_memory_r2(); w.finish(); wall=toc(start); samples{end+1}=t003_fv_memory_r2();
    identities=t003_fv_chunk_check_r2(w.root);
    [read,s]=t003_chunk_reader_r2(w.root); assert(s.attempted==5*N+1&&s.completed==N&&w.maxRows<=1281&&s.chunks==ceil(N/256));
    t003_compare_r2(read(0,0),old.nodes{1},true); count=1;
@@ -109,12 +112,17 @@ try
    metric=t003_metrics_r2(read,N,.0025,N*.0025); samples{end+1}=t003_fv_memory_r2();
    clear read
    rr=struct('label',label,'N',N,'records_verified',count,'max_rows',w.maxRows,'max_buffer_bytes_estimate',w.maxBufferBytes,'new_bytes',w.bytes,'new_wall_s',wall,'samples',{samples},'baseline',resource,'resource_gate','HOLD_PEAK_ATTRIBUTION','chunk_identities',{identities},'metric_J',metric.J);
+   rr.peak_working_set_lower=max(cellfun(@(x)x.working_set,samples)); rr.peak_working_set_upper=samples{end}.lifetime_peak;
+   rr.peak_delta_bounds=[max(0,rr.peak_working_set_lower-resource.working_set) max(0,rr.peak_working_set_upper-resource.working_set)];
    dd=dir(fullfile(w.root,'*')); rr.total_disk_bytes=sum([dd(~[dd.isdir]).bytes]);
    if N==1024
-    oldBase=t003_fv_memory_r2(); nodes=cell(N+1,1); stages=cell(N,4); nodes{1}=old.nodes{1};
-    for i=1:N, for j=1:4, stages{i,j}=syntheticRecord(old,i,j); end; nodes{i+1}=syntheticRecord(old,i,0); end
+    oldBase=t003_fv_memory_r2(); oldSamples={oldBase}; nodes=cell(N+1,1); stages=cell(N,4); nodes{1}=old.nodes{1};
+    for i=1:N
+     for j=1:4, stages{i,j}=syntheticRecord(old,i,j); end; nodes{i+1}=syntheticRecord(old,i,0);
+     if mod(i,256)==0, oldSamples{end+1}=t003_fv_memory_r2(); end
+    end
     oldfile=fullfile(out,[label '_legacy_raw.mat']); t=tic;
-    save(oldfile,'nodes','stages','-v7.3'); rr.old_wall_s=toc(t); rr.old_memory_before=oldBase; rr.old_memory_after=t003_fv_memory_r2();
+    save(oldfile,'nodes','stages','-v7.3'); rr.old_wall_s=toc(t); rr.old_memory_before=oldBase; rr.old_memory_after=t003_fv_memory_r2(); oldSamples{end+1}=rr.old_memory_after; rr.old_samples=oldSamples; rr.old_peak_delta_bounds=[max(0,max(cellfun(@(x)x.working_set,oldSamples))-oldBase.working_set) max(0,rr.old_memory_after.lifetime_peak-oldBase.working_set)];
     a=t003_reader_file_identity_r2(oldfile); rr.old_bytes=a.bytes; rr.reduction=1-rr.new_bytes/rr.old_bytes;
     clear nodes stages
     legacy=load(oldfile,'nodes','stages'); [read,~]=t003_chunk_reader_r2(w.root);
@@ -124,14 +132,16 @@ try
     clear legacy read
     if rr.reduction<.5, rr.resource_gate='HOLD_REDUCTION'; end
    end
+   assert(isequal(identities,t003_fv_chunk_check_r2(w.root)));
    report.resources{end+1}=rr; t003_json_atomic_r2(fullfile(out,[label '_receipt.json']),rr); clear w
   end
  end
  report.corruption=t003_fv_corruption_r2(out,templates{1});
  % Read-only archive fault fixture: invalid target under an ordinary file.
- zfail=fullfile(out,'ZIP_FAILURE_PARENT'); fid=fopen(zfail,'wb'); assert(fid>=0); fwrite(fid,uint8(1)); fclose(fid);
- sourceFile=fullfile(out,'verification_manifest.json'); before=t003_reader_file_identity_r2(sourceFile); caught=false;
- try, t003_c2_archive_r2(fullfile(zfail,'invalid.zip'),{'verification_manifest.json'},out); catch E, caught=true; report.zip_error=getReport(E,'extended','hyperlinks','off'); end
+ zroot=fullfile(out,'ZIP_FAILURE'); assert(java.io.File(zroot).mkdir());
+ zfail=fullfile(zroot,'parent.bin'); fid=fopen(zfail,'wb'); assert(fid>=0); try, assert(fwrite(fid,uint8(1),'uint8')==1); catch E, t003_c3_close_owned_r2(fid,E); end; t003_c3_close_owned_r2(fid);
+ sourceFile=fullfile(zroot,'verification_manifest.json'); [ok,msg]=copyfile(fullfile(out,'verification_manifest.json'),sourceFile); assert(ok,'%s',msg); before=t003_reader_file_identity_r2(sourceFile); caught=false;
+ try, t003_c2_archive_r2(fullfile(zfail,'invalid.zip'),{'verification_manifest.json'},zroot); catch E, caught=true; report.zip_error=getReport(E,'extended','hyperlinks','off'); end
  assert(caught&&isequal(t003_reader_file_identity_r2(sourceFile),before));
  report.faults{end+1}=struct('fault','ZIP_FAILURE','status','PASS');
  assert(numel(report.smoke)==8&&numel(report.synthetic)==28&&numel(report.faults)==7&&numel(report.resources)==4&&numel(report.corruption)==7);
