@@ -169,8 +169,7 @@ try
    report.resources{end+1}=rr; t003_json_atomic_r2(fullfile(out,[label '_receipt.json']),rr); clear w
   end
  end
- active='CORRUPTION_GROUP'; report.corruption=t003_fv_corruption_r2(out,templates{1},expected(47:53));
- for k=1:7, active=report.corruption{k}.id; record(report.corruption{k}); end
+ active='CORRUPTION_GROUP'; report.corruption=t003_fv_corruption_r2(out,templates{1},expected(47:53),@record);
  active='ZIP_FAILURE'; row=zipFault(out); record(row); report.faults{end+1}=row;
  assert(numel(actual)==54&&isequal(cellfun(@(x)x.id,actual,'UniformOutput',false),{expected.id}));
  report.content_status='CONTENT_RECORDED_PENDING_SA'; report.resource_status='HOLD';
@@ -181,6 +180,7 @@ catch E
  if exist('sentOpen','var')&&sentOpen, sentOpen=false; try, t003_c3_h5_finish_r2(sent,baseline); catch C, E=addCause(E,C); end; end
  report.status='HOLD'; report.active_fixture=active; report.error_id=E.identifier; report.error=getReport(E,'extended','hyperlinks','off'); fprintf('%s\n',report.error);
 end
+if numel(actual)<54, report.next_expected=expected(numel(actual)+1).id; end
 report.actual_ordered=actual; report.fixture_manifest_identity=fixtureIdentity;
 t003_json_atomic_r2(fullfile(out,'ordered_outcomes_terminal.json'),struct('actual',{actual},'count',numel(actual),'active',active,'status',report.status));
  function record(row)

@@ -1,4 +1,5 @@
-function rows=t003_fv_corruption_r2(out,old,expected)
+function rows=t003_fv_corruption_r2(out,old,expected,onOutcome)
+if nargin<4, onOutcome=[]; end
 ids={'CHUNK_BYTES','MANIFEST_HASH','MISSING_CHUNK','EXTRA_CHUNK','REORDER_JOURNAL','MISSING_JOURNAL','PARTIAL_PREFIX'};
 assert(numel(expected)==numel(ids)&&isequal({expected.id},strcat('CORRUPT_',ids)));
 rows=cell(1,numel(ids));
@@ -50,7 +51,7 @@ for k=1:numel(ids)
   assert(strcmp(row.status,'EXPECTED_REJECT'));
  end
  assert(isequal(post,snapshot(root)));
- rows{k}=row; t003_json_atomic_r2(fullfile(out,[label '_receipt.json']),row); clear w
+ rows{k}=row; t003_json_atomic_r2(fullfile(out,[label '_receipt.json']),row); if ~isempty(onOutcome), onOutcome(row); end; clear w
 end
 end
 function moveChecked(a,b)
