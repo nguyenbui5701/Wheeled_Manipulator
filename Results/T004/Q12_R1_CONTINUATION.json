@@ -169,12 +169,12 @@
     {
       "name": "setup",
       "begin": "function q=runFixture(id,out)",
-      "end": " case 'API_OPTIONS'"
+      "end_anchor": " case 'API_OPTIONS'"
     },
     {
       "name": "accepted_cases",
       "begin": " case 'API_OPTIONS'",
-      "end": " case 'JSON_BOUNDARIES'"
+      "end_anchor": " case 'JSON_BOUNDARIES'"
     }
   ],
   "accepted_ids": [

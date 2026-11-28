@@ -54,7 +54,10 @@ catch E
  rec.error_id=E.identifier; rec.error=getReport(E,'extended','hyperlinks','off'); rec.stack=E.stack; disp(rec.error);
 end
 diary off;
-rec.preflight_warnings=regexp(fileread(fullfile(out,'preflight.log')),'(?mi)^\s*warning\s*:.*
+rec.preflight_warnings=regexp(fileread(fullfile(out,'preflight.log')),'(?mi)^\s*warning\s*:.*$','match');
+[rec.preflight_lastwarn,rec.preflight_warning_id]=lastwarn;
+if ~isempty(rec.preflight_warnings)||~isempty(rec.preflight_lastwarn), ready=false; safe=false; rec.status='STOP_NOT_INVOKED'; end
+t004_io('json',fullfile(out,'preflight.json'),rec);
 if ready
  try
   % Publish admission before marker, then immutable STARTED before function call.

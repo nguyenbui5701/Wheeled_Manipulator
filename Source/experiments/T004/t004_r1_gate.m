@@ -39,8 +39,9 @@ end
 % Static block proof pinned by exact new fixture source hash; also verify old/current text projection using Git.
 [rc,oldText]=system(sprintf('git show %s:Tests/controllers/T004/t004_fixtures.m',c.old_head)); assert(rc==0);
 [rc,newText]=system('git show HEAD:Tests/controllers/T004/t004_fixtures.m'); assert(rc==0);
+oldText=strrep(oldText,char(13),''); newText=strrep(newText,char(13),'');
 for k=1:numel(c.blocks)
- b=c.blocks(k); a=block(oldText,b.begin,b.end); n=block(newText,b.begin,b.end);
+ b=c.blocks(k); a=block(oldText,b.begin,b.end_anchor); n=block(newText,b.begin,b.end_anchor);
  assert(strcmp(a,n),'T004:Dependency','Accepted fixture block changed: %s',b.name);
 end
 assert(contains(oldText,sprintf('function [c,ceq]=analyticConstraint(a)\nc=a(1)+a(2)-2; ceq=[];\nend'))&&contains(newText,sprintf('function [c,ceq]=analyticConstraint(a)\nc=a(1)+a(2)-2; ceq=[];\nend')),'T004:Dependency','Analytic callback changed');
@@ -106,6 +107,7 @@ assert(isequaln(t004_io('hash',d.packaging_log.path),d.packaging_log));
 logs={fullfile(d.attempt,'preflight.log'),fullfile(d.attempt,'runtime.log'),d.packaging_log.path};
 for k=1:numel(logs), assert(isempty(regexp(fileread(logs{k}),'(?mi)^\s*warning\s*:','once')),'T004:Warning','Warning in %s',logs{k}); end
 assert(isequal(t.handles_before,t.handles_after));
+sp=t004_clusters(cluster); assert(strcmp(t.token,sp.token));
 if offset==2
  a=t004_io('readjson',fullfile(d.attempt,'fixture_03_JSON_BOUNDARIES.json')); assert(numel(a.detail.positive)==6&&numel(a.detail.negative)==6);
  pos=asCells(a.detail.positive); neg=asCells(a.detail.negative); sizes=[0 1 262143 262144 262145 1048576];

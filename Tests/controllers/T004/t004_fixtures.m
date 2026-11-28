@@ -3,7 +3,8 @@ function report=t004_fixtures(cluster,out,manifest)
 offset=0;
 if strcmp(cluster,'Q1_REMAINDER_R1'), expected=manifest.Q1(3:8); offset=2;
 elseif strcmp(cluster,'Q2_R1'), expected=manifest.Q2;
-else, expected=manifest.(cluster); end
+elseif strcmp(cluster,'Q3'), expected=manifest.Q3;
+else, error('T004:Retired','Old or unknown fixture admission'); end
 actual={}; report=struct('status','HOLD','cluster',cluster,'fixtures',{{}},'next_expected','');
 for i=1:numel(expected)
  id=expected{i}; row=struct('id',id,'status','HOLD','detail',[]); handles=sort(fopen('all')); lastwarn('');
@@ -193,7 +194,7 @@ p.unicode_class=class(a.unicode); p.unicode_shape=size(a.unicode); p.unicode_emp
 % Exact code-unit comparison, canonical empty char is permitted, numeric empty/null is not.
 if ischar(a.payload)
  p.payload_codes=double(a.payload(1:min(16,numel(a.payload)))); % bounded prefix; full comparison below
- p.payload_match=(isempty(b.payload)&&isempty(a.payload))||(~isempty(b.payload)&&isrow(a.payload)&&isequal(a.payload,b.payload));
+ p.payload_match=(isempty(b.payload)&&isempty(a.payload)&&any(all(size(a.payload)==[0 0;1 0],2)))||(~isempty(b.payload)&&isrow(a.payload)&&isequal(a.payload,b.payload));
 end
 if ischar(a.unicode), p.unicode_codes=double(a.unicode(:)'); p.unicode_match=isequal(a.unicode,b.unicode); end
 end
