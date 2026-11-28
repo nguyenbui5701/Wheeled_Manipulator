@@ -1,14 +1,17 @@
 function [get,summary,meta]=t003_chunk_reader_r2(root)
 % Independent committed-prefix reader. Only one decoded numeric chunk cached.
-meta=jsondecode(fileread(fullfile(root,'metadata.json')));
-assert(isfile(fullfile(root,'STARTED.json')));
+header=jsondecode(fileread(fullfile(root,'metadata.json')));
+assert(strcmp(t002_sha256(fullfile(root,'metadata.mat')),header.metadata_sha256));
+a=load(fullfile(root,'metadata.mat'),'meta'); meta=a.meta;
+assert(header.schema==1&&meta.N==header.N&&meta.h==header.h&&strcmp(meta.label,header.label));
+started=jsondecode(fileread(fullfile(root,'STARTED.json'))); assert(strcmp(started.metadata_sha256,header.metadata_sha256));
 j=dir(fullfile(root,'commit_*.json')); [~,order]=sort({j.name}); j=j(order);
 ends=zeros(numel(j),1); starts=ends; journals=cell(numel(j),1);
 prev='GENESIS'; last=0; completed=0; failed=false;
 for i=1:numel(j)
  a=jsondecode(fileread(fullfile(root,j(i).name)));
  assert(strcmp(j(i).name,sprintf('commit_%06d.json',i))&&a.sequence==i);
- assert(strcmp(a.previous_sha256,prev)&&a.first_event==last+1&&~failed);
+ assert(strcmp(a.metadata_sha256,header.metadata_sha256)&&strcmp(a.previous_sha256,prev)&&a.first_event==last+1&&~failed);
  assert(strcmp(a.path,sprintf('chunk_%06d.mat',i)));
  path=fullfile(root,a.path); d=dir(path); assert(numel(d)==1&&d.bytes==a.bytes);
  assert(strcmp(t002_sha256(path),a.sha256));
@@ -37,10 +40,11 @@ end
 summary=struct('completed',completed,'attempted',last,'chunks',numel(j),'failed',failed,'status','INTERRUPTED_OR_UNKNOWN','last_hash',prev);
 if isfile(fullfile(root,'RAW_FINAL.json'))
  f=jsondecode(fileread(fullfile(root,'RAW_FINAL.json')));
- assert(f.completed==completed&&f.attempted==last&&f.chunks==numel(j)&&strcmp(f.last_hash,prev));
+ assert(strcmp(f.metadata_sha256,header.metadata_sha256)&&f.completed==completed&&f.attempted==last&&f.chunks==numel(j)&&strcmp(f.last_hash,prev));
  assert(strcmp(f.simulation_status,'PASS')==(completed==meta.N&&~failed));
  assert(numel(dir(fullfile(root,'chunk_*.mat')))==numel(j)&&isempty(dir(fullfile(root,'*.partial'))));
  summary.status='RAW_COMMITTED';
+ assert(last>=1);
 end
 cache=0; C=[];
 get=@record;

@@ -1,7 +1,7 @@
 classdef t003_writer_r2 < handle
 % Append-only compact wire format. One initial node + <=256 steps per chunk.
 properties (SetAccess=private)
- root; metadata; seq=0; chunks=0; completed=0; failed=false; closed=false;
+ root; metadata; metadataHash; seq=0; chunks=0; completed=0; failed=false; closed=false;
  committed=0; previous='GENESIS'; bytes=0; maxRows=0; maxBufferBytes=0;
  kind; nrow; ncol; offset; count; values; event; nr=0; started; fault; broken=false;
 end
@@ -16,8 +16,11 @@ methods
   assert(~isempty(regexp(meta.label,'^[A-Za-z0-9_]+$','once')));
   w.root=fullfile(root,meta.label); assert(java.io.File(w.root).mkdir());
   w.metadata=meta; w.fault=fault; w.started=tic; w.reset();
-  t003_json_atomic_r2(fullfile(w.root,'metadata.json'),meta);
-  t003_json_atomic_r2(fullfile(w.root,'STARTED.json'),struct('status','STARTED','utc',char(datetime('now','TimeZone','UTC')),'completed',0,'attempted',0));
+  tmp=fullfile(w.root,'metadata.mat.partial'); dst=fullfile(w.root,'metadata.mat');
+  save(tmp,'meta','-v7.3'); a=load(tmp,'-mat'); t003_compare_r2(a.meta,meta,true); t003_publish_r2(tmp,dst);
+  w.metadataHash=t002_sha256(dst);
+  t003_json_atomic_r2(fullfile(w.root,'metadata.json'),struct('schema',1,'label',meta.label,'N',meta.N,'h',meta.h,'metadata_sha256',w.metadataHash));
+  t003_json_atomic_r2(fullfile(w.root,'STARTED.json'),struct('status','STARTED','utc',char(datetime('now','TimeZone','UTC')),'completed',0,'attempted',0,'metadata_sha256',w.metadataHash));
   fprintf('START %s\n',meta.label);
  end
  function append(w,r)
@@ -49,13 +52,14 @@ methods
    offset=w.offset(:,1:n); count=w.count(:,1:n); values=w.values; event=w.event(:,1:n);
    chunk=w.chunks+1; name=sprintf('chunk_%06d.mat',chunk); dst=fullfile(w.root,name); tmp=[dst '.partial'];
    assert(~isfile(tmp)&&~isfile(dst)); w.inject('BEFORE_SAVE');
+   if strcmp(w.fault,'TRUNCATED_CHUNK'), f=fopen(tmp,'wb'); assert(f>=0); fwrite(f,uint8([137 72 68 70 13 10 26 10])); fclose(f); error('R2:Injected','TRUNCATED_CHUNK'); end
    save(tmp,'kind','nrow','ncol','offset','count','values','event','-v7.3');
    actual=load(tmp,'-mat'); expected=struct('kind',kind,'nrow',nrow,'ncol',ncol,'offset',offset,'count',count,'values',values,'event',event);
    t003_compare_r2(actual,expected,true);
    digest=t002_sha256(tmp); d=dir(tmp); w.inject('BEFORE_PUBLICATION');
    t003_publish_r2(tmp,dst); assert(strcmp(t002_sha256(dst),digest)); w.inject('AFTER_PUBLICATION');
    journal=struct('sequence',chunk,'path',name,'bytes',d.bytes,'sha256',digest,'previous_sha256',w.previous,...
-       'first_event',event(1,1),'last_event',event(1,end),'first_step',event(2,1),'last_step',event(2,end),...
+       'metadata_sha256',w.metadataHash,'first_event',event(1,1),'last_event',event(1,end),'first_step',event(2,1),'last_step',event(2,end),...
        'last_phase',event(3,end),'completed',w.completed,'attempted',w.seq,'count',n,'failed',w.failed);
    jp=fullfile(w.root,sprintf('commit_%06d.json',chunk));
    if strcmp(w.fault,'JOURNAL_INTERRUPTION'), t003_json([jp '.partial'],journal); error('R2:Injected','JOURNAL_INTERRUPTION'); end
@@ -71,7 +75,7 @@ methods
   assert(~w.closed&&~w.broken); w.flush();
   sim='FAIL'; if w.completed==w.metadata.N&&~w.failed, sim='PASS'; end
   t003_json_atomic_r2(fullfile(w.root,'RAW_FINAL.json'),struct('simulation_status',sim,'evidence_status','RAW_COMMITTED_PENDING_METRICS',...
-    'completed',w.completed,'attempted',w.seq,'chunks',w.chunks,'bytes',w.bytes,'last_hash',w.previous,'max_rows',w.maxRows,'max_buffer_bytes_estimate',w.maxBufferBytes,'elapsed',toc(w.started)));
+    'metadata_sha256',w.metadataHash,'completed',w.completed,'attempted',w.seq,'chunks',w.chunks,'bytes',w.bytes,'last_hash',w.previous,'max_rows',w.maxRows,'max_buffer_bytes_estimate',w.maxBufferBytes,'elapsed',toc(w.started)));
   w.closed=true;
  end
 end
