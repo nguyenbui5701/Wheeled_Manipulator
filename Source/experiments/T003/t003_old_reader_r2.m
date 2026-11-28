@@ -20,7 +20,7 @@ if v==H5ML.get_constant_value('H5T_REFERENCE'), k='H5T_REFERENCE'; else, k=num2s
 end
 function dims=sizeOf(d)
 s=H5D.get_space(d); c=onCleanup(@()H5S.close(s));
-[~,dims]=H5S.get_simple_extent_dims(s); dims=fliplr(double(dims));
+[dims,~]=H5S.get_simple_extent_dims(s); dims=fliplr(double(dims));
 end
 function r=record(f,m,i,j)
 r=[];
@@ -57,9 +57,9 @@ if H5A.exists(obj,'MATLAB_empty')&&attr(obj,'MATLAB_empty')
     return
 end
 if strcmp(cls,'struct')
-    v=struct(); info=H5G.get_info(obj);
-    for k=0:double(info.nlinks)-1
-        name=H5L.get_name_by_idx(obj,'.','H5_INDEX_NAME','H5_ITER_INC',k,'H5P_DEFAULT');
+    v=struct(); count=H5G.get_num_objs(obj);
+    for k=0:double(count)-1
+        name=H5G.get_objname_by_idx(obj,k);
         child=H5O.open(obj,name,'H5P_DEFAULT'); c=onCleanup(@()H5O.close(child));
         v.(name)=decode(child); clear c
     end

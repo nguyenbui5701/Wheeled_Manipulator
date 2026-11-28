@@ -2,6 +2,9 @@ function out=t003_recovery_r2(src,outputRoot,expectedHead,owner,pdf)
 % Read-only R2A. No case runner or new trajectory. All original files remain untouched.
 repo=fileparts(fileparts(fileparts(fileparts(mfilename('fullpath')))));
 assert(strcmpi(char(java.io.File(pwd).getCanonicalPath()),repo));
+for n={'t003_recovery_r2','t003_old_reader_r2','t003_compare_r2','t003_metrics_r2','t003_eval','t002_inventory','t002_sha256','wmm_config'}
+    assert(startsWith(char(java.io.File(which(n{1})).getCanonicalPath()),[repo filesep],'IgnoreCase',true));
+end
 [rc,v]=system('git rev-parse HEAD'); assert(rc==0&&strcmp(strtrim(v),expectedHead));
 [rc,v]=system('git status --porcelain --untracked-files=all'); assert(rc==0&&isempty(strtrim(v)));
 [rc,v]=system('git symbolic-ref -q HEAD'); assert(rc==1&&isempty(strtrim(v)));
@@ -18,7 +21,8 @@ t003_json(fullfile(out,'recovery_receipt.json'),audit);
 answ=input('Confirm no active writer and no other T003 attempt: type READ_ONLY_CONFIRMED: ','s');
 audit.attestation=answ; assert(strcmp(answ,'READ_ONLY_CONFIRMED'));
 audit.original_pre=t002_inventory(owner,pdf); audit.git_pre=sourceCheck(repo);
-ledger=jsondecode(fileread(fullfile(src,'long_ledger.json'))); assert(numel(ledger)==24);
+audit.ledger_sha256_pre=t002_sha256(fullfile(src,'long_ledger.json'));
+ledger=jsondecode(fileread(fullfile(src,'long_ledger.json'))); assert(numel(ledger)==24); if isstruct(ledger), ledger=num2cell(ledger); end
 inventory=dir(fullfile(src,'**','*')); inventory=inventory(~[inventory.isdir]);
 inv=struct('path',{},'bytes',{},'mtime',{});
 for k=1:numel(inventory)
@@ -31,13 +35,13 @@ for i=1:24
     ID=sprintf('B%d',floor((i-1)/6)); modes={'ZERO','PAPER_OPPOSING'}; mode=modes{1+mod(floor((i-1)/3),2)};
     hs=[.01,.005,.0025]; j=1+mod(i-1,3); h=hs(j); N=round(50/h);
     label=sprintf('LONG_%s_%s_H%d',ID,mode,j);
-    assert(strcmp(ledger(i).label,label));
+    assert(strcmp(ledger{i}.label,label));
     file=fullfile(src,[label '_raw.mat']);
-    row=struct('index',i,'label',label,'original_status',ledger(i).status,'status','HOLD','coverage',0,'source',file,'expected_steps',N);
+    row=struct('index',i,'label',label,'original_status',ledger{i}.status,'status','HOLD','coverage',0,'source',file,'expected_steps',N);
     if i>6
         hits=dir(fullfile(src,[label '*']));
         row.artifacts={hits.name};
-        if isempty(hits)&&strcmp(ledger(i).status,'BLOCKED_DEPENDENCY'), row.status='NO_CASE_ARTIFACT_AT_ATTESTED_LOCATION'; else, row.status='UNCERTAIN_ATTEMPT_HOLD'; end
+        if isempty(hits)&&strcmp(ledger{i}.status,'BLOCKED_DEPENDENCY'), row.status='NO_CASE_ARTIFACT_AT_ATTESTED_LOCATION'; else, row.status='UNCERTAIN_ATTEMPT_HOLD'; end
     else
         try
             d=dir(file); assert(numel(d)==1&&~d.isdir);
@@ -66,6 +70,7 @@ for i=1:24
                 next=get(n,0); maxres=max(maxres,check(next,n,0,n*h,p,ID,mode));
                 maxrk=max(maxrk,t003_compare_r2(next.x,y+h*(ks{1}+2*ks{2}+2*ks{3}+ks{4})/6,false));
                 prev=next; row.coverage=row.coverage+1;
+                row.last_verified_step=n;
                 if mod(n,256)==0, fprintf('%s %d/%d read-only\n',label,n,N); drawnow limitrate; end
             end
             row.max_algebra=maxres; row.max_rk4=maxrk;
@@ -87,6 +92,13 @@ for i=1:24
             d=dir(file); row.sha256_post=t002_sha256(file);
             assert(strcmp(row.sha256_pre,row.sha256_post)&&d.bytes==row.bytes&&d.datenum==row.mtime);
             mm{i}=metrics; row.derived_metrics=metrics;
+            % Compact numeric accepted-node plot arrays, no whole raw cell load.
+            plotdata=zeros(N+1,25);
+            [get,~,~,~,closeReader]=t003_old_reader_r2(file);
+            for ii=0:N, z=get(ii,0); plotdata(ii+1,:)=[z.t z.X' z.Xd' z.e' z.kb' z.tau_cmd' z.tau_log']; end
+            clear closeReader get
+            save(fullfile(out,[label '_derived_plotdata.mat']),'plotdata');
+            t003_r2_plot(out,[label '_derived'],plotdata,metrics,zeros(N+1,1));
             save(fullfile(out,[label '_derived_metrics.mat']),'metrics','row');
         catch E
             clear closeReader get
@@ -110,6 +122,8 @@ for i=[1 4], for j=0:1
 end,end
 t003_json(fullfile(out,'derived_refinement.json'),ref);
 audit.original_post=t002_inventory(owner,pdf); audit.git_post=sourceCheck(repo);
+audit.ledger_sha256_post=t002_sha256(fullfile(src,'long_ledger.json'));
+assert(strcmp(audit.ledger_sha256_pre,audit.ledger_sha256_post));
 assert(isequal(audit.git_pre,audit.git_post)&&isequal(audit.original_pre,audit.original_post));
 audit.status='RECOVERY_RECORDED_G3_HOLD'; audit.utc_end=char(datetime('now','TimeZone','UTC'));
 t003_json(fullfile(out,'recovery_receipt.json'),audit);
