@@ -18,7 +18,7 @@ for k=1:K
     if ~isstruct(v)||~isfield(v,names{2}), continue; end
     v=v.(names{2});
  end
- assert(ismatrix(v)&&isreal(v));
+ assert(ismatrix(v)); if ~isstruct(v), assert(isreal(v)); end
  nrow(k)=size(v,1); ncol(k)=size(v,2); offset(k)=uint64(numel(values)+1);
  if isa(v,'double'), kind(k)=1; vals=v(:);
  elseif islogical(v), kind(k)=2; vals=double(v(:));

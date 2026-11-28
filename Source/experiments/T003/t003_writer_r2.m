@@ -11,6 +11,8 @@ methods
   assert(isfolder(outputRoot)); root=char(java.io.File(outputRoot).getCanonicalPath());
   approved='D:\dktn\Results\T003_R2B';
   assert(strcmpi(root,approved)||startsWith([root filesep],[approved filesep],'IgnoreCase',true));
+  repo=fileparts(fileparts(fileparts(fileparts(mfilename('fullpath')))));
+  assert(~startsWith([root filesep],[repo filesep],'IgnoreCase',true));
   assert(~isempty(regexp(meta.label,'^[A-Za-z0-9_]+$','once')));
   w.root=fullfile(root,meta.label); assert(java.io.File(w.root).mkdir());
   w.metadata=meta; w.fault=fault; w.started=tic; w.reset();
@@ -24,7 +26,7 @@ methods
    assert(isfield(r,'ok')&&islogical(r.ok)&&isscalar(r.ok));
    q=w.seq+1; i=floor((q-2)/5)+1; j=mod(q-2,5)+1;
    if q==1, i=0; j=0; elseif j==5, j=0; end
-   assert(r.step==i&&r.stage==j);
+   assert(r.step==i&&r.stage==j&&i<=w.metadata.N);
    [k,a,b,o,n,v]=t003_pack_r2(r); col=w.nr+1; assert(col<=1281);
    present=k~=0; o(present)=o(present)+uint64(numel(w.values));
    w.kind(:,col)=k; w.nrow(:,col)=a; w.ncol(:,col)=b; w.offset(:,col)=o; w.count(:,col)=n;
@@ -47,7 +49,7 @@ methods
    offset=w.offset(:,1:n); count=w.count(:,1:n); values=w.values; event=w.event(:,1:n);
    chunk=w.chunks+1; name=sprintf('chunk_%06d.mat',chunk); dst=fullfile(w.root,name); tmp=[dst '.partial'];
    assert(~isfile(tmp)&&~isfile(dst)); w.inject('BEFORE_SAVE');
-   save(tmp,'kind','nrow','ncol','offset','count','values','event','-v7');
+   save(tmp,'kind','nrow','ncol','offset','count','values','event','-v7.3');
    actual=load(tmp,'-mat'); expected=struct('kind',kind,'nrow',nrow,'ncol',ncol,'offset',offset,'count',count,'values',values,'event',event);
    t003_compare_r2(actual,expected,true);
    digest=t002_sha256(tmp); d=dir(tmp); w.inject('BEFORE_PUBLICATION');

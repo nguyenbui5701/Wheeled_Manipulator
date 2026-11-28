@@ -25,14 +25,14 @@ for i=1:numel(j)
    if C.kind(field,k)~=0, assert(double(C.offset(field,k))==nextValue); nextValue=nextValue+double(C.count(field,k)); end
   end
   v=t003_unpack_r2(C,k);
-  assert(v.step==step&&v.stage==stage&&isequal(C.event(:,k),double([q;step;stage;v.ok;stage==0&&v.ok])));
+  assert(step<=meta.N&&v.step==step&&v.stage==stage&&isequal(C.event(:,k),double([q;step;stage;v.ok;stage==0&&v.ok])));
   if stage==0&&v.ok, completed=step; end
   failed=~v.ok;
  end
  assert(nextValue==numel(C.values)+1);
  assert(a.completed==completed&&a.attempted==a.last_event&&a.failed==failed&&a.count==a.last_event-a.first_event+1);
  assert(a.first_step==C.event(2,1)&&a.last_step==C.event(2,end)&&a.last_phase==C.event(3,end));
- starts(i)=a.first_event; ends(i)=a.last_event; last=a.last_event; prev=a.sha256; journals{i}=a; clear C
+ starts(i)=a.first_event; ends(i)=a.last_event; last=a.last_event; prev=a.sha256; journals{i}=a; C=[];
 end
 summary=struct('completed',completed,'attempted',last,'chunks',numel(j),'failed',failed,'status','INTERRUPTED_OR_UNKNOWN','last_hash',prev);
 if isfile(fullfile(root,'RAW_FINAL.json'))

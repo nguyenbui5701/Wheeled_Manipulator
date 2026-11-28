@@ -1,0 +1,2 @@
+# Final format decision
+MAT v7.3 flat numeric chunks (design-compatible); no per-record HDF5 cells or refs. Earlier draft R2B_SCHEMA.md mentioned -v7; this report supersedes that proposal. Resource gates still held pending actual MATLAB.
