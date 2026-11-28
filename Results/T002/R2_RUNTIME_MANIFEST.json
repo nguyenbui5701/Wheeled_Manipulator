@@ -1,0 +1,191 @@
+{
+  "task": "T002-R2",
+  "runtime_head": "7cd661eb9e7fb4e1843f2bf2dfe424b7b3969694",
+  "runtime_tree": "78eb9af8d6cff0a26d3bf62da036b66660b024d5",
+  "authorization_main": "e2dd1c30b8d39e39435095200bfe9f132e07e62d",
+  "task_blob": "9944de08adfeac047385362f8e111198a51185c8",
+  "rules_blob": "67cf4f1103a23131b990876a89a8ae83c129aef0",
+  "sa_review": 6096571955,
+  "owner_archive": {
+    "name": "T002_R2_evidence_20261128_144515_0cbf74d2.zip",
+    "sha256": "9c4425ae84ac187a8db47865f26a72e4247dfa34cfbb7e5b0ceb6f7e4e3be180",
+    "bytes": 1105260,
+    "entries": 23,
+    "crc_pass": 23,
+    "payload_sha256_pass": 21,
+    "inner_artifact_hashes_pass": 8
+  },
+  "review_bundle": {
+    "name": "T002_R2_SA_review_bundle.zip",
+    "bytes": 1338335,
+    "entries": 11,
+    "sha256": "e20da4bccc62923752359b1d4287508563ba9b8953ad3430c351d6294712bd3b",
+    "manifest_sha256": "163d8ad1d989114c6ed8a9e389fe338ccce983029f945f41bae5822168abb1fc",
+    "review_summary_sha256": "38020fbe860d09dd7a82133cafb7f98cc6f283ae928a49f54caf63cb4e86f190",
+    "review_script_sha256": "018187d0526179188d4d0b92e2e09ca974015a545ecd6037f673da94a289ec0e",
+    "hp_rows_sha256": "a311332b90346eb5fc288e8e00fb323470753659e93efe84f5826a862d3f6e64",
+    "review_log_sha256": "569f8be4553da26274ebcc4421f5f50998178c6a51d32c85eeb560c6b4666410"
+  },
+  "runtime": {
+    "matlab": "23.2.0.2515942 (R2023b) Update 7",
+    "outer_rc": 0,
+    "inner_rc": 0,
+    "retry_count": 0,
+    "status": "OWNER_TESTS_PASS_PENDING_SA",
+    "private_patch_counts": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "private_patch_sha256": "44a3547563b7d547444c7b4793a9fe9c340334c289aa245a68ad4ca22019264a",
+    "controller_executed": false,
+    "source_sha256_pre_post_inner_outer": "EXACT_MATCH",
+    "source_blobs_remote_match": 24,
+    "matlab_paths_match": 21,
+    "original_hashes_pre_post_and_local_match": 5,
+    "clean_checkout_receipt": true,
+    "launcher_sha256": "7df2620d1142d4fd98238f8ac77c0744e04715373afd91a48fe4757110235101"
+  },
+  "oracle": {
+    "precision": 90,
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "mpmath": "1.3.0",
+    "r1_input_identity": 312,
+    "r1_hp_identity": 312,
+    "actual_regular_rng_identity": 300,
+    "regular": 300,
+    "near": 12,
+    "singular": 6,
+    "singular_pass": 6,
+    "forward_tol": 1e-7,
+    "hp_congruent_vs_hp_reduced_regular": 2.19896189037973e-90,
+    "hp_congruent_vs_hp_reduced_near": 9.199210483778477e-79,
+    "methods": [
+      {
+        "method": "direct",
+        "regular_failures": 0,
+        "regular_hp_max": 8.619717275492349e-15,
+        "near_failures": 12,
+        "near_hp_max": 0.00268909213424479,
+        "near_backward_max": 5.886842219144738e-17
+      },
+      {
+        "method": "normal_rhs",
+        "regular_failures": 0,
+        "regular_hp_max": 6.02910821189018e-15,
+        "near_failures": 6,
+        "near_hp_max": 0.002690018027463269,
+        "near_backward_max": 6.51822958478975e-17
+      },
+      {
+        "method": "unshifted_full_force_QR",
+        "regular_failures": 0,
+        "regular_hp_max": 3.967361630900775e-15,
+        "near_failures": 0,
+        "near_hp_max": 5.480847118350092e-8,
+        "near_backward_max": 2.0578219511481803e-13
+      },
+      {
+        "method": "shifted_QR",
+        "regular_failures": 0,
+        "regular_hp_max": 3.917286185080068e-15,
+        "near_failures": 0,
+        "near_hp_max": 4.851873156406898e-11,
+        "near_backward_max": 3.4207525690754354e-13
+      },
+      {
+        "method": "mixed",
+        "regular_failures": 0,
+        "regular_hp_max": 2.1021945105374733e-15,
+        "near_failures": 0,
+        "near_hp_max": 5.485269365979085e-8,
+        "near_backward_max": 2.0576806690882198e-13
+      },
+      {
+        "method": "reduced",
+        "regular_failures": 0,
+        "regular_hp_max": 2.496289776637105e-15,
+        "near_failures": 0,
+        "near_hp_max": 5.713674356358737e-16,
+        "near_backward_max": 3.4215199352366124e-13
+      }
+    ]
+  },
+  "matrix": {
+    "analytic_tolerance": 1e-10,
+    "independent_AS_max": 4.2235703907844766e-18,
+    "independent_SE_max": 1.564684858660974e-16,
+    "independent_power_max": 7.127160472223788e-16,
+    "source_M_max": 1.71001182461199e-16,
+    "source_Cv_max": 4.886873367543068e-16,
+    "source_Cskew_max": 6.308481398531139e-16,
+    "source_J_max": 7.850462293418876e-17,
+    "source_dJ_max": 3.694754942623131e-16,
+    "source_dS_max": 1.5612511283791264e-17,
+    "min_eig_M": 0.0002,
+    "min_eig_Mn": 0.011892583326464621,
+    "derivative_tol": 0.000001,
+    "derivative_max": 2.2592088907591524e-8,
+    "reference_derivative_max": 1.0527118066150365e-10,
+    "qr_reconstruction_max": 8.016912337348039e-16,
+    "qr_orthogonality_max": 8.197770215589935e-16,
+    "mixed_asymmetry": 1.8053616961367482
+  },
+  "openloop": {
+    "horizon": 1,
+    "steps": [
+      0.01,
+      0.005,
+      0.0025
+    ],
+    "trajectories": 18,
+    "transitions_recomputed": 4200,
+    "energy_tolerance": 0.000001,
+    "cases": [
+      {
+        "config": "PAPER_FULLTRACK",
+        "coarse_error": 2.544677335784306e-11,
+        "fine_error": 1.5925188650595885e-12,
+        "ratio": 15.97894625687269,
+        "energy_drift_max": 3.3603675397841926e-13,
+        "fk_max": 1.1102230246251565e-16,
+        "rk4_transition_max": 4.440892098500626e-16
+      },
+      {
+        "config": "SOURCE_HALFTRACK",
+        "coarse_error": 3.171290017269204e-11,
+        "fine_error": 1.986063447314116e-12,
+        "ratio": 15.96771755483415,
+        "energy_drift_max": 8.405776075193216e-14,
+        "fk_max": 1.1102230246251565e-16,
+        "rk4_transition_max": 8.881784197001252e-16
+      },
+      {
+        "config": "LEGACY_GEOMETRY",
+        "coarse_error": 3.1110505203930785e-11,
+        "fine_error": 1.9484029151755223e-12,
+        "ratio": 15.967182640520834,
+        "energy_drift_max": 7.886052921790565e-14,
+        "fk_max": 2.220446049250313e-16,
+        "rk4_transition_max": 8.881784197001252e-16
+      }
+    ]
+  },
+  "disposition": {
+    "owner_runtime": "PASS",
+    "independent_numerical_review": "PASS_PENDING_SA",
+    "non_cartesian": "ASSERTION_PATH_COMPLETED_PER_RECEIPT; individual raw receipts incomplete",
+    "G2": "HOLD",
+    "T003": "HOLD",
+    "source_mutations": 0,
+    "merge": false
+  },
+  "limitations": [
+    "No local MATLAB replay or direct access to Owner checkout. 24 Git blob IDs and sizes compared to exact complete remote tree, inner/outer SHA256 receipts agree pre/post; separate remote content SHA256 rehash not completed (connector call limit).",
+    "Private patch bytes not redistributed or independently retrieved; count/hash/status Owner receipt only.",
+    "Individual non-Cartesian MATLAB raw input/output receipts incomplete; original assertions reached according to frozen runner and successful final receipt. SA may request narrowly scoped supplemental evidence.",
+    "One independent offline reader attempt stopped on empty MATLAB char field representation; final reader corrected only interpretation, then rc0. No Owner MATLAB retry or production/source modifications."
+  ]
+}
