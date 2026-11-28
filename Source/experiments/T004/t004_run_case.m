@@ -1,0 +1,66 @@
+function result=t004_run_case(out,cluster,mode,T,authorization)
+% Each call is one complete independent diagnostic/evaluation; never resumes.
+spec=t004_clusters(cluster); assert(strcmp(authorization,spec.token)&&any(strcmp(spec.kind,{'Q4','Q5a','Q5b','Q6_ZERO','Q6_PAPER_OPPOSING'}))&&strcmp(mode,spec.mode)&&T==spec.T,'T004:Held','Case not authorized');
+assert(isfolder(out)&&isempty(dir(fullfile(out,'tick_*.mat'))),'T004:Attempt','Fresh attempt required');
+cfg=n0_config(); p=wmm_config('PAPER_FULLTRACK'); pTruth=p; x=p.x0; previous=[]; uPrev=zeros(4,1);
+metric=t004_metrics([],'init'); timing=zeros(round(T/cfg.Ts),1); nTiming=0; acceptedTicks=0; lastHash='GENESIS';
+result=struct('status','HOLD','mode',mode,'requested_T',T,'accepted_ticks',0,'accepted_steps',0,'failed_tick',[],'failed_phase','','last_hash',lastHash);
+% Flat raw columns: time, substep (0..5), stage(0 node,1..4 RK4), observation valid,
+% state9,X4,dX4,Xd4,dXd4,kb4,e4,ev4,margin4,cmd4,applied4,D4,rhs9. Total 66.
+columns={'t','substep','stage','valid','x(9)','X(4)','dX(4)','Xd(4)','dXd(4)','kb(4)','e(4)','ev(4)','margin(4)','command(4)','applied(4)','D(4)','rhs(9)'};
+t004_io('json',fullfile(out,'case_config.json'),struct('cluster',cluster,'mode',mode,'T',T,'cfg',cfg,'p',p,'columns',{columns},'ncols',66));
+a=t004_observe(0,x,pTruth); metric=t004_metrics(metric,'observe',a); 
+for k=0:round(T/cfg.Ts)-1
+ tk=k*cfg.Ts; raw=nan(26,66); n=0; solve=[]; cmd=[]; u=[]; phase='SOLVE'; err=[]; stop=false; tickCompleted=0;
+ try
+  solve=n0_solve(tk,x,uPrev,p,cfg,previous);
+  if ~isempty(solve.wall_s), nTiming=nTiming+1; timing(nTiming)=solve.wall_s; end
+  if ~solve.accepted, phase=['SOLVER_' solve.status]; stop=true;
+  else
+   cmd=solve.u; u=cmd; assert(all(abs(u)<=60)); 
+   metric=t004_metrics(metric,'control',cmd,u,cfg.Ts);
+   n=n+1; raw(n,1:4)=[tk 0 0 0]; raw(n,5:13)=x'; raw(n,46:49)=cmd'; raw(n,50:53)=u';
+   a=t004_observe(tk,x,pTruth); raw(n,:)=row(a,0,0,cmd,u,nan(4,1),nan(9,1)); 
+   for l=1:5
+    t=(5*k+l-1)*cfg.hPlant; base=x; ks=zeros(9,4); stages=repmat(a,1,4);
+    for j=1:4
+     phase=sprintf('RK4_%d_%d',l,j);
+     if j==1, y=base; tj=t; elseif j==2, y=base+cfg.hPlant*ks(:,1)/2; tj=t+cfg.hPlant/2; elseif j==3, y=base+cfg.hPlant*ks(:,2)/2; tj=t+cfg.hPlant/2; else, y=base+cfg.hPlant*ks(:,3); tj=t+cfg.hPlant; end
+     n=n+1; raw(n,1:4)=[tj l j 0]; raw(n,5:13)=y'; raw(n,46:49)=cmd'; raw(n,50:53)=u';
+     a=t004_observe(tj,y,pTruth); raw(n,:)=row(a,l,j,cmd,u,nan(4,1),nan(9,1)); metric=t004_metrics(metric,'observe',a);
+     if any(a.margin<0), phase='ACTUAL_STAGE_VIOLATION'; stop=true; break; end
+     [ks(:,j),~,D]=wmm_truth(tj,y,u,pTruth,mode); raw(n,54:57)=D'; raw(n,58:66)=ks(:,j)'; stages(j)=a;
+    end
+    if stop, break; end
+    phase='ACCEPTED_NODE'; next=base+cfg.hPlant/6*(ks(:,1)+2*ks(:,2)+2*ks(:,3)+ks(:,4)); tn=(5*k+l)*cfg.hPlant;
+    n=n+1; raw(n,1:4)=[tn l 0 0]; raw(n,5:13)=next'; raw(n,46:49)=cmd'; raw(n,50:53)=u';
+    a=t004_observe(tn,next,pTruth); raw(n,:)=row(a,l,0,cmd,u,nan(4,1),nan(9,1)); metric=t004_metrics(metric,'observe',a);
+    if any(a.margin<0), phase='ACTUAL_NODE_VIOLATION'; stop=true; break; end
+    x=next; metric=t004_metrics(metric,'step',stages,u,cfg.hPlant); tickCompleted=tickCompleted+1;
+   end
+  end
+ catch E
+  stop=true; err=struct('id',E.identifier,'message',getReport(E,'extended','hyperlinks','off'),'stack',E.stack);
+ end
+ if ~stop&&tickCompleted==5, acceptedTicks=acceptedTicks+1; previous=solve.z; uPrev=u; phase='COMPLETE'; end
+ % One bounded file per attempted tick; no numerical loop reads evidence.
+ payload=struct('tick',k,'raw',raw(1:n,:),'solver',solve,'last_accepted_state',x,'completed_substeps',tickCompleted,'metric',metric,'phase',phase,'exception',err);
+ id=t004_io('mat',fullfile(out,sprintf('tick_%06d.mat',k)),payload);
+ journal=struct('tick',k,'previous_sha256',lastHash,'mat',id,'rows',n,'completed_substeps',tickCompleted,'phase',phase,'accepted_steps',metric.steps,'accepted_ticks',acceptedTicks,'J',metric.J);
+ ji=t004_io('json',fullfile(out,sprintf('commit_%06d.json',k)),journal); lastHash=ji.sha256;
+ result.accepted_ticks=acceptedTicks; result.accepted_steps=metric.steps; result.last_hash=lastHash;
+ fprintf('%s tick=%d steps=%d phase=%s\n',cluster,k,metric.steps,phase);
+ if stop, result.failed_tick=k; result.failed_phase=phase; result.status='FAILED_PARTIAL'; break; end
+end
+metric=t004_metrics(metric,'final',T); result.metric=metric; result.last_accepted_state=x;
+if metric.full_horizon&&isempty(result.failed_tick), result.status='FULL_HORIZON_RECORDED_PENDING_SA'; end
+timing=sort(timing(1:nTiming)); result.solver_count=nTiming;
+if nTiming>0, result.timing=struct('p50',quant(timing,.5),'p95',quant(timing,.95),'max',timing(end),'deadline_misses',sum(timing>cfg.Ts)); else, result.timing=[]; end
+t004_io('json',fullfile(out,'case_terminal.json'),result);
+end
+function v=row(a,l,j,cmd,u,D,rhs)
+v=[a.t l j 1 a.x' a.X' a.dX' a.Xd' a.dXd' a.kb' a.e' a.ev' a.margin' cmd' u' D' rhs'];
+end
+function v=quant(x,p)
+a=1+(numel(x)-1)*p; i=floor(a); v=x(i)+(a-i)*(x(ceil(a))-x(i));
+end
