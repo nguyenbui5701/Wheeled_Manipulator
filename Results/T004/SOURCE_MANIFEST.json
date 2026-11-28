@@ -1,0 +1,172 @@
+{
+  "task": "T004-A",
+  "authorization_main": "a9980796d74bff08d3b73f8610eb3c531a0bf460",
+  "design_base": "89a254a3f9a2557b8c646ea9ba76aca50e0eb0c5",
+  "source_head": "4f55870e63b081986fa4291e6efb66ad4c7e4112",
+  "base_count": 65,
+  "final_tree_count": 88,
+  "model_pins": [
+    {
+      "path": "Source/model/wmm_config.m",
+      "blob": "3d31fcf076aed91cbf4ca0c9eefc14138911d76a"
+    },
+    {
+      "path": "Source/model/wmm_matrices.m",
+      "blob": "a86d40df082560b4df530cabdb5cdf66d08ec02f"
+    },
+    {
+      "path": "Source/model/wmm_reduced.m",
+      "blob": "9695a04a5037512a5709fe1e5ce0c9960c59a688"
+    },
+    {
+      "path": "Source/model/wmm_rhs.m",
+      "blob": "8ccc1343a4f66a8b74dc2ca7c2c3cd615d0bfcc5"
+    },
+    {
+      "path": "Source/model/wmm_step.m",
+      "blob": "3c1b546631434fc2b58deb1df950fa44f89a91d9"
+    },
+    {
+      "path": "Source/model/wmm_truth.m",
+      "blob": "7e6ae4bc30b94c46e972b2ce13f9c7bff37e2634"
+    },
+    {
+      "path": "Source/model/wmm_validate.m",
+      "blob": "c02ab9a5e975c66008d0c564063956e15ae93a32"
+    },
+    {
+      "path": "Source/reference/wmm_reference.m",
+      "blob": "52af5ea7b7227da4ae77f61c1e7daaef391e4428"
+    },
+    {
+      "path": "Source/reference/wmm_bound.m",
+      "blob": "0415ff8326641eb7fae9605efbf701033104c709"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Source/controllers/nmpc/n0_admission.m",
+      "blob": "687c4f04d5da2309b1ed71884eac8dc198e71be5",
+      "bytes": 571,
+      "sha256": "4dccb00523b7fe938d69284777e07e75488ae3685845ff17d18638ef1f7ca827"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_config.m",
+      "blob": "1081e38cedd6c7924dfafa2824bdb79e88cd4d63",
+      "bytes": 328,
+      "sha256": "c13170081c10ed803a980694e134b6273bd92fb77770ea59bf2ac2aa9d5b5e1e"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_constraints.m",
+      "blob": "36fad4c12a9ed41497ec52447a772f8ded2da932",
+      "bytes": 164,
+      "sha256": "61851f96a546e201e6d29016a725dd7f8b3a5346da0511f1c826eb20a5036a38"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_cost.m",
+      "blob": "10416e8d2dd99699223cf7e4d927f478616409c9",
+      "bytes": 470,
+      "sha256": "f3cc848fb884568df4edd531dec003b65e233357f2303550390a16b73dfbb4b8"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_options.m",
+      "blob": "64781cda40045e51d10ac41c691b4f919debd9c6",
+      "bytes": 430,
+      "sha256": "9108b29d0987e95ebc9d995978e0fc4025636adf0fa14e4249e004bb86cd6365"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_predict.m",
+      "blob": "6d812a8c7d9ca9654d30e13493a8c2860ec82b8c",
+      "bytes": 1301,
+      "sha256": "802ed49cf5bd9a256ae5846319dd1efde40ea9833980119cc8cd8dbbc5478ac0"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solve.m",
+      "blob": "4554b5ec604935992fe36196128c35fc31a4e533",
+      "bytes": 202,
+      "sha256": "680f196f9b5a6bc73bc982b37b9a0850d3fa522b6acfa590f4067ecacc5e58dc"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solver_call.m",
+      "blob": "549864960ec291f46fafe5f1c6f7d4e7341af01a",
+      "bytes": 1254,
+      "sha256": "c9ce7324e7e96fc96ca92a186ca5253a48d4db446944892d1f214a7038cd681c"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_verify_solution.m",
+      "blob": "1867331c314dc59d3e65568f5aec0c70cb60345f",
+      "bytes": 1835,
+      "sha256": "dcabc9e81b5ecd1a1a26e79115fbd7309ec95c7d8256a166bb17103ca4f0e83c"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_warm_start.m",
+      "blob": "6e27c2b65310f0ebfdc0e5f0383849b04f4c5848",
+      "bytes": 394,
+      "sha256": "c381ce08478a6ed72d3d63d264a5469ff2b5ca979ba43fe12ec303ec4f43ecd1"
+    },
+    {
+      "path": "Source/experiments/T004/t004_clusters.m",
+      "blob": "084bb3208e454612038b18c5f0250cdec4cffb48",
+      "bytes": 705,
+      "sha256": "73d892a5125fdd00bd94e38da5cc0e5b3980d254c7d5b8458e7f5f36b8e1893c"
+    },
+    {
+      "path": "Source/experiments/T004/t004_entry.m",
+      "blob": "cc87d462b74c2fa2f30395b9d289951788f4d8b3",
+      "bytes": 10076,
+      "sha256": "04c6f13e64ed04c8685ebbb119cde6c78b12c8d9c17216cd2d31f709e8e5d71d"
+    },
+    {
+      "path": "Source/experiments/T004/t004_io.m",
+      "blob": "118b2ded346301efcc38faea4b41380b940d63c3",
+      "bytes": 7158,
+      "sha256": "9d106b54c38162b0e7187b9856b9706ddcb2f26974eda6b993972fc043c2cf19"
+    },
+    {
+      "path": "Source/experiments/T004/t004_observe.m",
+      "blob": "8989be45557b10da29ecc094109a040cc9da4254",
+      "bytes": 426,
+      "sha256": "8e585fa4886070b0352a15aaec6a998d1c09416ae7c3182b93771486d2464cc0"
+    },
+    {
+      "path": "Source/experiments/T004/t004_plot.m",
+      "blob": "a4569ed09b6332c750bbac073e0c2dc70ad7e95a",
+      "bytes": 746,
+      "sha256": "338934bc865114ef42304d307f31955f4001fe6192ef81a86a6f0874fb93b9cc"
+    },
+    {
+      "path": "Source/experiments/T004/t004_run_case.m",
+      "blob": "bdc39e6200fab041c6b2a0a767e8e3c071c25dcc",
+      "bytes": 7066,
+      "sha256": "c7e1b63b05f41ff6ecdc6c34e0788f11e07daa7aa6bf9f3de5515df869bea1c9"
+    },
+    {
+      "path": "Source/metrics/t004_metrics.m",
+      "blob": "07855d32f2e3889f804da93fe21136e1764dd177",
+      "bytes": 2245,
+      "sha256": "939cb6746c551c1c5bcf0f0ea8e215fca907459a0b1d41a8b89d11ec1beff4b5"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_fixtures.m",
+      "blob": "c0cd7ffc7bc7f709d38d527e067c8792c5b57a20",
+      "bytes": 10961,
+      "sha256": "10f03a5fc5428b23ccc2666b097c579124952740dfe15aa35a0b0b4cf7fcf785"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle.m",
+      "blob": "61044b4af0e59e794fdbc14b358d9b981ced91bd",
+      "bytes": 878,
+      "sha256": "adc9aa543b38de57a0fd26468d25ef4c0f81c185aa50e5a02d6d5ed1b6edabff"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle_prediction.m",
+      "blob": "1b5910d4b2385a0d6c3c7d0489819fb21ca4b2a4",
+      "bytes": 748,
+      "sha256": "b03ede70ffb495a8af21ed35085d15f43bd4726f1db4b2ed4ba6671eca21fd32"
+    }
+  ],
+  "fixture_manifest_sha256": "0eab2ee3c1c01f09666c6a6f89fbf6781949f2c9e92c1e010e8610cd137cdcbd",
+  "ordered_ids_sha256": "ecc9d934919ed98923e93e1431f09cbec70ed9b730c56423ce1843e907aa204d",
+  "offline_zip_sha256": "20d1af5f73b57b80dd622c3047de9bbf2aaa6083015546bc6531e5b969f0561d",
+  "runtime": "HELD"
+}

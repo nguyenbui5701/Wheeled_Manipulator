@@ -1,0 +1,78 @@
+{
+  "config": "N0_DEV_V1",
+  "Q1": [
+    "API_OPTIONS",
+    "ANALYTIC_SQP",
+    "JSON_BOUNDARIES",
+    "BINARY_BOUNDARIES",
+    "MAT_ROUNDTRIP",
+    "ARCHIVE_AND_OWNERSHIP",
+    "PLOT_API",
+    "IO_NEGATIVES"
+  ],
+  "Q2": [
+    "MODEL_FK_DYNAMICS",
+    "REFERENCE_DERIVATIVE",
+    "PREDICTION_COST_CONSTRAINTS",
+    "PREVIEW_ABA",
+    "DIRECTIONAL_FD",
+    "METRIC_ANALYTIC"
+  ],
+  "Q3": [
+    "ADMISSION_NEGATIVES",
+    "WARM_AND_EXCEPTION",
+    "SINGLE_SOLVE"
+  ],
+  "expected": {
+    "API_OPTIONS": "exact options and R2023b Optimization Toolbox",
+    "ANALYTIC_SQP": "x=[1.5,.5], f=.5, exitflag>0, c<=1e-8, stationarity<=1e-5",
+    "JSON_BOUNDARIES": "UTF8 count/readback/parse; full bytes 262143/262144/262145/1048576",
+    "BINARY_BOUNDARIES": "exact count/SHA at 0/1/1048575/1048576/1048577",
+    "MAT_ROUNDTRIP": "flat dimensions and signed zero",
+    "ARCHIVE_AND_OWNERSHIP": "inventory, CRC, SHA, extracted bytes, no handle delta",
+    "PLOT_API": "four PNG exports",
+    "IO_NEGATIVES": "T004:Exists, T004:Identity, T004:ArchivePath",
+    "MODEL_FK_DYNAMICS": "3 fixed states incl singular task J, direct oracle <=1e-10, SPD, En, ZERO truth",
+    "REFERENCE_DERIVATIVE": "analytic and centered FD at 0,.3,50.2",
+    "PREDICTION_COST_CONSTRAINTS": "9x21,4x20,160x1, column order, RK4 oracle <=1e-10",
+    "PREVIEW_ABA": "preview 49.95 to50.95, deterministic A-B-A",
+    "DIRECTIONAL_FD": "1e-4,1e-5,1e-6 relative <=1e-6",
+    "METRIC_ANALYTIC": "constant/linear quadrature, partial, DU2, equality",
+    "ADMISSION_NEGATIVES": "EXITFLAG, DECISION (NaN/shape), TORQUE_BOUND, PREDICTION_INFEASIBLE, SOLVER_REPORT, N0:InitialConstraint",
+    "WARM_AND_EXCEPTION": "shift exact; T004:InjectedSolver no applied input",
+    "SINGLE_SOLVE": "one real N0 solve, strict independent acceptance"
+  },
+  "clusters": [
+    {
+      "id": "Q4",
+      "mode": "ZERO",
+      "T": 1,
+      "ticks": 20
+    },
+    {
+      "id": "Q5a",
+      "mode": "ZERO",
+      "T": 5,
+      "ticks": 100
+    },
+    {
+      "id": "Q5b",
+      "mode": "PAPER_OPPOSING",
+      "T": 5,
+      "ticks": 100
+    },
+    {
+      "id": "Q6_ZERO",
+      "mode": "ZERO",
+      "T": 50,
+      "ticks": 1000
+    },
+    {
+      "id": "Q6_PAPER_OPPOSING",
+      "mode": "PAPER_OPPOSING",
+      "T": 50,
+      "ticks": 1000
+    }
+  ],
+  "runtime": "HELD"
+}
