@@ -27,6 +27,13 @@ for k=1:numel(ids)
    moveChecked(fullfile(root,'RAW_FINAL.json'),fullfile(root,'RAW_FINAL.json.held')); moveChecked(j2,[j2 '.partial']);
  end
  post=snapshot(root); assert(~isequal(baseline,post)); e=expected(k);
+ changed={'chunk_000001.mat','commit_000001.json','chunk_000002.mat','chunk_000003.mat','commit_000001.json','commit_000001.json','RAW_FINAL.json'};
+ permitted={changed{k}};
+ if k==3, permitted{end+1}='chunk_000002.mat.held';
+ elseif k==5, permitted{end+1}='commit_000002.json';
+ elseif k==6, permitted{end+1}='commit_000001.json.held';
+ elseif k==7, permitted=[permitted {'RAW_FINAL.json.held','commit_000002.json','commit_000002.json.partial'}]; end
+ verifyMutation(baseline,post,permitted);
  switch ids{k}
   case 'CHUNK_BYTES', d=dir(a); assert(d.bytes==basej1.bytes+1);
   case 'MANIFEST_HASH', q=jsondecode(fileread(j1)); assert(strcmp(q.sha256,repmat('0',1,64))); q.sha256=basej1.sha256; assert(isequal(q,basej1)); t003_reader_file_identity_r2(a,basej1.sha256);
@@ -60,4 +67,16 @@ end
 function rows=snapshot(root)
 d=dir(fullfile(root,'*')); d=d(~[d.isdir]); [~,ix]=sort({d.name}); d=d(ix); rows=cell(1,numel(d));
 for i=1:numel(d), rows{i}=t003_reader_file_identity_r2(fullfile(root,d(i).name)); end
+end
+function verifyMutation(pre,post,allowed)
+names=@(rows)cellfun(@(x)basename(x.path),rows,'UniformOutput',false);
+a=names(pre); b=names(post); all=union(a,b); changed={};
+for i=1:numel(all)
+ x=find(strcmp(a,all{i})); y=find(strcmp(b,all{i}));
+ if isempty(x)||isempty(y)||~isequal(pre{x},post{y}), changed{end+1}=all{i}; end
+end
+assert(isequal(sort(changed),sort(allowed)),'R2FV:MutationScope','Unexpected mutation scope');
+end
+function s=basename(p)
+[~,n,e]=fileparts(p); s=[n e];
 end

@@ -43,6 +43,7 @@ for k=1:2
   out=fullfile(root,[stage '_attempt_' char(java.util.UUID.randomUUID())]); assert(java.io.File(out).mkdir());
   marker=fullfile(root,['CONSUMED_' stage '_' head '.marker']); rec.output=out; rec.marker=marker;
   rec.source_pre=source; rec.inputs_pre=inputs; rec.manifest=mi; rec.fixture=fi;
+  assert(isequal(source,t003_fv_source_r2(repo,head))&&isequal(inputs,t003_fv_inputs_r2(src,owner,pdf)),'R2FV:CommonIntegrity','Common pre-admission integrity mismatch');
   t003_json_atomic_r2(fullfile(out,'admission.json'),rec);
   assert(java.io.File(marker).createNewFile(),'R2FV:Consumed','Stage already consumed'); consumed=true;
   fprintf('SEGMENT_STAGE_START %s %s\n',stage,out); diary off
@@ -61,6 +62,7 @@ for k=1:2
  catch E
   if consumed, rec.status='FUNCTION_EXCEPTION_HOLD'; else, rec.status='STOP_NOT_INVOKED'; end
   rec.error_id=E.identifier; rec.error=getReport(E,'extended','hyperlinks','off'); rec.stack=E.stack; disp(rec.error);
+  if strcmp(E.identifier,'R2FV:CommonIntegrity'), shared=false; end
  end
  if stageLog
   try
@@ -90,7 +92,7 @@ for k=1:2
   d=dir(fullfile(out,'**','*')); d=d(~[d.isdir]); paths={};
   for j=1:numel(d)
    f=fullfile(d(j).folder,d(j).name); n=strrep(f(numel(out)+2:end),'\','/');
-   if contains(n,'_verify/')||contains(n,'/staged/')||contains(n,'/reject_stage/'), continue; end
+   if strcmp(n,'packaging.log')||contains(n,'_verify/')||contains(n,'/staged/')||contains(n,'/reject_stage/'), continue; end
    if endsWith(n,'.json')||endsWith(n,'.log')||endsWith(n,'.json.partial')||endsWith(n,'.json.held')||endsWith(n,'metadata.mat')||endsWith(n,'_derived.mat')||endsWith(n,'.png')||endsWith(n,'mapped.zip')||endsWith(n,'mapped.zip.sha256')
     paths{end+1}=n;
    end

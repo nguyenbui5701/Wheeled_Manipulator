@@ -48,6 +48,7 @@ try
   t003_reader_file_identity_r2(file,hashes{k});
   info=dir(file);
   report.smoke{end+1}=struct('label',labels{k},'records',51,'metric_residual',residual,'stored_checks',stored,'hdf_owned',owned,'raw_old_bytes',info.bytes,'raw_new_bytes',w.bytes,'writer_wall_s',elapsed,'source_sha256',hashes{k});
+  for j=0:4, assert(isempty(read(11,j))); end
   record(committed(w,summary,51,'CONTENT'));
   templates{ceil(k/2)}=old;
   t003_json_atomic_r2(fullfile(out,[labels{k} '_receipt.json']),report.smoke{end});
@@ -106,6 +107,7 @@ try
   identities=t003_fv_chunk_check_r2(w.root); [read,s]=t003_chunk_reader_r2(w.root);
   assert(strcmp(s.status,'INTERRUPTED_OR_UNKNOWN')&&s.attempted==e.committed&&s.completed==0&&~s.failed);
   if s.attempted==1, t003_compare_r2(read(0,0),old.nodes{1},true); else, assert(isempty(read(0,0))); end
+  assert(isequal(post,snapshot(w.root)));
   for j=0:4, assert(isempty(read(1,j))); end
   row=struct('id',active,'phase',phase,'identifier',failure.error_id,'message',phase,'anchor',stack(1).line,'caller_anchor',e.caller_anchor,'coverage',s.attempted,'completed',s.completed,'committed',s.attempted,'chunks',s.chunks,'raw_status',s.status,'simulation','NOT_FINAL','outcome','EXPECTED_REJECT','stack',stack,'error',faultError,'mutation_pre',{pre},'mutation_post',{post},'summary',s,'failure_receipt',failure,'journal',{identities});
   record(row); report.faults{end+1}=row; t003_json_atomic_r2(fullfile(out,[active '_receipt.json']),row); clear read w
@@ -138,7 +140,7 @@ try
      t003_json_atomic_r2(fullfile(out,sprintf('%s_read_%06d.json',label,i)),struct('step',i,'records_verified',count,'memory',samples{end}));
     end
    end
-   assert(count==5*N+1&&isempty(read(N+1,0)));
+   assert(count==5*N+1); for j=0:4, assert(isempty(read(N+1,j))); end
    % Metrics on synthetic fields only; not a scientific score.
    metric=t003_metrics_r2(read,N,.0025,N*.0025); samples{end+1}=t003_fv_memory_r2();
    clear read
@@ -153,8 +155,8 @@ try
      if mod(i,256)==0, oldSamples{end+1}=t003_fv_memory_r2(); end
     end
     oldfile=fullfile(out,[label '_legacy_raw.mat']); t=tic;
-    save(oldfile,'nodes','stages','-v7.3'); rr.old_wall_s=toc(t); rr.old_memory_before=oldBase; rr.old_memory_after=t003_fv_memory_r2(); oldSamples{end+1}=rr.old_memory_after; rr.old_samples=oldSamples; rr.old_peak_delta_bounds=[max(0,max(cellfun(@(x)x.working_set,oldSamples))-oldBase.working_set) max(0,rr.old_memory_after.lifetime_peak-oldBase.working_set)];
-    a=t003_reader_file_identity_r2(oldfile); rr.old_bytes=a.bytes; rr.reduction=1-rr.new_bytes/rr.old_bytes;
+    oldSamples{end+1}=t003_fv_memory_r2(); save(oldfile,'nodes','stages','-v7.3'); rr.old_wall_s=toc(t); rr.old_memory_before=oldBase; rr.old_memory_after=t003_fv_memory_r2(); oldSamples{end+1}=rr.old_memory_after; rr.old_samples=oldSamples; rr.old_peak_delta_bounds=[max(0,max(cellfun(@(x)x.working_set,oldSamples))-oldBase.working_set) max(0,rr.old_memory_after.lifetime_peak-oldBase.working_set)];
+    a=t003_reader_file_identity_r2(oldfile); rr.old_bytes=a.bytes; rr.old_total_disk_bytes=a.bytes; rr.reduction=1-rr.new_bytes/rr.old_bytes;
     clear nodes stages
     legacy=load(oldfile,'nodes','stages'); [read,~]=t003_chunk_reader_r2(w.root);
     t003_compare_r2(read(0,0),legacy.nodes{1},true);

@@ -72,6 +72,7 @@ for i=0:5
   metrics=t003_metrics_r2(@(n,j)t003_fv_metric_record_r2(A,N,n,j),N,h,T);
   saved=load(metID.path,'metrics','result');
   row.metrics_residual=t003_compare_r2(metrics,saved.metrics,false);
+  assert(metrics.raw_failed_evaluations==saved.metrics.raw_failed_evaluations&&metrics.grid_samples==saved.metrics.grid_samples&&metrics.full_horizon==saved.metrics.full_horizon&&metrics.raw_observed_violation==saved.metrics.raw_observed_violation);
   t003_compare_r2(rmfield(saved.result,'metrics'),res,true);
   t003_compare_r2(saved.result.metrics,saved.metrics,true);
   old=jsondecode(fileread(receiptID.path)); assert(strcmp(old.label,label)&&strcmp(old.status,'PASS')&&old.completed==N);
