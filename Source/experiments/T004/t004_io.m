@@ -59,7 +59,7 @@ end
 function value=decodeJSON(raw)
 % Reject malformed UTF-8 before parsing; replacement characters cannot launder bytes.
 b=double(raw(:)); lead=find(b>=194&b<=244); count=1+(b(lead)>=224)+(b(lead)>=240);
-required=[lead+1;lead(count>=2)+2;lead(count==3)+3];
+required=[lead+1;lead(count>=2)+2;lead(count==3)+3]; required=required(:);
 assert(all(required<=numel(b))&&isequal(sort(required),find(b>=128&b<=191))&&~any(b==192|b==193|b>=245),'T004:UTF8','Invalid UTF-8 sequence');
 j=lead(count>=2); second=b(j+1); first=b(j);
 assert(~any((first==224&second<160)|(first==237&second>=160)|(first==240&second<144)|(first==244&second>=144)),'T004:UTF8','Invalid UTF-8 scalar');

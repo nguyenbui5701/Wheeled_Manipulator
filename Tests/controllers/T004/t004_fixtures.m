@@ -68,12 +68,13 @@ switch id
   for i=1:numel(ids)
    file=fullfile(out,[ids{i} '.bin']); d=struct('id',ids{i},'status','HOLD','expected_identifier',expected{i});
    try
-    d.identity=t004_io('bytes',file,uint8(raw{i})); d.phase='READ_UTF8';
+    d.phase='WRITE'; d.identity=t004_io('bytes',file,uint8(raw{i})); d.phase='READ_UTF8';
     b=t004_io('readjson',file); d.phase='SEMANTIC'; d.predicates=textPredicates(b,empty);
     assert(allText(d.predicates),'T004:JSONSemantic','Wrong semantic value');
    catch E
     d.actual_identifier=E.identifier; d.error=getReport(E,'extended','hyperlinks','off'); d.stack=E.stack;
-    if strcmp(E.identifier,expected{i}), d.status='PASS'; end
+    if i<=3, phase='SEMANTIC'; else, phase='READ_UTF8'; end
+    d.expected_phase=phase; if strcmp(E.identifier,expected{i})&&strcmp(d.phase,phase), d.status='PASS'; end
    end
    if ~isfield(d,'identity'), d.status='HOLD'; end
    t004_io('json',fullfile(out,[ids{i} '_receipt.json']),d);

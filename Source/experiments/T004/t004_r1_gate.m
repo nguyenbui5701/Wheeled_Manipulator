@@ -43,6 +43,7 @@ for k=1:numel(c.blocks)
  b=c.blocks(k); a=block(oldText,b.begin,b.end); n=block(newText,b.begin,b.end);
  assert(strcmp(a,n),'T004:Dependency','Accepted fixture block changed: %s',b.name);
 end
+assert(contains(oldText,sprintf('function [c,ceq]=analyticConstraint(a)\nc=a(1)+a(2)-2; ceq=[];\nend'))&&contains(newText,sprintf('function [c,ceq]=analyticConstraint(a)\nc=a(1)+a(2)-2; ceq=[];\nend')),'T004:Dependency','Analytic callback changed');
 body=t004_io('readjson',fullfile(old,'body_terminal.json')); rows=asCells(body.fixtures);
 assert(numel(rows)==3&&strcmp(rows{3}.id,'JSON_BOUNDARIES')&&strcmp(rows{3}.status,'HOLD'));
 for k=1:2
@@ -69,9 +70,9 @@ end
 function p=prerequisite(path,sha,head,fm,h)
 p=t004_io('hash',path); assert(strcmp(p.sha256,sha));
 v=t004_io('readjson',path);
-assert(strcmp(v.head,head)&&strcmp(v.cluster,'Q1_COMBINED_R1')&&strcmp(v.status,'COMBINED_Q1_RECORDED_PENDING_SA')&&v.coverage==8&&v.carried_forward==2&&v.newly_executed==6&&isequaln(v.historical,h));
+assert(strcmp(v.head,head)&&strcmp(v.cluster,'Q1_COMBINED_R1')&&strcmp(v.status,'COMBINED_Q1_RECORDED_PENDING_SA')&&v.coverage==8&&v.carried_forward==2&&v.newly_executed==6&&isequaln(v.historical,decodedForm(h)));
 s=stage(v.remainder.disposition.path,head,fm,'Q1_REMAINDER_R1');
-assert(isequaln(v.remainder,s)&&isequaln(asCells(v.rows),[h.accepted(:);s.rows(:)]));
+assert(isequaln(v.remainder,decodedForm(s))&&isequaln(v.rows,decodedForm([h.accepted(:);s.rows(:)])));
 end
 function s=stage(path,head,fm,cluster)
 id=t004_io('hash',path); d=t004_io('readjson',path);
@@ -91,6 +92,8 @@ for k=1:6
 end
 % Recheck all archive inventory entries against original and extracted bytes.
 am=t004_io('readjson',fullfile(d.attempt,'archive_manifest.json')); am=asCells(am);
+ an=cellfun(@(e)baseName(e.path),am,'UniformOutput',false); vd=dir(fullfile(verify,'*')); vd=vd(~[vd.isdir]); assert(numel(unique(an))==numel(an)&&isequal(sort({vd.name}'),sort([an;{'archive_manifest.json'}])));
+ va=t004_io('hash',fullfile(verify,'archive_manifest.json')); aa=t004_io('hash',fullfile(d.attempt,'archive_manifest.json')); assert(strcmp(va.sha256,aa.sha256)&&va.bytes==aa.bytes);
 for k=1:numel(am)
  e=am{k}; [~,n,ext]=fileparts(e.path); name=[n ext]; assert(strcmpi(e.path,fullfile(d.attempt,name)));
  a=t004_io('hash',e.path); b=t004_io('hash',fullfile(verify,name)); assert(isequaln(a,e)&&a.bytes==b.bytes&&strcmp(a.sha256,b.sha256));
@@ -103,6 +106,15 @@ assert(isequaln(t004_io('hash',d.packaging_log.path),d.packaging_log));
 logs={fullfile(d.attempt,'preflight.log'),fullfile(d.attempt,'runtime.log'),d.packaging_log.path};
 for k=1:numel(logs), assert(isempty(regexp(fileread(logs{k}),'(?mi)^\s*warning\s*:','once')),'T004:Warning','Warning in %s',logs{k}); end
 assert(isequal(t.handles_before,t.handles_after));
+if offset==2
+ a=t004_io('readjson',fullfile(d.attempt,'fixture_03_JSON_BOUNDARIES.json')); assert(numel(a.detail.positive)==6&&numel(a.detail.negative)==6);
+ pos=asCells(a.detail.positive); neg=asCells(a.detail.negative); sizes=[0 1 262143 262144 262145 1048576];
+ ni={'JSON_WRONG_TEXT','JSON_WRONG_TYPE','JSON_NULL','JSON_MALFORMED','JSON_TRUNCATED','JSON_INVALID_UTF8'};
+ for j=1:6
+  p=pos{j}; n=neg{j}; assert(strcmp(p.id,sprintf('JSON_BOUNDARY_%d',sizes(j)))&&strcmp(p.status,'PASS')&&isequal(p.byte_count_match,true)&&isequal(p.boundary_match,true)&&strcmp(n.id,ni{j})&&strcmp(n.status,'PASS')&&strcmp(n.actual_identifier,n.expected_identifier));
+  v=t004_io('readjson',fullfile(d.attempt,[p.id '_receipt.json'])); w=t004_io('readjson',fullfile(d.attempt,[n.id '_receipt.json'])); assert(isequaln(v,p)&&isequaln(w,n));
+ end
+end
 end
 function c=asCells(x)
 if isstruct(x), c=num2cell(x); else, assert(iscell(x)); c=x; end
@@ -110,4 +122,10 @@ c=c(:);
 end
 function s=block(x,a,b)
 i=strfind(x,a); j=strfind(x,b); assert(isscalar(i)&&isscalar(j)&&j>i); s=x(i:j-1);
+end
+function y=decodedForm(x)
+y=jsondecode(jsonencode(x));
+end
+function n=baseName(p)
+[~,a,b]=fileparts(p); n=[a b];
 end
