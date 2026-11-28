@@ -11,8 +11,9 @@ try
     sp=H5A.get_space(a); cs=onCleanup(@()H5S.close(sp));
     [rank,dims,~]=H5S.get_simple_extent_dims(sp);
     receipt.hdf_rank=rank; receipt.hdf_dims=double(dims);
-    receipt.storage_bytes=double(H5A.get_storage_size(a));
-    assert(receipt.storage_bytes<=4096,'R2C1:ClassAttribute','Attribute exceeds bounded metadata scope');
+    receipt.points=double(H5S.get_simple_extent_npoints(sp));
+    receipt.padding_type=H5T.get_strpad(t);
+    assert(receipt.points==1&&receipt.type_bytes>=1&&receipt.type_bytes<=64,'R2C1:ClassAttribute','Expected bounded scalar string attribute');
     raw=H5A.read(a);
     receipt.wrapper_class=class(raw); receipt.wrapper_size=size(raw);
     value=raw;
@@ -24,6 +25,8 @@ try
     if numel(units)<=64&&isreal(units), receipt.raw_code_units=units; else, receipt.raw_code_units=[]; end
     % Numeric representation admitted only when actually returned by validated H5A.read STRING.
     [cls,receipt.normalization]=t003_c3_normalize_class_r2(raw,isnumeric(value));
+    pad=receipt.normalization.padding_code;
+    assert(pad==-1||(pad==0&&any(receipt.padding_type==[0 1]))||(pad==32&&receipt.padding_type==2),'R2C1:ClassAttribute','Padding conflicts with HDF5 string datatype');
     receipt.status='PASS';
     clear cs ct ca
 catch E

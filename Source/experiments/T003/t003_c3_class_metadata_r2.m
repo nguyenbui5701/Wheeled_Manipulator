@@ -3,7 +3,7 @@ function rows=t003_c3_class_metadata_r2(obj)
 rows={};
 [~,q]=t003_c3_read_class_r2(obj,true); q.field='root'; rows{end+1}=q;
 % Root record is a group; do not traverse arbitrary data or dump state.
-if H5I.get_type(obj)~=H5ML.get_constant_value('H5I_GROUP'), return; end
+if ~strcmp(q.status,'PASS')||~strcmp(q.normalization.normalized,'struct'), return; end
 fields={'x','W','ok','error_id','d'};
 for k=1:numel(fields)
     n=fields{k};
