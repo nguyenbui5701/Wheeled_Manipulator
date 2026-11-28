@@ -1,13 +1,4 @@
 # Wheeled Manipulator — SA design index
-Version 0.1 | 2026-11-28 | Status: DRAFT / OWNER DESIGN REVIEW / IMPLEMENTATION HOLD
-
-Source: Zhang, Yudin, Makarov, IEEE Access 12 (2024), DOI 10.1109/ACCESS.2024.3521989. Author repository: https://github.com/zhanghuzhenyu/wmm-control/tree/bd5fc2335c7e5e67b300cd7d6cbb4ef753bdfde6. Owner-provided PDF is the primary reference; do not presume source and paper agree.
-
-Read in order:
-1. RULES.md — roles, Git, task and review lifecycle.
-2. REQUIREMENTS.md — scope and acceptance requirements.
-3. PAPER_ANALYSIS.md — equations, baseline and open issues.
-4. CONTROL_DESIGN.md — candidate architecture and proof obligations.
-5. VERIFICATION_PLAN.md — reproducible comparison and gates.
-
-SA owns Design/ and Task/; AI Code owns implementation on its task branch. ReviewPR/ is local only, not committed. No implementation task is authorized until Owner approves design. Empty Task/ and ReviewPR/ need not exist in Git. Proposed source folders are not yet created. MATLAB/Simulink is the initial reproduction platform; a different platform requires explicit approval.
+Version 0.2 | 2026-11-28 | Owner decision: D — Neural Adaptive NMPC. T001 baseline audit/reproduction released; corrected plant and NMPC implementation HOLD until their gates.
+Source: Zhang et al., IEEE Access 2024 DOI 10.1109/ACCESS.2024.3521989; upstream pinned bd5fc2335c7e5e67b300cd7d6cbb4ef753bdfde6. Owner supplied four local files, not identical to upstream release. Read RULES.md, REQUIREMENTS.md, PAPER_ANALYSIS.md, ORIGINAL_CODE_AUDIT.md, CONTROL_DESIGN.md, VERIFICATION_PLAN.md, then active Task/T001.md.
+SA owns Design/ and Task/ only. ReviewPR/ local-only. MATLAB/Simulink R2021a Update 5 is the uploaded model's recorded version; verify actual installed versions. Prior HOCBF proposal retained in Git history, not active.
