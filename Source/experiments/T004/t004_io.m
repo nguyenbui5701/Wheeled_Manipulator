@@ -3,16 +3,19 @@ function out=t004_io(action,varargin)
 switch action
  case 'hash'
   out=identity(varargin{1});
+ case 'readjson'
+  raw=readBytes(varargin{1},8*2^20); out=decodeJSON(raw);
  case 'json'
   dst=varargin{1}; data=varargin{2};
   bytes=unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8');
   assert(numel(bytes)<=8*2^20,'T004:JSONBound','JSON exceeds 8 MiB');
   tmp=[dst '.partial']; assert(~isfile(tmp)&&~isfile(dst)&&~isfolder(dst),'T004:Exists','Existing evidence');
   writeBytes(tmp,bytes); raw=readBytes(tmp,8*2^20); assert(isequal(raw(:),bytes(:)),'T004:JSONBytes','JSON bytes differ');
-  decoded=jsondecode(native2unicode(raw(:)','UTF-8')); %#ok<NASGU> parse before publication
+  decoded=decodeJSON(raw); %#ok<NASGU> parse before publication
   before=identity(tmp); publish(tmp,dst);
   out=identity(dst); assert(strcmp(out.sha256,before.sha256)&&out.bytes==before.bytes);
   assert(isequal(readBytes(dst,8*2^20),raw),'T004:JSONBytes','Published JSON differs');
+  assert(isequaln(t004_io('readjson',dst),decoded),'T004:JSONSemantic','Published decode differs');
  case 'mat'
   dst=varargin{1}; payload=varargin{2};
   assert(~isfile(dst)&&~isfile([dst '.partial']),'T004:Exists','Existing evidence');
@@ -53,17 +56,26 @@ catch E, closeOwned(fid,E);
 end
 closeOwned(fid);
 end
+function value=decodeJSON(raw)
+% Reject malformed UTF-8 before parsing; replacement characters cannot launder bytes.
+text=native2unicode(raw(:)','UTF-8'); encoded=unicode2native(text,'UTF-8');
+assert(isequal(uint8(encoded(:)),raw(:)),'T004:UTF8','Invalid UTF-8 roundtrip');
+try, value=jsondecode(text); catch E, ex=MException('T004:JSONParse','JSON parse rejected'); ex=addCause(ex,E); throw(ex); end
+end
 function bytes=readBytes(file,limit)
 d=dir(file); assert(numel(d)==1&&~d.isdir&&d.bytes<=limit,'T004:ReadBound','Invalid file or size');
 fid=fopen(file,'rb'); assert(fid>=0,'T004:Open','Cannot open input');
 try
+ assert(fseek(fid,0,'eof')==0&&ftell(fid)==d.bytes&&fseek(fid,0,'bof')==0,'T004:Read','Size mismatch');
  if d.bytes==0, bytes=zeros(0,1,'uint8'); else
   [bytes,n]=fread(fid,d.bytes,'*uint8'); [msg,err]=ferror(fid);
   assert(n==d.bytes&&err==0&&ftell(fid)==d.bytes,'T004:Read','Read failed: %s',msg);
  end
+ assert(fseek(fid,0,'eof')==0&&ftell(fid)==d.bytes,'T004:Read','Size changed');
 catch E, closeOwned(fid,E);
 end
 closeOwned(fid);
+after=dir(file); assert(numel(after)==1&&after.bytes==d.bytes&&after.datenum==d.datenum,'T004:Mutation','Read source changed');
 end
 function q=identity(file)
 file=char(java.io.File(file).getCanonicalPath()); d=dir(file); assert(numel(d)==1&&~d.isdir&&d.bytes<=flintmax,'T004:Identity','Invalid file');

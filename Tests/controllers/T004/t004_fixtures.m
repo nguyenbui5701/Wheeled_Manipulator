@@ -1,6 +1,10 @@
 function report=t004_fixtures(cluster,out,manifest)
 % Prospective actual MATLAB fixtures. One durable outcome per ordered ID.
-expected=manifest.(cluster); actual={}; report=struct('status','HOLD','cluster',cluster,'fixtures',{{}},'next_expected','');
+offset=0;
+if strcmp(cluster,'Q1_REMAINDER_R1'), expected=manifest.Q1(3:8); offset=2;
+elseif strcmp(cluster,'Q2_R1'), expected=manifest.Q2;
+else, expected=manifest.(cluster); end
+actual={}; report=struct('status','HOLD','cluster',cluster,'fixtures',{{}},'next_expected','');
 for i=1:numel(expected)
  id=expected{i}; row=struct('id',id,'status','HOLD','detail',[]); handles=sort(fopen('all')); lastwarn('');
  try
@@ -10,7 +14,7 @@ for i=1:numel(expected)
  end
  row.handles_before=handles; row.handles_after=sort(fopen('all')); [row.warning,row.warning_id]=lastwarn;
  if ~isequal(row.handles_before,row.handles_after)||~isempty(row.warning), row.status='HOLD'; end
- t004_io('json',fullfile(out,sprintf('fixture_%02d_%s.json',i,id)),row);
+ t004_io('json',fullfile(out,sprintf('fixture_%02d_%s.json',i+offset,id)),row);
  actual{end+1}=row; fprintf('%s %s %s\n',cluster,id,row.status);
  if ~strcmp(row.status,'PASS'), report.next_expected=id; break; end
 end
@@ -34,14 +38,46 @@ switch id
   assert(flag>0&&norm(v-[1.5;.5],inf)<=1e-5&&abs(f-.5)<=1e-5&&sum(v)-2<=1e-8&&all(v>=0&v<=3)&&norm(stationarity,inf)<=1e-5);
   q=struct('solution',v,'cost',f,'exitflag',flag,'output',output,'lambda',lambda,'stationarity',stationarity);
  case 'JSON_BOUNDARIES'
-  % Exact payload bytes around observed truncation boundary; checked UTF-8 and parse.
-  sizes=[0 1 262143 262144 262145 1048576]; q=cell(1,numel(sizes));
+  sizes=[0 1 262143 262144 262145 1048576]; q=struct('positive',{{}},'negative',{{}});
   empty=struct('payload','','unicode',char([65 9731])); overhead=numel(unicode2native([jsonencode(empty,'PrettyPrint',true) newline],'UTF-8'));
   for i=1:numel(sizes)
    n=sizes(i); if i>=3, n=n-overhead; end; assert(n>=0);
    v=struct('payload',repmat('x',1,n),'unicode',char([65 9731]));
-   file=fullfile(out,sprintf('json_%d.json',sizes(i))); a=t004_io('json',file,v); b=jsondecode(fileread(file));
-   assert(strcmp(b.payload,v.payload)&&strcmp(b.unicode,v.unicode)&&a.bytes==numel(unicode2native([jsonencode(v,'PrettyPrint',true) newline],'UTF-8'))); if i>=3, assert(a.bytes==sizes(i)); end; q{i}=a;
+   file=fullfile(out,sprintf('json_%d.json',sizes(i)));
+   d=struct('id',sprintf('JSON_BOUNDARY_%d',sizes(i)),'status','HOLD','phase','WRITE','expected_payload_length',n);
+   try
+    a=t004_io('json',file,v); d.identity=a; d.phase='READ_UTF8'; b=t004_io('readjson',file);
+    d.phase='SEMANTIC'; d.predicates=textPredicates(b,v); d.actual_bytes=a.bytes;
+    d.expected_bytes=numel(unicode2native([jsonencode(v,'PrettyPrint',true) newline],'UTF-8'));
+    d.byte_count_match=a.bytes==d.expected_bytes;
+    d.boundary_match=i<3||a.bytes==sizes(i);
+    d.status='PASS';
+    if ~allText(d.predicates)||~d.byte_count_match||~d.boundary_match, d.status='HOLD'; end
+   catch E
+    d.error_id=E.identifier; d.error=getReport(E,'extended','hyperlinks','off'); d.stack=E.stack;
+   end
+   t004_io('json',fullfile(out,[d.id '_receipt.json']),d);
+   assert(strcmp(d.status,'PASS'),'T004:JSONBoundary','Failed %s at %s',d.id,d.phase); q.positive{end+1}=d;
+  end
+  ids={'JSON_WRONG_TEXT','JSON_WRONG_TYPE','JSON_NULL','JSON_MALFORMED','JSON_TRUNCATED','JSON_INVALID_UTF8'};
+  expected={'T004:JSONSemantic','T004:JSONSemantic','T004:JSONSemantic','T004:JSONParse','T004:JSONParse','T004:UTF8'};
+  raw={unicode2native(jsonencode(struct('payload','wrong','unicode',char([65 9731]))),'UTF-8'),...
+       unicode2native(jsonencode(struct('payload',1,'unicode',char([65 9731]))),'UTF-8'),...
+       uint8('{"payload":null,"unicode":"A"}'),uint8('{"payload":,}'),uint8('{"payload":"x"'),...
+       [uint8('{"payload":"') uint8([195 40]) uint8('","unicode":"A"}')]};
+  for i=1:numel(ids)
+   file=fullfile(out,[ids{i} '.bin']); d=struct('id',ids{i},'status','HOLD','expected_identifier',expected{i});
+   try
+    d.identity=t004_io('bytes',file,uint8(raw{i})); d.phase='READ_UTF8';
+    b=t004_io('readjson',file); d.phase='SEMANTIC'; d.predicates=textPredicates(b,empty);
+    assert(allText(d.predicates),'T004:JSONSemantic','Wrong semantic value');
+   catch E
+    d.actual_identifier=E.identifier; d.error=getReport(E,'extended','hyperlinks','off'); d.stack=E.stack;
+    if strcmp(E.identifier,expected{i}), d.status='PASS'; end
+   end
+   if ~isfield(d,'identity'), d.status='HOLD'; end
+   t004_io('json',fullfile(out,[ids{i} '_receipt.json']),d);
+   assert(strcmp(d.status,'PASS'),'T004:JSONNegative','Unexpected outcome %s',ids{i}); q.negative{end+1}=d;
   end
  case 'BINARY_BOUNDARIES'
   sizes=[0 1 1048575 1048576 1048577]; q=cell(1,5);
@@ -146,4 +182,20 @@ error('T004:InjectedSolver','Deliberate adapter exception');
 end
 function [c,ceq]=analyticConstraint(a)
 c=a(1)+a(2)-2; ceq=[];
+end
+function p=textPredicates(a,b)
+p=struct('object',isstruct(a)&&isscalar(a),'fields',false,'payload_class','','payload_shape',[],'payload_empty',false,'payload_codes',[],'payload_length',0,'payload_match',false,'unicode_class','','unicode_shape',[],'unicode_empty',false,'unicode_codes',[],'unicode_match',false);
+if ~p.object, return; end
+p.fields=isequal(sort(fieldnames(a)),sort(fieldnames(b))); if ~p.fields, return; end
+p.payload_class=class(a.payload); p.payload_shape=size(a.payload); p.payload_empty=isempty(a.payload); p.payload_length=numel(a.payload);
+p.unicode_class=class(a.unicode); p.unicode_shape=size(a.unicode); p.unicode_empty=isempty(a.unicode);
+% Exact code-unit comparison, canonical empty char is permitted, numeric empty/null is not.
+if ischar(a.payload)
+ p.payload_codes=double(a.payload(1:min(16,numel(a.payload)))); % bounded prefix; full comparison below
+ p.payload_match=(isempty(b.payload)&&isempty(a.payload))||(~isempty(b.payload)&&isrow(a.payload)&&isequal(a.payload,b.payload));
+end
+if ischar(a.unicode), p.unicode_codes=double(a.unicode(:)'); p.unicode_match=isequal(a.unicode,b.unicode); end
+end
+function yes=allText(p)
+yes=p.object&&p.fields&&p.payload_match&&p.unicode_match;
 end

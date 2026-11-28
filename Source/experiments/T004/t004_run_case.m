@@ -61,7 +61,8 @@ P=nan(round(T/cfg.hPlant)+1,26); initial=load(fullfile(out,'initial_node.mat'),'
 P(1,1:17)=[aa.t aa.X' aa.Xd' aa.e' aa.kb']; P(1,26)=0;
 for j=0:numel(commits)-1
  jf=fullfile(out,sprintf('commit_%06d.json',j)); mf=fullfile(out,sprintf('tick_%06d.mat',j));
- q=jsondecode(fileread(jf)); assert(q.tick==j&&strcmp(q.previous_sha256,prevHash)&&strcmpi(q.mat.path,mf));
+ q=t004_io('readjson',jf); assert(isstruct(q)&&isscalar(q)&&isnumeric(q.tick)&&isscalar(q.tick)&&q.tick==j&&ischar(q.previous_sha256)&&strcmp(q.previous_sha256,prevHash)&&isstruct(q.mat)&&ischar(q.mat.path)&&strcmpi(q.mat.path,mf));
+ assert(all(cellfun(@(v)isnumeric(v)&&isscalar(v)&&isfinite(v)&&v>=0&&v==fix(v),{q.rows,q.completed_substeps,q.accepted_steps,q.accepted_ticks}))&&q.rows<=26&&q.completed_substeps<=5&&isnumeric(q.J)&&isscalar(q.J)&&isfinite(q.J)&&q.J>=0&&ischar(q.phase));
  mid=t004_io('hash',mf); assert(isequal(mid,q.mat)); a=load(mf,'payload'); assert(a.payload.tick==j&&size(a.payload.raw,1)==q.rows&&a.payload.completed_substeps==q.completed_substeps);
  rows=a.payload.raw; ix=find(rows(:,3)==0&rows(:,2)>0&rows(:,4)==1); assert(numel(ix)>=q.completed_substeps);
  for l=1:q.completed_substeps
