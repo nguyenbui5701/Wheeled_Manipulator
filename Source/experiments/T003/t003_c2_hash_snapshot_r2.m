@@ -8,7 +8,7 @@ assert(isscalar(N)&&isfinite(N)&&N>=0&&N<=flintmax&&N==fix(N),'R2C2:Size','Inval
 assert(isscalar(snapshot.datenum)&&isfinite(snapshot.datenum)&&~snapshot.isdir,'R2C2:Metadata','Invalid snapshot metadata');
 assert(strcmpi(file,canon(fullfile(snapshot.folder,snapshot.name))),'R2C2:Path','Snapshot path mismatch');
 fid=fopen(file,'rb'); assert(fid>=0,'R2C2:FileOpen','Cannot open file');
-cleanup=onCleanup(@closeOnError);
+try
 handleSize();
 assert(fseek(fid,0,'bof')==0&&ftell(fid)==0,'R2C2:Seek','Rewind failed');
 md=java.security.MessageDigest.getInstance('SHA-256');
@@ -22,7 +22,10 @@ while total<N
 end
 assert(total==N&&ftell(fid)==N&&calls==ceil(N/1048576),'R2C2:Coverage','File coverage mismatch');
 handleSize();
-rc=fclose(fid); fid=-1; assert(rc==0,'R2C2:Close','File close failed'); clear cleanup
+catch primary
+    t003_c3_close_owned_r2(fid,primary); % always rethrows primary (with cause if close failed)
+end
+t003_c3_close_owned_r2(fid);
 d=dir(file); assert(numel(d)==1&&~d.isdir&&d.bytes==N&&d.datenum==snapshot.datenum&&strcmpi(file,canon(fullfile(d.folder,d.name))),'R2C2:FileChanged','File metadata changed');
 digest=lower(reshape(dec2hex(typecast(md.digest(),'uint8'),2).',1,[]));
 if ~isempty(expected)
@@ -35,7 +38,5 @@ info=struct('path',file,'bytes',N,'mtime',snapshot.datenum,'sha256',digest,'crc3
         actual=ftell(fid);
         assert(actual==N,'R2C2:HandleSize','snapshot=%d actual=%d',N,actual);
     end
-    function closeOnError()
-        if fid>=0, fclose(fid); end
-    end
+% No nested destructor; explicit single-owner checked close above.
 end

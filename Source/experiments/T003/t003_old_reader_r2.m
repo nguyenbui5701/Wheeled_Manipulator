@@ -1,5 +1,7 @@
-function [get,p,result,meta,closeReader]=t003_old_reader_r2(file)
+function [get,p,result,meta,closeReader]=t003_old_reader_r2(file,metadataOnly)
 % Bounded read-only MATLAB v7.3 reference decoder. No whole-cell loading.
+if nargin<2, metadataOnly=false; end
+assert(islogical(metadataOnly)&&isscalar(metadataOnly));
 f=H5F.open(file,'H5F_ACC_RDONLY','H5P_DEFAULT');
 closeReader=onCleanup(@()H5F.close(f));
 n=H5D.open(f,'/nodes'); cn=onCleanup(@()H5D.close(n));
@@ -12,7 +14,7 @@ meta.node_type=kind(n); meta.stage_type=kind(s);
 assert(strcmp(meta.node_type,'H5T_REFERENCE')&&strcmp(meta.stage_type,'H5T_REFERENCE'));
 v=load(file,'p','result'); p=v.p; result=v.result;
 % Capture f, not dataset handles; opened/closed per bounded record.
-get=@(i,j)record(f,meta,i,j);
+get=@(i,j)record(f,meta,i,j,metadataOnly);
 clear cn cs
 end
 function k=kind(d)
@@ -23,7 +25,7 @@ function dims=sizeOf(d)
 s=H5D.get_space(d); c=onCleanup(@()H5S.close(s));
 [~,dims,~]=H5S.get_simple_extent_dims(s); dims=fliplr(double(dims));
 end
-function r=record(f,m,i,j)
+function r=record(f,m,i,j,metadataOnly)
 r=[];
 if j==0
     if i<0||i>=m.nodes(1), return; end
@@ -42,6 +44,10 @@ assert(isnumeric(ref)&&isreal(ref)&&isvector(ref)&&numel(ref)==8&&all(isfinite(r
     'R2C1:RefShape','Malformed HDF5 object reference');
 assert(any(ref(:)~=0),'R2C1:NullRef','Null in-range reference is not a MATLAB canonical empty');
 obj=H5R.dereference(d,'H5R_OBJECT',ref(:)); co=onCleanup(@()H5O.close(obj));
+if metadataOnly
+    assert(i==0&&j==0,'R2C3:DiagnosticScope','Only first root record admitted');
+    r=t003_c3_class_metadata_r2(obj); return
+end
 r=decode(obj);
 if isempty(r), return; end
 assert(isstruct(r)&&isscalar(r),'R2:Record','Nonstruct referenced record');
@@ -49,12 +55,7 @@ end
 function v=decode(obj)
 names=t003_reader_attrs_r2(obj);
 assert(any(strcmp(names,'MATLAB_class')),'R2C1:MissingClass','Required MATLAB_class attribute missing');
-cls=attr(obj,'MATLAB_class');
-if isstring(cls), cls=char(cls); end
-if isnumeric(cls), cls=char(cls(:)'); end
-assert(ischar(cls)&&isvector(cls),'R2C1:ClassAttribute','Malformed MATLAB_class');
-cls=strtrim(cls); cls=cls(cls~=char(0));
-assert(any(strcmp(cls,{'double','logical','char','struct','canonical empty'})),'R2C1:ClassAttribute','Unexpected MATLAB_class %s',cls);
+cls=t003_c3_read_class_r2(obj,false);
 if any(strcmp(names,'MATLAB_empty'))
     flag=attr(obj,'MATLAB_empty');
     assert((isnumeric(flag)||islogical(flag))&&isscalar(flag)&&isreal(flag)&&flag==1,'R2C1:EmptyAttribute','Malformed MATLAB_empty attribute');

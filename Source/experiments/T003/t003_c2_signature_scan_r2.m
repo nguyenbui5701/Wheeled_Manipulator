@@ -1,7 +1,8 @@
 function [rows,found]=t003_c2_signature_scan_r2(file,N)
 % HDF5 legal signature offsets only; short final legal offset is valid evidence.
 assert(isscalar(N)&&isfinite(N)&&N>=0&&N<=flintmax&&N==fix(N));
-fid=fopen(file,'rb'); assert(fid>=0,'R2C2:FileOpen','Cannot open signature file'); c=onCleanup(@closeOnError);
+fid=fopen(file,'rb'); assert(fid>=0,'R2C2:FileOpen','Cannot open signature file');
+try
 assert(fseek(fid,0,'eof')==0&&ftell(fid)==N,'R2C2:HandleSize','Signature snapshot size mismatch');
 offset=0; signature=uint8([137 72 68 70 13 10 26 10]); found=[]; rows={};
 while offset<N
@@ -13,8 +14,9 @@ while offset<N
     if offset==0, offset=512; else, offset=2*offset; end
 end
 assert(fseek(fid,0,'eof')==0&&ftell(fid)==N,'R2C2:HandleSize','Signature file size changed');
-rc=fclose(fid); fid=-1; assert(rc==0,'R2C2:Close','Signature close failed'); clear c
-    function closeOnError()
-        if fid>=0, fclose(fid); end
-    end
+catch primary
+    t003_c3_close_owned_r2(fid,primary); % always rethrows primary (with cause if close failed)
+end
+t003_c3_close_owned_r2(fid);
+% No nested destructor; explicit single-owner checked close above.
 end
