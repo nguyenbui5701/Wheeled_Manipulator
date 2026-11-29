@@ -1,8 +1,8 @@
 {
-  "task": "T004-Q12-R1",
-  "authorization_main": "28027b45d4fd1b618cbcf4eefcbe8c771023232d",
+  "task": "T004-Q12-R1a",
+  "authorization_main": "9011aadfd62e1f21a3a52a265253b14ba5c9557b",
   "design_base": "89a254a3f9a2557b8c646ea9ba76aca50e0eb0c5",
-  "source_head": "718b0ec23f6c70aadbffa4d506868ff47dc6d7f4",
+  "source_head": "1e88353ab4436a1773c67c4388667813b9496060",
   "base_count": 65,
   "final_tree_count": 91,
   "model_pins": [
@@ -112,9 +112,9 @@
     },
     {
       "path": "Source/experiments/T004/t004_entry.m",
-      "blob": "e5e27c8f2614bc4afb8d70d1ac6469008d54a8b7",
-      "bytes": 17603,
-      "sha256": "2ca207ece4b7a85a77398703587a40729df4dcfa7cff0e491271fc7860625b21"
+      "blob": "68d28347bd75c7320c12abbf29b982f2fc5c42f5",
+      "bytes": 11518,
+      "sha256": "54e5ad0bfdd39163fe3c7c0018934bee0533bb5f6da4d09592220859df2c0923"
     },
     {
       "path": "Source/experiments/T004/t004_io.m",
@@ -154,9 +154,9 @@
     },
     {
       "path": "Tests/controllers/T004/t004_fixtures.m",
-      "blob": "dfc869cc4d7e9bfa67db0ee0740a176e9e158a2f",
-      "bytes": 14527,
-      "sha256": "ebbc6d928fe404e04abdc42c925baf8a702161f1202f4d380538b85d1ffd466d"
+      "blob": "586ac8bbc2c9da7a41f5c44c859c9782b99b043a",
+      "bytes": 14912,
+      "sha256": "c0b5333bc420efdafb5f978ff504ac68bff83e4d139820deb33e4b62de0435f8"
     },
     {
       "path": "Tests/controllers/T004/t004_oracle_prediction.m",
@@ -175,7 +175,7 @@
   "ordered_ids_sha256": "ecc9d934919ed98923e93e1431f09cbec70ed9b730c56423ce1843e907aa204d",
   "offline_zip_sha256": "20d1af5f73b57b80dd622c3047de9bbf2aaa6083015546bc6531e5b969f0561d",
   "runtime": "HELD",
-  "reviewed_base": "35803bc69527d2c758f938fb6016606d416ef3cb",
+  "reviewed_base": "4a9c68a8cb3cb9f52aea27a8999fc95243aa2556",
   "continuation_sha256": "6dfdf33da6120ca81bd76e7cb3abb36afe74bfb6bfa6903ce8a00d5da3be83df",
   "accepted_block_proof": [
     {
@@ -207,5 +207,105 @@
     "historical and new receipt hash linkage",
     "all historical JSON and warning inputs read only",
     "journal typed decode only"
-  ]
+  ],
+  "r1a_static": {
+    "entry_prefix_lines": 141,
+    "entry_prefix_bytes": 11518,
+    "removed_lines": 84,
+    "removed_bytes": 6085,
+    "entry_prefix_byte_exact": true,
+    "syntax_heuristic": "6/6 no unbalanced delimiters/control blocks, orphan statements or duplicate definitions; not MATLAB parser",
+    "matlab_checkcode": "NOT_RUN",
+    "remote_source_rows": [
+      {
+        "path": "Source/experiments/T004/t004_entry.m",
+        "blob": "68d28347bd75c7320c12abbf29b982f2fc5c42f5",
+        "bytes": 11518,
+        "sha256": "54e5ad0bfdd39163fe3c7c0018934bee0533bb5f6da4d09592220859df2c0923",
+        "lines": 141,
+        "functions": [
+          "t004_entry",
+          "sourceCheck",
+          "utc"
+        ]
+      },
+      {
+        "path": "Source/experiments/T004/t004_io.m",
+        "blob": "11d6b3cb88ca2e048526de465f4575c27748bd32",
+        "bytes": 8516,
+        "sha256": "369a759acbf810a7a803897c86bd52ebc3267681f68175d53cb66f53751cf6c9",
+        "lines": 144,
+        "functions": [
+          "t004_io",
+          "closeOwned",
+          "writeBytes",
+          "decodeJSON",
+          "readBytes",
+          "identity",
+          "publish",
+          "archive"
+        ]
+      },
+      {
+        "path": "Source/experiments/T004/t004_clusters.m",
+        "blob": "7fcd9c407ed7d86db3118d0f5140df0fda9f3b23",
+        "bytes": 821,
+        "sha256": "716790f34801da2a6cf41af7189609c95a681f0a1d830294921aaf928c861b40",
+        "lines": 16,
+        "functions": [
+          "t004_clusters"
+        ]
+      },
+      {
+        "path": "Source/experiments/T004/t004_r1_gate.m",
+        "blob": "b1b3de2ac1bc7bfba6bfb22deda8a884cc8f20ea",
+        "bytes": 11041,
+        "sha256": "98948b61d5a4d899e00c0b1c1f5de2b40f97d3c3b9750c37fbfe7e1f06058465",
+        "lines": 133,
+        "functions": [
+          "t004_r1_gate",
+          "historical",
+          "combine",
+          "prerequisite",
+          "stage",
+          "asCells",
+          "block",
+          "decodedForm",
+          "baseName"
+        ]
+      },
+      {
+        "path": "Source/experiments/T004/t004_run_case.m",
+        "blob": "4c1d3126f759786cf01bb18275034b2bab5cf441",
+        "bytes": 7447,
+        "sha256": "052699f0bd290455a265f4f17c9668126d60f54f2e264618f57c40e4d302b5a8",
+        "lines": 96,
+        "functions": [
+          "t004_run_case",
+          "row",
+          "quant"
+        ]
+      },
+      {
+        "path": "Tests/controllers/T004/t004_fixtures.m",
+        "blob": "586ac8bbc2c9da7a41f5c44c859c9782b99b043a",
+        "bytes": 14912,
+        "sha256": "c0b5333bc420efdafb5f978ff504ac68bff83e4d139820deb33e4b62de0435f8",
+        "lines": 208,
+        "functions": [
+          "t004_fixtures",
+          "runFixture",
+          "unit",
+          "near",
+          "fdnear",
+          "reject",
+          "injected",
+          "analyticConstraint",
+          "textPredicates",
+          "allText"
+        ]
+      }
+    ],
+    "semantic_negatives": "JSON_WRONG_TEXT/TYPE/NULL require payload_match=false and unicode_match=true with exact semantic rejection; other IDs unchanged"
+  }
 }
