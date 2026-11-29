@@ -1,14 +1,15 @@
 {
   "backend": "N0_FAST_A_AD_SQP_V1",
-  "parent": "4a9f80cc402d6e800135480d3ebad0b6ae9eaf9e",
-  "authorization_main": "e7e5b44758e5f4fd79c83ef8590b90af7077df9d",
-  "sa_review": 6101370642,
-  "runtime": "HELD",
-  "proposed_token": "SA_T004_FAST_A_BENCH_GO",
+  "parent": "8eb156c8015b79ac667c328f3dbf3142ddb6a940",
+  "authorization_main": "2726d13e9496faa8eb4b832cab7b51982726cfd2",
+  "sa_review": 6101597098,
+  "runtime": "PROPOSED_HELD",
+  "proposed_token": "SA_T004_FAST_A_R1_BENCH_GO",
   "closed_authorizations": [
     "SA_T004_Q1_REMAINDER_R1_GO",
     "SA_T004_Q2_R1_GO",
-    "SA_T004_Q34_R1_Q3_GO"
+    "SA_T004_Q34_R1_Q3_GO",
+    "SA_T004_FAST_A_BENCH_GO"
   ],
   "final_tree_count": 105,
   "preserved": [
@@ -416,9 +417,9 @@
     },
     {
       "path": "Source/controllers/nmpc/fast/n0_fast_graph.m",
-      "blob": "429551a1eb89baa5f07ef81e6158b94d3be6135e",
-      "sha256": "4438051cfe20860fef49d4cf82e87d0e52c2499b1d0726399f2e16bd9002a490",
-      "bytes": 3209
+      "blob": "a692c9f6b0ac65883345e39e16feee030447f320",
+      "sha256": "be1be1729b6d294fe622e23356dd6e30e1134d5e0ca2ce2dababbdada86bf510",
+      "bytes": 3202
     },
     {
       "path": "Source/controllers/nmpc/fast/n0_fast_solve.m",
@@ -434,21 +435,21 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_entry.m",
-      "blob": "9028a44ea0f1ac28c21bc56082f244be068ae518",
-      "sha256": "cd63cb1e58033a43dc4a0bca8e97e0e0ba77301304775cd766e4d82d85e5cbb1",
-      "bytes": 14347
+      "blob": "31a294ffa92d4017be615b3ba00bd2811350235a",
+      "sha256": "59b2e2b9fa59e8b11247dbd6600a7031898d0785f322bbeab9bf7419d7b7666f",
+      "bytes": 20098
     },
     {
       "path": "Tests/controllers/T004/fast/n0_fast_benchmark.m",
-      "blob": "c9c2de72c0b31bd5b0d51c789ff6caef5681b0d8",
-      "sha256": "439696587154ecad8478ad84cb0b2aae98eee3bf0179913c4764d815fddc78f7",
-      "bytes": 9323
+      "blob": "a493aba158faf861819f34c20cdf5c6a551daaf0",
+      "sha256": "c2b3163ebf344157f3ab6a4035442ed09c4aace30c55d9f55af5035a75d2c302",
+      "bytes": 13284
     },
     {
       "path": "Results/T004/FAST_A/OFFLINE_READINESS.md",
-      "blob": "291ee8037719aab346da4e1ebbe33dd3d4c8feeb",
-      "sha256": "2fd53ee117b51aebd7cf9c869c8a9ed836cd23b56743c77d54342270fcb911b5",
-      "bytes": 5499
+      "blob": "1fcf84964f76a4087f94a77efb8c4534406ef825",
+      "sha256": "cb7531de9c104336bd0f171afe232b07167e09e69e74806c5ac23401c705885b",
+      "bytes": 11299
     }
   ],
   "self_excluded": "Results/T004/FAST_A/SOURCE_MANIFEST.json",
@@ -464,5 +465,94 @@
   "dependency_sha256": "22a53e5bd44988ce980b685c9b6f824866d65d4e594cb3b4564acb2d789e2a26",
   "fixture_sha256": "4e1109ebc1e153f8c55c5af03dba4053c1055311abaacbf0d7b4a661c8153171",
   "offline_actual_solver_calls": 0,
-  "actual_matlab": "NOT_RUN"
+  "actual_matlab": "NOT_RUN",
+  "q3_reference_head": "4a9f80cc402d6e800135480d3ebad0b6ae9eaf9e",
+  "failed_stage": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054",
+  "failed_outer": "FAST_A_outer_b57b0925-f9b6-4db9-981c-9c6fa4b274c4",
+  "failed_evidence": [
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054.zip",
+      "sha256": "d10ae81b7f4181c285e2d04649006f4ea43ece68e2d56a04cb9305d7cbf3f46b"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054\\terminal.json",
+      "sha256": "d61abc07fd45f8640b8e1e5995c0f9a1b6971ae360d29f322c6ded9f1f275429"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054.zip.sha256",
+      "sha256": "2d84ab9bd20085dc2e18316a9608f9e92ddb53cbd43deb6114fe423cef81e143"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054_packaging.log",
+      "sha256": "bed2a1f5b53cdf47602cd4501f822cda093dd902d88e0a91951e3b68a1dd95b9"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054_final_disposition.json",
+      "sha256": "27000e319d06066575a695cea62b288a51ad5a24ce5f1c3e7452b526e776e41a"
+    },
+    {
+      "path": "FAST_A_outer_b57b0925-f9b6-4db9-981c-9c6fa4b274c4.zip",
+      "sha256": "3d23ea7d9201410381d798727393ce8b366bdada33b32d1f8c16e52f4cfc7ae1"
+    },
+    {
+      "path": "FAST_A_outer_b57b0925-f9b6-4db9-981c-9c6fa4b274c4\\terminal.json",
+      "sha256": "bcc4242b6f10b7a6aa5db52e895872d3213261e9eb00d48fd14106392a8db839"
+    },
+    {
+      "path": "FAST_A_outer_b57b0925-f9b6-4db9-981c-9c6fa4b274c4.zip.sha256",
+      "sha256": "28ee2c2b35bf7729d6820c838f3f95ee476d87cc89daee808a74c88e832a4a23"
+    },
+    {
+      "path": "FAST_A_outer_b57b0925-f9b6-4db9-981c-9c6fa4b274c4_packaging.log",
+      "sha256": "141b8df599a5d3acc08edf7a2de2d879c431075538f8d1f8ce884b2f63039bbb"
+    },
+    {
+      "path": "FAST_A_outer_b57b0925-f9b6-4db9-981c-9c6fa4b274c4_final_disposition.json",
+      "sha256": "45242637a119e495b1c0ee9e76e2807bbe85947440ff05cd0a96a1138e97fd6c"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054\\source_pre.json",
+      "sha256": "b833ca9aa0ba8e62973a41d017e18f44fee8609a6a281ee3ab9b383eb9cb6282"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054\\source_post.json",
+      "sha256": "b833ca9aa0ba8e62973a41d017e18f44fee8609a6a281ee3ab9b383eb9cb6282"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054\\dependency_receipt.json",
+      "sha256": "514fdb2690486baaf5b4670219c907861357fecc19f487ba62e2dad8511a1977"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054\\body_terminal.json",
+      "sha256": "b44ae057af2ce7a29d80be253d55343eaec3d97b9e706ba88f3f2f834f081ddd"
+    },
+    {
+      "path": "FAST_A\\bench_05aa3ece-824d-4d5e-8031-fff14b698054\\fixture_01_API_GRAPH_CACHE.json",
+      "sha256": "a43b7b708a890ce1c8fa05e4b79df82fb4d4c0057d37f36e32754d949e019f9c"
+    }
+  ],
+  "historical_marker": "FAST_A\\CONSUMED_FAST_A_BENCH_8eb156c8015b79ac667c328f3dbf3142ddb6a940.marker",
+  "r1": {
+    "modified_paths": [
+      "Source/controllers/nmpc/fast/n0_fast_graph.m",
+      "Source/experiments/T004/fast/n0_fast_entry.m",
+      "Tests/controllers/T004/fast/n0_fast_benchmark.m",
+      "Results/T004/FAST_A/OFFLINE_READINESS.md",
+      "Results/T004/FAST_A/SOURCE_MANIFEST.json"
+    ],
+    "unchanged_parent_paths": 100,
+    "new_paths": 0,
+    "deleted_paths": 0,
+    "static_checks": 15,
+    "qualification": "PRE_MARKER_API_GRAPH_CACHE",
+    "body_groups": [
+      "EQUIVALENCE_AD",
+      "COLD_SOLVE",
+      "WARM_SOLVE"
+    ],
+    "matlab": "NOT_RUN",
+    "new_python_suites": 0,
+    "optimizer_calls": 0,
+    "trajectory_count": 0
+  }
 }

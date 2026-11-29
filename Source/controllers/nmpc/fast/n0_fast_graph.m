@@ -59,5 +59,5 @@ He=F+p.l1*n(a+b)*g1+p.l2*n(a+b+c)*g2;
 J=[He;F]*S; pm=x(1:2)+p.d*e(a);
 X=[pm+p.l1*e(a+b)+p.l2*e(a+b+c);pm]; dX=J*nu;
 Mn=S'*M*S; Cn=S'*(M*Sd+C*S); En=S'*E;
-dx=[v*e(a);om;nu(3:4);casadi.solve(Mn,En*u-Cn*nu)];
+dx=[v*e(a);om;nu(3:4);solve(Mn,En*u-Cn*nu)];
 end

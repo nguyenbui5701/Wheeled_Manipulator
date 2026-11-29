@@ -1,4 +1,4 @@
-function report=n0_fast_benchmark(out,stored,fixture,apiReceipt)
+function [report,g]=n0_fast_benchmark(out,stored,fixture,apiReceipt,mode,g,qualification)
 % Bounded groups only. No original solver, no plant truth, no actual trajectory.
 cfg=n0_config(); p=wmm_config('PAPER_FULLTRACK'); x=p.x0; up=zeros(4,1);
 assert(stored.accepted&&stored.exitflag==2&&stored.output.iterations==77&&stored.output.funcCount==6332);
@@ -7,31 +7,27 @@ assert(isequal(stored.prediction.state(:,1),x)&&isequal(stored.guess,zeros(80,1)
 expected={'API_GRAPH_CACHE','EQUIVALENCE_AD','COLD_SOLVE','WARM_SOLVE'};
 assert(isequal(fixture.groups(:),expected(:)));
 report=struct('backend','N0_FAST_A_AD_SQP_V1','status','HOLD','groups',{{}},'actual_fast_solve_calls',0,'actual_original_solve_calls',0,'trajectory_count',0,'practical_target_s',5,'preferred_s',1);
-g=[]; cold=[]; next=x;
-for i=1:4
+% QUALIFY has no path to any optimizer call, even if a check fails.
+if strcmp(mode,'QUALIFY')
+ assert(isempty(g)&&isstruct(qualification)&&isscalar(qualification));
+ [report,g]=qualify(out,apiReceipt,qualification,p,cfg,x,up); return
+end
+assert(strcmp(mode,'BENCHMARK'),'FAST:Mode','Unknown benchmark phase');
+binding=qualification.binding; id=qualification.receipt;
+assert(strcmp(binding.attempt,out)&&binding.pid==feature('getpid')&&strcmp(binding.cwd,pwd)&&strcmp(binding.token,'SA_T004_FAST_A_R1_BENCH_GO'));
+assert(strcmp(g.id,report.backend)&&isequaln(g.qualification_binding,binding)&&isequal(g.p,p)&&isequal(g.cfg,cfg));
+assert(isequaln(t004_io('hash',id.path),id)&&strcmp(id.path,fullfile(out,'fixture_01_API_GRAPH_CACHE.json')));
+row=t004_io('readjson',id.path);
+assert(strcmp(row.id,expected{1})&&strcmp(row.status,'PASS')&&isequaln(row.binding,jsondecode(jsonencode(binding)))&&isequaln(row,qualification.row)&&row.detail.graph_build_s==g.build_s&&isempty(row.warning)&&isempty(row.warning_id)&&isequal(row.handles_before,row.handles_after));
+assert(isequaln(row.detail.api,jsondecode(jsonencode(apiReceipt)))&&strcmp(row.detail.symbolic_solve.status,'PASS'));
+assert(isequaln(t004_io('hash',binding.source_manifest.path),binding.source_manifest)&&strcmp(binding.head,strtrim(gitHead())));
+report.groups={row}; report.qualification_receipt=id; report.qualification_reused=true;
+cold=[]; next=x;
+for i=2:4
  id=expected{i}; row=struct('id',id,'status','HOLD','detail',[]); handles=sort(fopen('all')); [priorWarning,priorId]=lastwarn;
  try
   assert(isempty(priorWarning)&&isempty(priorId),'FAST:Warning','Warning before fixture');
   switch id
-   case 'API_GRAPH_CACHE'
-    g=n0_fast_graph(p,cfg);
-    assert(strcmp(g.id,report.backend));
-    t=tic; api=n0_fast_cache(g,0,x,up); A=zeros(80,1); B=.1*sin((1:80)');
-    [J,dJ]=api.objective(A); [c,ceq,GC,GCeq]=api.constraints(A);
-    assert(isfinite(J)&&isequal(size(dJ),[80 1])&&isequal(size(c),[160 1])&&isequal(size(GC),[80 160])&&isempty(ceq)&&isequal(size(GCeq),[80 0])&&~issparse(GC)&&isreal(GC));
-    qa=api.evaluate(A); qb=api.evaluate(B); qa2=api.evaluate(A); stats=api.stats();
-    assert(isequaln(qa,qa2)&&~isequal(qa.J,qb.J)&&stats.misses==3&&stats.hits==2&&stats.rollouts==3);
-    % Identical decision but changed independent context must miss and recompute.
-    changed={n0_fast_cache(g,.05,x,up),n0_fast_cache(g,0,x+[.001;zeros(8,1)],up),n0_fast_cache(g,0,x,.01*ones(4,1))};
-    ctx=cell(3,1);
-    for k=1:3
-     a=changed{k}; q=a.evaluate(A); s=a.stats(); assert(s.misses==1&&s.hits==0&&s.rollouts==1&&~isequal(a.context,api.context)&&~isequal(q.J,qa.J));
-     ctx{k}=struct('context',a.context,'J',q.J,'stats',s);
-    end
-    options=n0_options(); options.SpecifyObjectiveGradient=true; options.SpecifyConstraintGradient=true;
-    assert(strcmp(options.Algorithm,'sqp')&&options.SpecifyObjectiveGradient&&options.SpecifyConstraintGradient&&~options.UseParallel);
-    row.detail=struct('api',apiReceipt,'graph_build_s',g.build_s,'graph_cache_check_s',toc(t),'cache',stats,'mutated_contexts',{ctx},'GC_size',size(GC),'GCeq_size',size(GCeq));
-    row.status='PASS';
    case 'EQUIVALENCE_AD'
     next=x;
     for k=1:5, next=wmm_step(next,stored.u,p,cfg.hPred); end
@@ -118,3 +114,67 @@ assert(isequal(size(a),size(b))&&isreal(a)&&isreal(b)&&all(isfinite([a(:);b(:)])
 e=max(abs(a(:)-b(:))./max(1,max(abs(a(:)),abs(b(:)))));
 end
 function x=unit(k), x=zeros(80,1); x(k)=1; end
+function [row,g]=qualify(out,apiReceipt,binding,p,cfg,x,up)
+% Move the original complete group unchanged in meaning, before consumption.
+g=[]; tAll=tic; handles=sort(fopen('all'));
+row=struct('id','API_GRAPH_CACHE','status','HOLD','phase','PRE_MARKER','binding',binding,'detail',struct(),'actual_fast_solve_calls',0,'actual_original_solve_calls',0,'trajectory_count',0);
+try
+ [w,wi]=lastwarn; assert(isempty(w)&&isempty(wi));
+ row.detail.symbolic_solve=symbolicSolveProbe(cfg);
+ assert(strcmp(row.detail.symbolic_solve.status,'PASS'),'FAST:SXSolveProbe','Symbolic solve/derivative mismatch');
+    g=n0_fast_graph(p,cfg);
+    assert(strcmp(g.id,'N0_FAST_A_AD_SQP_V1')); g.qualification_binding=binding; row.detail.graph_build_s=g.build_s;
+    t=tic; api=n0_fast_cache(g,0,x,up); A=zeros(80,1); B=.1*sin((1:80)');
+    [J,dJ]=api.objective(A); [c,ceq,GC,GCeq]=api.constraints(A);
+    assert(isfinite(J)&&isequal(size(dJ),[80 1])&&isequal(size(c),[160 1])&&isequal(size(GC),[80 160])&&isempty(ceq)&&isequal(size(GCeq),[80 0])&&~issparse(GC)&&isreal(GC));
+    qa=api.evaluate(A); qb=api.evaluate(B); qa2=api.evaluate(A); stats=api.stats();
+    assert(isequaln(qa,qa2)&&~isequal(qa.J,qb.J)&&stats.misses==3&&stats.hits==2&&stats.rollouts==3);
+    % Identical decision but changed independent context must miss and recompute.
+    changed={n0_fast_cache(g,.05,x,up),n0_fast_cache(g,0,x+[.001;zeros(8,1)],up),n0_fast_cache(g,0,x,.01*ones(4,1))};
+    ctx=cell(3,1);
+    for k=1:3
+     a=changed{k}; q=a.evaluate(A); s=a.stats(); assert(s.misses==1&&s.hits==0&&s.rollouts==1&&~isequal(a.context,api.context)&&~isequal(q.J,qa.J));
+     ctx{k}=struct('context',a.context,'J',q.J,'stats',s);
+    end
+    options=n0_options(); options.SpecifyObjectiveGradient=true; options.SpecifyConstraintGradient=true;
+    assert(strcmp(options.Algorithm,'sqp')&&options.SpecifyObjectiveGradient&&options.SpecifyConstraintGradient&&~options.UseParallel);
+    row.detail=struct('api',apiReceipt,'symbolic_solve',row.detail.symbolic_solve,'graph_build_s',g.build_s,'graph_cache_check_s',toc(t),'cache',stats,'mutated_contexts',{ctx},'GC_size',size(GC),'GCeq_size',size(GCeq));
+    row.status='PASS';
+catch E
+ row.status='HOLD'; row.error_id=E.identifier; row.error=getReport(E,'extended','hyperlinks','off'); row.stack=E.stack;
+end
+row.elapsed_s=toc(tAll); [row.warning,row.warning_id]=lastwarn;
+row.handles_before=handles; row.handles_after=sort(fopen('all'));
+if ~isempty(row.warning)||~isempty(row.warning_id)||~isequal(handles,row.handles_after), row.status='HOLD'; end
+if ~strcmp(row.status,'PASS'), g=[]; end
+t004_io('json',fullfile(out,'fixture_01_API_GRAPH_CACHE.json'),row);
+fprintf('PRE_MARKER_API_GRAPH_CACHE=%s elapsed_s=%.9g\n',row.status,row.elapsed_s);
+if isfield(row,'error'), disp(row.error); end
+end
+function q=symbolicSolveProbe(cfg)
+% Same MATLAB dispatch as mount, no fallback. Nonconstant SPD A and RHS.
+import casadi.*
+t=SX.sym('t',1,1);
+A=[4+t^2,t,0,0;t,5+t^2,.2,0;0,.2,6+t^2,t/2;0,0,t/2,7+t^2];
+b=[1+t;2-t^2;sin(t);3+t];
+y=solve(A,b); dy=jacobian(y,t);
+F=Function('fast_sx_solve_probe',{t},{A,b,y,dy});
+points=[-.3,0,.4]; h=1e-5; rows=cell(numel(points),1); passed=true;
+for k=1:numel(points)
+ v=points(k); [a,bv,z,dz]=F(v); a=full(a); bv=full(bv); z=full(z); dz=full(dz);
+ [an,bn]=numericProbe(v); [ap,bp]=numericProbe(v+h); [am,bm]=numericProbe(v-h);
+ [~,flag]=chol(an); assert(flag==0&&isequal(size(z),[4 1])&&isequal(size(dz),[4 1]));
+ errs=[near(a,an),near(bv,bn),near(z,an\bn),near(a*z,bv),near(dz,(ap\bp-am\bm)/(2*h))];
+ passed=passed&&all(errs(1:4)<=cfg.algebraTolerance)&&errs(5)<=cfg.fdTolerance;
+ rows{k}=struct('point',v,'matrix',a,'rhs',bv,'solution',z,'derivative',dz,'errors',errs);
+end
+status='HOLD'; if passed, status='PASS'; end
+q=struct('status',status,'dispatch','solve(A,b)','points',points,'fd_step',h,'rows',{rows});
+end
+function [a,b]=numericProbe(t)
+a=[4+t^2,t,0,0;t,5+t^2,.2,0;0,.2,6+t^2,t/2;0,0,t/2,7+t^2];
+b=[1+t;2-t^2;sin(t);3+t];
+end
+function s=gitHead()
+[rc,s]=system('git rev-parse HEAD'); assert(rc==0);
+end

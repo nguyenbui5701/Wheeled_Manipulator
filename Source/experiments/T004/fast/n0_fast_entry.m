@@ -1,22 +1,22 @@
 function result=n0_fast_entry(repo,head,mainHead,manifestSHA,token,zipPath,casRoot)
 % Exact-source one-use FAST benchmark; no Q12/Q3 or trajectory routes.
-assert(strcmp(token,'SA_T004_FAST_A_BENCH_GO')&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(mainHead,'^[0-9a-f]{40}$','once')),'FAST:Held','Await distinct exact SA release');
+assert(strcmp(token,'SA_T004_FAST_A_R1_BENCH_GO')&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(mainHead,'^[0-9a-f]{40}$','once')),'FAST:Held','Await distinct exact SA release');
 root='D:\dktn\Results\T004'; folder=fullfile(root,'FAST_A');
 assert(isfolder(root)&&strcmpi(char(java.io.File(root).getCanonicalPath()),root));
 if ~isfolder(folder), assert(java.io.File(folder).mkdir()); end
 assert(strcmpi(char(java.io.File(folder).getCanonicalPath()),folder));
-out=fullfile(folder,['bench_' char(java.util.UUID.randomUUID())]); assert(java.io.File(out).mkdir());
-marker=fullfile(folder,['CONSUMED_FAST_A_BENCH_' head '.marker']);
+out=fullfile(folder,['bench_R1_' char(java.util.UUID.randomUUID())]); assert(java.io.File(out).mkdir());
+marker=fullfile(folder,['CONSUMED_FAST_A_R1_BENCH_' head '.marker']);
 originalPath=path; originalCwd=pwd; restore=onCleanup(@()restoreSession(originalPath,originalCwd));
 handles=sort(fopen('all'));
-rec=struct('backend','N0_FAST_A_AD_SQP_V1','head',head,'main',mainHead,'token',token,'status','STOP_NOT_INVOKED','retry_count',0,'consumed',false,'function_called',false,'function_returned',false,'marker',marker,'attempt',out,'utc_start',utc(),'local_start',char(datetime('now','TimeZone','local')),'matlab',version,'os',system_dependent('getos'),'pid',feature('getpid'),'initial_cwd',pwd,'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','handles_before',handles);
+rec=struct('backend','N0_FAST_A_AD_SQP_V1','head',head,'main',mainHead,'token',token,'status','STOP_NOT_INVOKED','retry_count',0,'consumed',false,'function_called',false,'function_returned',false,'marker',marker,'attempt',out,'utc_start',utc(),'local_start',char(datetime('now','TimeZone','local')),'matlab',version,'os',system_dependent('getos'),'pid',feature('getpid'),'initial_cwd',pwd,'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','handles_before',handles,'actual_fast_solve_calls',0,'actual_original_solve_calls',0,'trajectory_count',0);
 lt=datetime('now','TimeZone','local'); rec.timezone=char(lt.TimeZone); rec.utc_offset=char(tzoffset(lt));
 diary(fullfile(out,'preflight.log')); diary on; lastwarn('');
 ready=false; safe=false; integrity=false;
 try
  assert(ispc&&strcmp(computer('arch'),'win64')&&strcmp(version('-release'),'2023b')&&contains(version,'23.2.0.2515942')&&usejava('jvm')&&license('test','Optimization_Toolbox'));
- assert(~any(rec.pid==[23672 9880]),'FAST:FreshSession','Fresh independent MATLAB process required');
- assert(isempty(dir(fullfile(folder,'CONSUMED_*.marker'))),'FAST:Consumed','Existing FAST authorization marker');
+ assert(~any(rec.pid==[23672 9880 13616]),'FAST:FreshSession','Fresh independent MATLAB process required');
+ rec.historical_marker=historyMarker(folder,head,false);
  [~,mem]=memory; rec.available_ram=mem.PhysicalMemory.Available; rec.free_disk=double(java.io.File(folder).getUsableSpace());
  assert(rec.available_ram>=2*2^30&&rec.free_disk>=2e9,'FAST:Resources','Insufficient resources');
  assert(strcmpi(char(java.io.File(repo).getCanonicalPath()),repo)); cd(repo); rec.cwd=pwd;
@@ -27,8 +27,11 @@ try
  pre=sourceCheck(repo,head); rec.source_pre=pre;
  manifest=t004_io('hash',fullfile(repo,'Results','T004','FAST_A','SOURCE_MANIFEST.json')); assert(strcmp(manifest.sha256,manifestSHA));
  sm=t004_io('readjson',manifest.path); assert(strcmp(sm.backend,rec.backend)&&numel(pre)==sm.final_tree_count&&numel(sm.preserved)==94);
+ assert(strcmp(sm.parent,'8eb156c8015b79ac667c328f3dbf3142ddb6a940')&&strcmp(sm.q3_reference_head,'4a9f80cc402d6e800135480d3ebad0b6ae9eaf9e')&&strcmp(sm.proposed_token,token));
+ rec.failed_pins=failedEvidence(root,sm);
+ t004_io('json',fullfile(out,'failed_evidence_receipt.json'),struct('historical_marker',rec.historical_marker,'pins',{rec.failed_pins},'parent',sm.parent,'q3_reference_head',sm.q3_reference_head));
  for j=1:numel(sm.preserved)
-  e=sm.preserved(j); k=find(cellfun(@(z)strcmp(z.path,e.path),pre)); assert(isscalar(k)&&strcmp(pre{k}.blob,e.blob)&&strcmp(git(sprintf('git rev-parse "%s:%s"',sm.parent,e.path)),e.blob));
+  e=sm.preserved(j); k=find(cellfun(@(z)strcmp(z.path,e.path),pre)); assert(isscalar(k)&&strcmp(pre{k}.blob,e.blob)&&strcmp(git(sprintf('git rev-parse "%s:%s"',sm.parent,e.path)),e.blob)&&strcmp(git(sprintf('git rev-parse "%s:%s"',sm.q3_reference_head,e.path)),e.blob));
  end
  for j=1:numel(sm.added)
   e=sm.added(j); k=find(cellfun(@(z)strcmp(z.path,e.path),pre)); assert(isscalar(k)&&strcmp(pre{k}.blob,e.blob)&&strcmp(pre{k}.sha256,e.sha256)&&pre{k}.bytes==e.bytes);
@@ -39,7 +42,7 @@ try
  for j=1:numel(dirs), addpath(fullfile(repo,dirs{j}),'-begin'); end
  rehash;
  names={'n0_fast_entry','n0_fast_dependency','n0_fast_graph','n0_fast_cache','n0_fast_solve','n0_fast_benchmark','n0_verify_solution','n0_cost','n0_constraints','n0_predict','wmm_step','wmm_reduced','t004_io'};
- arities=[7 3 2 4 5 4 9 6 5 5 4 3 -2]; rec.parser=cell(numel(names),1);
+ arities=[7 3 2 4 5 7 9 6 5 5 4 3 -2]; rec.parser=cell(numel(names),1);
  for j=1:numel(names)
   k=find(cellfun(@(z)endsWith(z.path,['/' names{j} '.m']),pre)); assert(isscalar(k));
   expected=fullfile(repo,strrep(pre{k}.path,'/','\')); w=which(names{j});
@@ -47,6 +50,8 @@ try
   rec.parser{j}=struct('function',names{j},'path',w,'nargin',arities(j));
  end
  depPath=fullfile(repo,'Results','T004','FAST_A','DEPENDENCY_MANIFEST.json'); fixPath=fullfile(repo,'Results','T004','FAST_A','FIXTURE_MANIFEST.json');
+ di=t004_io('hash',depPath); fi=t004_io('hash',fixPath);
+ assert(strcmp(di.sha256,sm.dependency_sha256)&&strcmp(fi.sha256,sm.fixture_sha256));
  dep=t004_io('readjson',depPath); fixture=t004_io('readjson',fixPath);
  % Require actual accepted Q3 archives and dispositions unchanged; never rerun original solver.
  q3=fullfile(root,'Q3','preflight_b1f4d34f-1193-40a3-9b5e-169dfe4de22c');
@@ -55,10 +60,10 @@ try
  rec.q3_pins=cell(size(pins,1),1);
  for j=1:size(pins,1), q=t004_io('hash',pins{j,1}); assert(strcmp(q.sha256,pins{j,2}),'FAST:Q3Pin','Q3 evidence mismatch'); rec.q3_pins{j}=q; end
  qd=t004_io('readjson',pins{2,1}); qt=t004_io('readjson',pins{3,1}); ot=t004_io('readjson',pins{6,1});
- assert(strcmp(qd.status,'RECORDED_PENDING_SA')&&qd.archive_ok&&qd.integrity&&qd.shared_safe&&qd.consumed&&isequaln(ot.stage,qd)&&strcmp(qt.head,sm.parent)&&qt.pid==9880&&qt.consumed&&qt.marker_present&&qt.function_called&&qt.function_returned&&qt.retry_count==0);
+ assert(strcmp(qd.status,'RECORDED_PENDING_SA')&&qd.archive_ok&&qd.integrity&&qd.shared_safe&&qd.consumed&&isequaln(ot.stage,qd)&&strcmp(qt.head,sm.q3_reference_head)&&qt.pid==9880&&qt.consumed&&qt.marker_present&&qt.function_called&&qt.function_returned&&qt.retry_count==0);
  for cl={'Q1_REMAINDER_R1','Q2_R1','Q3'}
   d=dir(fullfile(root,cl{1},'CONSUMED_*.marker')); assert(isscalar(d));
-  old='124eca1d0f7cd8fe4d0e02716b4b36c4dfe2ce06'; if strcmp(cl{1},'Q3'), old=sm.parent; end
+  old='124eca1d0f7cd8fe4d0e02716b4b36c4dfe2ce06'; if strcmp(cl{1},'Q3'), old=sm.q3_reference_head; end
   assert(strcmp(d.name,['CONSUMED_' cl{1} '_' old '.marker'])&&d.bytes==0);
  end
  a=load(pins{8,1},'payload'); stored=a.payload;
@@ -69,11 +74,20 @@ try
  rec.fmincon=which('fmincon'); rec.optimization=ver('optim');
  t004_io('json',fullfile(out,'dependency_receipt.json'),rec.dependency);
  t004_io('json',fullfile(out,'source_pre.json'),pre);
+ binding=struct('attempt',out,'head',head,'main',mainHead,'token',token,'pid',rec.pid,'cwd',pwd,'source_manifest',manifest,'graph_instance',char(java.util.UUID.randomUUID()));
+ rec.qualification_started=t004_io('json',fullfile(out,'qualification_started.json'),binding);
+ [row,g]=n0_fast_benchmark(out,stored,fixture,rec.dependency,'QUALIFY',[],binding);
+ rec.qualification_receipt=t004_io('hash',fullfile(out,'fixture_01_API_GRAPH_CACHE.json'));
+ qualification=struct('binding',binding,'receipt',rec.qualification_receipt,'row',t004_io('readjson',rec.qualification_receipt.path));
+ rec.qualification_status=row.status; rec.qualification_elapsed_s=row.elapsed_s;
+ assert(strcmp(row.status,'PASS')&&~isempty(g)&&isequaln(g.qualification_binding,binding),'FAST:Qualification','Pre-marker API_GRAPH_CACHE HOLD');
+ assert(strcmp(qualification.row.status,'PASS')&&isequaln(qualification.row,jsondecode(jsonencode(row))));
  rec.attestation=input('Fresh process, no competing heavy MATLAB, unused FAST authorization? Type T004_UNUSED_CONFIRMED: ','s');
  assert(strcmp(rec.attestation,'T004_UNUSED_CONFIRMED'),'FAST:Attestation','Admission not confirmed');
  [~,mem]=memory; assert(mem.PhysicalMemory.Available>=2*2^30&&double(java.io.File(folder).getUsableSpace())>=2e9);
  checkRefs(git('git ls-remote origin refs/heads/main refs/heads/task/t004-nominal-nmpc'),mainHead,head);
- assert(isempty(dir(fullfile(folder,'CONSUMED_*.marker')))&&isequal(handles,sort(fopen('all'))));
+ assert(isequaln(historyMarker(folder,head,false),rec.historical_marker)&&isequal(handles,sort(fopen('all'))));
+ assert(isequaln(failedEvidence(root,sm),rec.failed_pins)&&isequaln(t004_io('hash',rec.qualification_receipt.path),rec.qualification_receipt));
  [w,wi]=lastwarn; assert(isempty(w)&&isempty(wi));
  rec.status='PREFLIGHT_PASS'; ready=true; safe=true;
 catch E
@@ -87,15 +101,17 @@ if ~ready, rec.status='STOP_NOT_INVOKED'; end
 t004_io('json',fullfile(out,'preflight.json'),rec);
 if ready
  try
+  checkRefs(git('git ls-remote origin refs/heads/main refs/heads/task/t004-nominal-nmpc'),mainHead,head);
+  assert(isequaln(historyMarker(folder,head,false),rec.historical_marker)&&isequaln(t004_io('hash',qualification.receipt.path),qualification.receipt));
   assert(java.io.File(marker).createNewFile(),'FAST:Consumed','Authorization already consumed');
   rec.consumed=true; rec.status='STARTED'; t004_io('json',fullfile(out,'STARTED.json'),rec);
   diary(fullfile(out,'runtime.log')); diary on; lastwarn(''); fprintf('===== FAST-A BOUNDED BENCHMARK =====\n');
-  rec.function_called=true; t004_io('json',fullfile(out,'invocation_started.json'),rec);
-  body=n0_fast_benchmark(out,stored,fixture,rec.dependency); rec.function_returned=true;
+  rec.function_called=true; rec.actual_fast_solve_calls=[]; t004_io('json',fullfile(out,'invocation_started.json'),rec);
+  body=n0_fast_benchmark(out,stored,fixture,rec.dependency,'BENCHMARK',g,qualification); rec.function_returned=true;
   rec.status=body.status; rec.actual_fast_solve_calls=body.actual_fast_solve_calls;
   t004_io('json',fullfile(out,'body_terminal.json'),body);
  catch E
-  rec.status='FUNCTION_EXCEPTION_HOLD'; rec.error_id=E.identifier; rec.error=getReport(E,'extended','hyperlinks','off'); rec.stack=E.stack; disp(rec.error);
+  rec.status='FUNCTION_EXCEPTION_HOLD'; if ~rec.consumed, rec.status='STOP_NOT_INVOKED'; end; rec.error_id=E.identifier; rec.error=getReport(E,'extended','hyperlinks','off'); rec.stack=E.stack; disp(rec.error);
  end
  diary off
  [rec.runtime_warning,rec.runtime_warning_id]=lastwarn;
@@ -105,6 +121,8 @@ if ready
   post=sourceCheck(repo,head); t004_io('json',fullfile(out,'source_post.json'),post);
   assert(isequaln(pre,post)&&isequal(handles,sort(fopen('all'))));
   checkRefs(git('git ls-remote origin refs/heads/main refs/heads/task/t004-nominal-nmpc'),mainHead,head);
+  assert(isequaln(historyMarker(folder,head,rec.consumed),rec.historical_marker));
+  assert(isequaln(failedEvidence(root,sm),rec.failed_pins)&&isequaln(t004_io('hash',rec.qualification_receipt.path),rec.qualification_receipt));
   for j=1:numel(rec.q3_pins), q=rec.q3_pins{j}; assert(isequaln(t004_io('hash',q.path),q)); end
   assert(isequaln(t004_io('hash',rec.dependency.archive.path),rec.dependency.archive));
   for j=1:numel(rec.dependency.files), q=rec.dependency.files{j}; assert(isequaln(t004_io('hash',q.path),q)); end
@@ -113,6 +131,18 @@ if ready
  catch E
   rec.status='INTEGRITY_HOLD'; rec.post_error=getReport(E,'extended','hyperlinks','off'); safe=false;
  end
+else
+ % Failed prequalification is unconsumed; preserve all previous evidence.
+ try
+  if isfield(rec,'historical_marker'), assert(isequaln(historyMarker(folder,head,false),rec.historical_marker)); end
+  if isfield(rec,'failed_pins'), assert(isequaln(failedEvidence(root,sm),rec.failed_pins)); end
+  if isfield(rec,'qualification_receipt'), assert(isequaln(t004_io('hash',rec.qualification_receipt.path),rec.qualification_receipt)); end
+  if isfield(rec,'source_pre')
+   post=sourceCheck(repo,head); t004_io('json',fullfile(out,'source_post.json'),post); assert(isequaln(pre,post));
+  end
+ catch E
+  rec.post_error=getReport(E,'extended','hyperlinks','off'); safe=false;
+ end
 end
 rec.marker_present=isfile(marker); rec.integrity=integrity; rec.handles_after=sort(fopen('all')); rec.utc_end=utc();
 terminal=t004_io('json',fullfile(out,'terminal.json'),rec);
@@ -120,6 +150,11 @@ result=struct('backend',rec.backend,'head',head,'status',rec.status,'attempt',ou
 pack=[out '_packaging.log']; diary(pack); diary on; lastwarn(''); fprintf('===== FAST-A PACKAGING =====\n');
 try
  required={'terminal.json','preflight.json','preflight.log'};
+ if isfield(rec,'failed_pins'), required{end+1}='failed_evidence_receipt.json'; end
+ if isfield(rec,'dependency')&&isfile(fullfile(out,'dependency_receipt.json')), required{end+1}='dependency_receipt.json'; end
+ if isfield(rec,'qualification_started'), required{end+1}='qualification_started.json'; end
+ if isfield(rec,'qualification_receipt'), required{end+1}='fixture_01_API_GRAPH_CACHE.json'; end
+ if rec.consumed, required=[required {'qualification_started.json','fixture_01_API_GRAPH_CACHE.json','failed_evidence_receipt.json'}]; end
  if rec.consumed, required{end+1}='STARTED.json'; end
  if rec.function_called, required=[required {'runtime.log','invocation_started.json','source_pre.json','dependency_receipt.json'}]; end
  if rec.function_returned, required{end+1}='body_terminal.json'; end
@@ -127,7 +162,7 @@ try
   required=[required {'source_post.json','equivalence_ad.mat','cold_solve.mat','warm_solve.mat'}];
   for j=1:4, required{end+1}=sprintf('fixture_%02d_%s.json',j,fixture.groups{j}); end
  end
- result.archive=t004_io('archive',out,[out '.zip'],required); result.sidecar=t004_io('hash',[out '.zip.sha256']);
+ result.archive=t004_io('archive',out,[out '.zip'],unique(required,'stable')); result.sidecar=t004_io('hash',[out '.zip.sha256']);
  assert(strcmp(strtrim(fileread(result.sidecar.path)),result.archive.sha256)); result.archive_ok=true;
  fprintf('ARCHIVE_VERIFIED=%s SHA256=%s\n',result.archive.path,result.archive.sha256);
 catch E
@@ -166,3 +201,29 @@ r=splitlines(string(s)); assert(any(r==string(sprintf('%s\trefs/heads/main',m)))
 end
 function s=utc(), s=char(datetime('now','TimeZone','UTC')); end
 function restoreSession(p,c), path(p); cd(c); end
+function id=historyMarker(folder,head,consumed)
+oldName='CONSUMED_FAST_A_BENCH_8eb156c8015b79ac667c328f3dbf3142ddb6a940.marker';
+expected={oldName};
+if consumed, expected{end+1}=['CONSUMED_FAST_A_R1_BENCH_' head '.marker']; end
+d=dir(fullfile(folder,'CONSUMED_*.marker'));
+assert(isequal(sort({d.name}),sort(expected))&&~any([d.isdir])&&all([d.bytes]==0),'FAST:Consumed','Unexpected, missing, or nonempty marker');
+old=fullfile(folder,oldName); id=t004_io('hash',old);
+assert(strcmp(id.path,old)&&id.bytes==0&&strcmp(id.sha256,'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'));
+end
+function proof=failedEvidence(root,sm)
+% Exact Section18 byte pins. No original failed file is opened for writing.
+p=sm.failed_evidence; assert(numel(p)==15); proof=cell(numel(p),1);
+for j=1:numel(p)
+ f=fullfile(root,p(j).path); id=t004_io('hash',f);
+ assert(strcmp(id.path,f)&&strcmp(id.sha256,p(j).sha256),'FAST:FailedEvidence','Historical failed artifact changed: %s',p(j).path); proof{j}=id;
+end
+stage=fullfile(root,sm.failed_stage); outer=fullfile(root,sm.failed_outer);
+d=t004_io('readjson',[stage '_final_disposition.json']); o=t004_io('readjson',fullfile(outer,'terminal.json')); t=t004_io('readjson',fullfile(stage,'terminal.json'));
+b=t004_io('readjson',fullfile(stage,'body_terminal.json')); g=t004_io('readjson',fullfile(stage,'fixture_01_API_GRAPH_CACHE.json'));
+assert(strcmp(d.status,'HOLD')&&d.archive_ok&&d.integrity&&d.shared_safe&&d.consumed&&isequaln(o.stage,d));
+assert(strcmp(t.head,sm.parent)&&strcmp(t.token,'SA_T004_FAST_A_BENCH_GO')&&t.pid==13616&&t.consumed&&t.marker_present&&t.function_called&&t.function_returned&&t.retry_count==0);
+assert(strcmp(b.status,'HOLD')&&b.actual_fast_solve_calls==0&&b.actual_original_solve_calls==0&&b.trajectory_count==0&&numel(b.groups)==1);
+bg=b.groups; if iscell(bg), bg=bg{1}; end
+assert(isequaln(bg,g)&&strcmp(g.id,'API_GRAPH_CACHE')&&strcmp(g.status,'HOLD')&&strcmp(g.error_id,'MATLAB:undefinedVarOrClass')&&contains(g.error,'casadi.solve'));
+assert(isequaln(t004_io('readjson',fullfile(stage,'source_pre.json')),t004_io('readjson',fullfile(stage,'source_post.json'))));
+end
