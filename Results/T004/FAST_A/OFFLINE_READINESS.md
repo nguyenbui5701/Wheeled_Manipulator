@@ -70,3 +70,25 @@ Pinned upstream source: https://github.com/casadi/casadi/blob/3.7.2/swig/casadi.
 
 ## Phase contract
 QUALIFY invokes complete original API_GRAPH_CACHE plus SX4x4 probe before marker, returns immediately, one graph build site. Failure row/time preserved (if process survives), STOP_NOT_INVOKED, no new marker and no optimizer. BENCHMARK receives same in-memory g and verified durable row; groups aggregate carries group1 once, loops 2:4 unchanged. Preserve all previous Q3 pins and separate parent, both old/new marker names validated before/after, no historical deletion/reset. New attempt prefix bench_R1_, new prospective SA_T004_FAST_A_R1_BENCH_GO, existing dependency and fixture manifest hashes unchanged. Actual runtime HELD; no rerun Q12/Q3/G2/Python suites, no trajectory, tuning, acados, T003 or merge. Q5a/b/Q6/T005 HELD.
+
+
+## FAST-A-R2 focused lifecycle-only correction (source/static; actual MATLAB HELD)
+Read Rules v1.4, Design Sections18–21, Task at 8aa09d51598a720b45ea30c53a0f11a7236a4d18 and SA review6101762017. Immediate parent 737a4b682cc130dad5f3dc56cccfe76ff25b4b97. R1 numerical/practical scoped PASS retained, outer destructor HOLD retained; cold 4.5786623s, warm 3.4835317s, 112.04x, 4/4 groups, FD96/96 are historical results, not replayed. Old R1 token permanently closed. Only entry and two evidence text files modified. No new files. All94 original blobs and full graph/cache/solver/dependency/benchmark/fixture blobs unchanged by construction. Exact23 R1 artifact pins from Section20 plus previous15/8 and both closed markers; reported STOP directory optionally hashed if present, absence recorded, no fabricated history.
+
+Lifecycle ownership: private lifecycleWorker owns g, api nested closures and graph evaluation q; only plain numeric/char/struct receipt escapes, checked via existing bit_equal and JSON readback. NORMAL_EXIT returns plain detail; CONTROLLED_EXCEPTION throws exact error after live graph and cache evaluation and durable live receipt; catch is in caller after worker unwinds, dependency remains on path. Both use same corrected path and restore session only after unwind. Dependency verifier retains plain receipt and its own local symbolic objects unwind before path removal. Capture lastwarn without resetting it, snapshot handles/path/CWD before and after worker and restore; warning lines in stage logs, original exception separate from restoration exception. Explicit fallback onCleanup destroyed before terminal/disposition while no live symbolic ownership remains. Stop on unexpected error/warning, do not hide negative evidence; post-publication identity checks. Entry has no route to old benchmark or solver. Future runner integration not released.
+
+Focused source assertions (not MATLAB parsing/runtime):
+- PASS — single private worker graph construction
+- PASS — one deterministic cache evaluate site
+- PASS — no solver/benchmark call
+- PASS — exact two fixtures
+- PASS — worker before restore
+- PASS — restore before terminal
+- PASS — no warning suppression/reset
+- PASS — old and R1 markers frozen
+- PASS — prior evidence 23+15+8
+- PASS — no previous token accepted
+- PASS — source release gated
+- PASS — source check preserved
+
+Actual MATLAB R2023b U7, dependency runtime, both lifecycle fixtures and publication behavior NOT_RUN/BLOCKED_RUNTIME until distinct SA release. No historical suite, FD/equivalence replay, optimizer or trajectory invoked. Proposed token SA_T004_FAST_A_R2_LIFECYCLE_GO PROPOSED_HELD. No tuning/acados/T003/T005/merge.
