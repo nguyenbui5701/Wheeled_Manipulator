@@ -1,0 +1,2 @@
+# Frozen loop projection
+Old t003_case blob 53c1cd0d569b115dce4d57da864dc3ed2ef4666e. New t003_case_r2 derived from exact source substring y=p.x0 through end of numerical loop. Only cell allocation removed, record targets renamed, writer.append inserted immediately after each of six eval statements (initial node, four stages, candidate). Exact t003_eval argument strings, stage failure guards, candidate formula and y=candidate; completed=i retained. New driver has unconditional scientific HOLD before execution. No old source blobs modified.

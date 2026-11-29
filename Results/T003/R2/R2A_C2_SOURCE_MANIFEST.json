@@ -1,0 +1,116 @@
+{
+  "authorization_main": "46dba92531c29a5bd36b3bbdfbda8f24eef82633",
+  "base_head": "bc0e81d9491a5bb5e9b68af5fb894ffcbf8fe455",
+  "source_head": "09ef9e3230007834081d0de52fa0d4c9d02faca9",
+  "old_tree_blobs": 105,
+  "unchanged_base_blobs": 103,
+  "historical_R1_blobs": 76,
+  "modified": [
+    "Source/experiments/T003/t003_h3_diagnostic_r2.m",
+    "Source/experiments/T003/t003_reader_file_identity_r2.m"
+  ],
+  "source_readback": [
+    {
+      "path": "Source/experiments/T003/t003_c2_archive_r2.m",
+      "old_blob": null,
+      "blob": "41dc196fdb970bf22e8e4d6f3b590bbff0e5352e",
+      "bytes": 1619,
+      "sha256": "f1d177cfcd460c5791cc466ff0d94b7277059e770d13a897c60a3917ecebaef2"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c2_hash_snapshot_r2.m",
+      "old_blob": null,
+      "blob": "eda76dd35de88df3de0c88ca195edcbcc8460f6c",
+      "bytes": 2397,
+      "sha256": "6866c3f83dfe5f4ba5fcd1d2021c9ca9a87254a8a87184f94e942727ffa6329e"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c2_originals_r2.m",
+      "old_blob": null,
+      "blob": "3aeb48f80265899da316d7f915a1ffc97b83f95a",
+      "bytes": 415,
+      "sha256": "15be23ff6b4bf08b5ec62d9876136891c63a7f926e5d296052c75713845582b8"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c2_read_exact_r2.m",
+      "old_blob": null,
+      "blob": "0c7f73c53394554884067e895fed3aead54565bf",
+      "bytes": 1101,
+      "sha256": "f1ccccb38df0d48c43c5d85c79de289b20d1dad2c91205e98055ade749ae14eb"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c2_signature_scan_r2.m",
+      "old_blob": null,
+      "blob": "a808a59d39f0d1cf5ac17390e71e0f3239083736",
+      "bytes": 1325,
+      "sha256": "de1c5237b0039213b2c47844ee59f54abc41bc1986037cf18ffe3dfabe8e0ec5"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c2_verify_zip_r2.m",
+      "old_blob": null,
+      "blob": "83b24ac2408ad0470460aaaa38f6511b8d3de0c3",
+      "bytes": 1767,
+      "sha256": "9bbe6f42589e838c877841bf97ad8c6d94eadbbb2ee6c7c2d9cdbce4c29f899a"
+    },
+    {
+      "path": "Source/experiments/T003/t003_h3_diagnostic_r2.m",
+      "old_blob": "fc8ddf1b235fcc35c399de594982ac460936a4d2",
+      "blob": "04bc0712a3868f15f8a39c7b424b077d213d6a0b",
+      "bytes": 2145,
+      "sha256": "149efd368fae5a7f2eac8d16afc1e557a97e86bee3571fd50046d4c36e0fc504"
+    },
+    {
+      "path": "Source/experiments/T003/t003_reader_file_identity_r2.m",
+      "old_blob": "346fd6b05dba3f2378dd201fe6a4f57a2abf6c66",
+      "blob": "9f30c977a41487020eba570ecaaad96b73fd7f38",
+      "bytes": 343,
+      "sha256": "d0ec929c63c00f75dd1c9dcc8f26e900301846e5c05edc2d05ce86d217b8889a"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_c2_io_fixtures_r2.m",
+      "old_blob": null,
+      "blob": "49e05299ec459b3468a2135fd41c6c8202a9100e",
+      "bytes": 7492,
+      "sha256": "dd774f4da5740106a8ccf283b709dd0c145a8095d6bfec5c03a914ca76246042"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_c2_io_manifest_r2.m",
+      "old_blob": null,
+      "blob": "89fde57fa8d5e72658ae406c4761bc42aba78a57",
+      "bytes": 1279,
+      "sha256": "d87bb703afe9f28b83aa5824a24cbb777801b95d7cbf5c0c7ec50e6abc9bbe9e"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_probe_reader_c2_r2.m",
+      "old_blob": null,
+      "blob": "d45d8f2c9b5d853d2ed50bf23816ba6b812cae07",
+      "bytes": 13086,
+      "sha256": "b6fa720e4ca297fdc31e8accc9485c722e6a46ce2738fc9c0183710e51b709ad"
+    }
+  ],
+  "static": {
+    "old_comparison_and_fixture_H3_ledger_block_sha256": "ff4ed9138756e466755edbac40bf83b2476849900cd776b54eba07c9e3e26cdc",
+    "exact_block_projection": true,
+    "old_frozen_smoke_manifest_sha256": "bb875aa5f46a64d049a3b45d3c9c8050e5b3387bdfb209ad0fac3fb7fbe31c6b",
+    "old_probe_reverse_projection": "Exact inverse of explicit C2 changes to intermediate candidate, followed by exact inverse of two receipt/status changes",
+    "H3_scan_reverse_projection": true,
+    "scientific_calls": 0
+  },
+  "offline": {
+    "scope": "Python independent analogue only",
+    "zip_sha256": "c91001fff2eec7059344f07b704c1c81d5e6af2d47f05fb4824a00cf53e9dc45",
+    "zip_bytes": 39368,
+    "CRC_entries": 21,
+    "payload_entries": 20,
+    "manifest_sha256": "09f5d87880dcb7ec3d1f5c3d26999274082054a5f97b14e48d9c90a93abef883",
+    "script_sha256": "824b42c2143e35a0ab52ac115bc8b9987f7a092711389fe4834f4565adade635",
+    "report_sha256": "35929edd8ab94bb3e0064c6f05ea55fbbba34b9baf7dee477088bfc9bdc954b6",
+    "stdout_sha256": "e6efe6f7d129178432615db2fa4a79b31d6c9a108516ab99bc7374ffa157bebf",
+    "cases": 19,
+    "expected_rejections": 7,
+    "boundary_digest_pass": 7,
+    "matlab_executed": 0
+  },
+  "runtime": "HELD_NOT_EXECUTED",
+  "old_C1_P": "CLOSED_OUTER_ATTEMPTED_INNER_STOP_NOT_INVOKED"
+}

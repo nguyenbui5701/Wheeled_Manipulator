@@ -1,0 +1,196 @@
+{
+  "authorization_main": "5994fbd2b05a5265904c6c071703c5b6da05b4ff",
+  "base_head": "e63cbc4f041c38f07ac81e74c46097ed7fe4b74b",
+  "source_head": "9bf1e3240a14f6df1bd27aab428fa7f6dc0f337a",
+  "base_blobs": 116,
+  "unchanged_base_blobs": 113,
+  "modified": [
+    "Source/experiments/T003/t003_c2_hash_snapshot_r2.m",
+    "Source/experiments/T003/t003_c2_signature_scan_r2.m",
+    "Source/experiments/T003/t003_old_reader_r2.m"
+  ],
+  "source_readback": [
+    {
+      "path": "Source/experiments/T003/t003_c2_hash_snapshot_r2.m",
+      "old_blob": "eda76dd35de88df3de0c88ca195edcbcc8460f6c",
+      "blob": "2ece525cfdb2a90bd46b494f3e84b22f7357a23f",
+      "bytes": 2419,
+      "sha256": "b21d45c87dfad5131b64b34fafcc34d9d1a275e05ee05c388119a667a6714cb6"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c2_signature_scan_r2.m",
+      "old_blob": "a808a59d39f0d1cf5ac17390e71e0f3239083736",
+      "blob": "05eae0860c69a3a51010ef669f7e91baabbde1e9",
+      "bytes": 1354,
+      "sha256": "686259b49fa5e41110cf8c56101405319e56938f45ca399a6914de71462583a7"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_class_metadata_r2.m",
+      "old_blob": null,
+      "blob": "02c6af9906a71d99279bbd8e112a0a919e817da9",
+      "bytes": 1025,
+      "sha256": "1cf1951a4b4df49d33f0f52ba2869216b8960f9417f0653e60d2091324af7c0a"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_close_owned_r2.m",
+      "old_blob": null,
+      "blob": "88767e047f3941aa59717e10876b9cfb1df1097a",
+      "bytes": 542,
+      "sha256": "0f544c528a5893525dd47b8bbd6ad2f94b41cfd51ee6ac82cf210723951c265d"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_h5_finish_r2.m",
+      "old_blob": null,
+      "blob": "456a5e5ed3295662d25a04054abd41fe8c3086bd",
+      "bytes": 602,
+      "sha256": "2d217c724eaf739f80d2c0d2ea065081bc57ba0b849e6cfab99f1fce80996dda"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_h5_inventory_r2.m",
+      "old_blob": null,
+      "blob": "40d6eb0ed41c3b1e455656fb43e66094c9369c17",
+      "bytes": 462,
+      "sha256": "5e89e066bfd2d547915c9cb92e480b9e8f0affb17953066d93d4c2d3e4e96c3d"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_h5_sentinel_r2.m",
+      "old_blob": null,
+      "blob": "29bfa3258abcbe1f6bd01fdf0444e957b1b0d4ef",
+      "bytes": 463,
+      "sha256": "ac0364b8e86695ab9d253249bd28bfca3a9879129657ba89519a5924d72152a8"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_normalize_class_r2.m",
+      "old_blob": null,
+      "blob": "b4205dd6f80aad933edef8a04b0b239797e0036c",
+      "bytes": 2068,
+      "sha256": "c3c38501c2b2d41c81c6e0b88e3cf65ded901317823d695801f2dc3e80b53315"
+    },
+    {
+      "path": "Source/experiments/T003/t003_c3_read_class_r2.m",
+      "old_blob": null,
+      "blob": "d8ac87034803285d2e266dac797087eeef8c2272",
+      "bytes": 2165,
+      "sha256": "05bd09b4d00d7c0a02e294e93b3eb04e0e4d26e4e1a86187a4e2339c825d6de8"
+    },
+    {
+      "path": "Source/experiments/T003/t003_old_reader_r2.m",
+      "old_blob": "522b77bce6c5c471d4d4dbcff905bb0da88f465d",
+      "blob": "501dc8c49772e90a03b1bec6f84f2e48bbcc3b88",
+      "bytes": 4901,
+      "sha256": "fce6829d0b2e035ea9921a05aad5ea642f30c2c47159bd979dc2ea4b9554bd42"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_c3_fixture_manifest_r2.m",
+      "old_blob": null,
+      "blob": "48018951fa07df767007cd43ddedf4f457f8adc6",
+      "bytes": 1489,
+      "sha256": "563f983a60251c979a21c5806c9603f43359763b8b0c3efe2626cb80cf87ca79"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_c3_targeted_fixtures_r2.m",
+      "old_blob": null,
+      "blob": "85a35c3fc987853e68d9e657b1de99a83c32d4d3",
+      "bytes": 7628,
+      "sha256": "cef4580686d9b0ab461365fea2eeca397415879883dd0104dc653daad7f22094"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_probe_reader_c3_r2.m",
+      "old_blob": null,
+      "blob": "baee20eee14a8ab8789da5cea55826b76ad439b4",
+      "bytes": 15901,
+      "sha256": "e9162057ebddf0ad6080af5d6ad640b980c0de0228248fae4cd047bbd9f6fe04"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_reader_fixtures_c3_r2.m",
+      "old_blob": null,
+      "blob": "730c817cdbea685c7a1ce15b841cfaa83c0f31f1",
+      "bytes": 7252,
+      "sha256": "8121897212ab47475003126e56b1002f4cbb3bd50f7e80636a0df2626678c9d3"
+    }
+  ],
+  "fixture_manifest": {
+    "ordered_ids": [
+      "ROW_1",
+      "COLUMN_1",
+      "ROW_2",
+      "COLUMN_2",
+      "ROW_3",
+      "COLUMN_3",
+      "ROW_4",
+      "COLUMN_4",
+      "ROW_5",
+      "COLUMN_5",
+      "SCALAR_STRING",
+      "NUL_PAD",
+      "SPACE_PAD",
+      "SINGLETON_CELL",
+      "NUMERIC_OBSERVED_ROW",
+      "NUMERIC_OBSERVED_COLUMN",
+      "CHAR_MATRIX",
+      "NUMERIC_MATRIX",
+      "STRING_ARRAY",
+      "MISSING_STRING",
+      "EMPTY",
+      "COMPLEX",
+      "NAN",
+      "INF",
+      "FRACTION",
+      "NEGATIVE_UNIT",
+      "OUT_OF_RANGE",
+      "NONASCII_CHAR",
+      "INTERIOR_NUL",
+      "LEADING_SPACE",
+      "LEADING_NUL",
+      "MIXED_PAD",
+      "TAB_PAD",
+      "UNSUPPORTED_CLASS",
+      "MALFORMED_CELL",
+      "NESTED_CELL",
+      "NUMERIC_UNOBSERVED",
+      "SIZE_0",
+      "SIZE_1",
+      "SIZE_1048575",
+      "SIZE_1048576",
+      "SIZE_1048577",
+      "SIZE_2097152",
+      "SIZE_2097169",
+      "STALE_SNAPSHOT",
+      "SHORT_READ",
+      "DIGEST_MISMATCH",
+      "CLOSED_HANDLE",
+      "INVALID_HANDLE",
+      "SIGNATURE_SIZE_MISMATCH",
+      "SIGNATURE_TAIL",
+      "SIGNATURE_FULL",
+      "PRIMARY_AND_CLOSE_CAUSE"
+    ],
+    "count": 53,
+    "positive": 25,
+    "negative": 28,
+    "ordered_ids_sha256": "f8642a465456f26465c5baef24d960c8c0c1a06b757a14de08fdb22c7abf95a5",
+    "source_sha256": "563f983a60251c979a21c5806c9603f43359763b8b0c3efe2626cb80cf87ca79"
+  },
+  "projection": {
+    "modified_three_forward_reverse": "exact explicit replacements/inverses",
+    "C3_probe_to_C2": "27 exact inverse transformations plus appended local metadata/ownership helpers removed",
+    "frozen_comparison_block_sha256": "b9e9e31848cb893fbc649e2a7cb73f1c8bc5c90c81ca2344da6a932bfb86b96d",
+    "frozen_smoke_labels_hashes_sha256": "abca89e3f0094136bcf44289b70fd048bb7662a0391ec2e4dde391403bd713d9",
+    "h3_current_reads": 0
+  },
+  "offline": {
+    "scope": "independent Python analogue, h5py metadata only",
+    "zip_sha256": "6c60c693048bc4da4ad2edc1e1d9bcd5a61361bf836b2cf0e52d8149589293d8",
+    "zip_bytes": 38713,
+    "crc_entries": 16,
+    "payload_entries": 15,
+    "manifest_sha256": "217f6ffe88b52d94821bc5dc2d065c00b2d75376ed8ce723db7577ccd8d18f44",
+    "script_sha256": "d19ebec5d845454cc988e8bc425ad4f42db0f2c620483e103d5d1d2410d56502",
+    "report_sha256": "d089080d925e0322975e03cc2eab8dbab166a5e53e2afaf348944ca981b52949",
+    "stdout_sha256": "5cfa2e66e907215a93dff226df5f11f0b283aee3bf50ff7a9dbddf2e1866222c",
+    "targeted": 53,
+    "metadata": 56,
+    "matlab_executed": 0
+  },
+  "runtime": "HELD_NOT_EXECUTED"
+}

@@ -1,0 +1,67 @@
+{
+  "authorization_main": "c8458dbe1a891ef6686f5670db796af806fe7818",
+  "base_head": "af736f8e10f0ec7e4134eceb98eeacd2db13f2b7",
+  "source_head": "08c92fca1f51f13fc41604b4309bcd3b5631dc8c",
+  "base_blobs": 98,
+  "unchanged_base_blobs": 97,
+  "modified_base_blobs": 1,
+  "added_source_blobs": 5,
+  "source_readback": [
+    {
+      "path": "Source/experiments/T003/t003_h3_diagnostic_r2.m",
+      "old_blob": null,
+      "blob": "fc8ddf1b235fcc35c399de594982ac460936a4d2",
+      "bytes": 2868,
+      "sha256": "e8db5c6cdb662300d774e46b49745dfe3cb1150837a938528d0aeb7b134e9f3e"
+    },
+    {
+      "path": "Source/experiments/T003/t003_old_reader_r2.m",
+      "old_blob": "b3cffde2e76a9859fa9793420d63d1b4ba7dbe7e",
+      "blob": "522b77bce6c5c471d4d4dbcff905bb0da88f465d",
+      "bytes": 4953,
+      "sha256": "8af0b7577eeee7393ce5b8f7563cf503c9fdb0bf7f876e0794bd945c70f2683e"
+    },
+    {
+      "path": "Source/experiments/T003/t003_reader_attrs_r2.m",
+      "old_blob": null,
+      "blob": "fa287a4bef95a4bdf1e42377ae9822a1c1d26854",
+      "bytes": 802,
+      "sha256": "dc56cdc179b18a6178f2a746da295fcd8c838794762718b4cfe1a92e9b1a92b1"
+    },
+    {
+      "path": "Source/experiments/T003/t003_reader_file_identity_r2.m",
+      "old_blob": null,
+      "blob": "346fd6b05dba3f2378dd201fe6a4f57a2abf6c66",
+      "bytes": 910,
+      "sha256": "93ee70fa1fb13b18a974dfbbb70855456381fb26750f255013a833957c8377a4"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_probe_reader_r2.m",
+      "old_blob": null,
+      "blob": "d6129a9fddd87768ef7bb76c6219c06fc998c92f",
+      "bytes": 11918,
+      "sha256": "00066c83b8db22cee35bcb1a5cc3020c76b21cbaf53496b7e40275b850794141"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_reader_fixtures_r2.m",
+      "old_blob": null,
+      "blob": "ac6edcb582a00c7595da81c21480ae78bff45e55",
+      "bytes": 5511,
+      "sha256": "85e4a4aa3b8090450e4302038df8d22b63dd79885516ad103e3141103089a3dd"
+    }
+  ],
+  "reader_reverse_projection": "Exact inverse of enumerated replacements to base (two chained checks)",
+  "scientific_trajectories": 0,
+  "matlab": "HOLD_NOT_EXECUTED",
+  "offline": {
+    "scope": "Python HDF5 analogue only",
+    "zip_sha256": "31c284ae62dd791e2c39d3a8cc1016f8ec8f0fd80716b4d7fce29aabe771bd9e",
+    "zip_bytes": 5011,
+    "crc_entries": 4,
+    "manifest_payload_entries": 3,
+    "report_sha256": "2609ac41ad99601b9ff6154b7c937c419404f931b29885535063d1198b9d271f",
+    "script_sha256": "84aabb7ec8194363bbc4e61e81957f1d0e7f71044fe12776e97df0fdefe70600",
+    "stored_comparisons": 408,
+    "negative_rejections": 7
+  }
+}

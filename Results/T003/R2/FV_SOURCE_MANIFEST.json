@@ -1,0 +1,119 @@
+{
+  "authorization_main": "cfc57eb38402e7f8c431bb05c86c93c8b61e0955",
+  "base_head": "b56ca10c99d5d6e86079fc1b2500e29c6a7985fc",
+  "source_head": "f836359f93e263f2f96e4f99824fc9774dca28fe",
+  "base_blobs": 129,
+  "unchanged": 129,
+  "final_tree_count": 147,
+  "source_readback": [
+    {
+      "path": "Results/T003/R2/FV_T004_T005_DESIGN_HANDOFF.md",
+      "blob": "f6546f065645a2c3185ed80c6065d38783371c35",
+      "bytes": 1526,
+      "sha256": "d98bd60595067e98d27bfbb588ca3f4145832c2929bf21cab8b4cfef560262fd"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_api_r2.m",
+      "blob": "7c0c871489c396b720e6ea095d2ddc1cec18253e",
+      "bytes": 3688,
+      "sha256": "5bd26f6f80ced67ac95732f3be82ddcb6406fdffff1e7426164da3a7c5891a3b"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_cache_r2.m",
+      "blob": "00d04bc704b99f9746a64ae949362fd543152d6d",
+      "bytes": 156,
+      "sha256": "6f35bf37ca2f1e8aefd0a28646c2bb3bc3f7899bcf6beda5693bfb76aa07a95e"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_chunk_check_r2.m",
+      "blob": "6aeb348502198075e94b90bd2d42ae31aadf6003",
+      "bytes": 735,
+      "sha256": "913a27fdecdd74bbe68b97059563426816222517846edfdcaa56e61c057c8176"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_combined_r2.m",
+      "blob": "fec9a90d332bd363e6b57f2cbb364914a7b4e4ae",
+      "bytes": 11592,
+      "sha256": "723e946deff6195bed8fdc9c943f8be055440869c3711a9e0ac0e13b261d234d"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_inputs_r2.m",
+      "blob": "7d1bb1b9a4a52a1a691f4bab79f0281c73340db7",
+      "bytes": 995,
+      "sha256": "42a158ba87ee368e32a924198fd60028ac85bba61c7eb0f6781c35bdd8b47be2"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_manifest_r2.m",
+      "blob": "15318f03bbcdfe66975da4dd4ce97db029ba7fc4",
+      "bytes": 2580,
+      "sha256": "93ef45360e670326baa1ce2deb8d08fe116e3dcb544a6af69c30d854e29ba90f"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_memory_r2.m",
+      "blob": "8ba0897d46ac0ef2d0f01303161ed4760040af48",
+      "bytes": 488,
+      "sha256": "c42cd1e02cc9ca8401ffd064ece134b3807613134f6ab83eb0ddc7d322a43673"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_metric_probe_r2.m",
+      "blob": "fa5912f7bae137daa471aa9129f21b522ada2708",
+      "bytes": 683,
+      "sha256": "57dc1ba5ae49f5b0ca227ebdb3cc68e7cdbcaeeddb4486a4b26933aa6119e45b"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_metric_record_r2.m",
+      "blob": "7de8f73bf6b31b0e0e1f1af6c282ca5a8315d13e",
+      "bytes": 360,
+      "sha256": "7976b6e4eedc1b29e4d2b2351b0f624a26a1904177baa6215774fe01a88a0017"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_nested_archive_r2.m",
+      "blob": "3a10641d77288029e32660f2854792175ecff61e",
+      "bytes": 1452,
+      "sha256": "b45ad23969b08c200eebb6a1a82b58f11345ddd8aa71890f42dbc432f445195d"
+    },
+    {
+      "path": "Source/experiments/T003/t003_fv_source_r2.m",
+      "blob": "73f54023d03c25dab9a86118dc7c8da72df1e5eb",
+      "bytes": 1373,
+      "sha256": "6d5c86dc7ab0d90385f85d99d0b31f86b29ca08031471e2ea2902d3aaba77230"
+    },
+    {
+      "path": "Source/experiments/T003/t003_recovery_f_r2.m",
+      "blob": "b57fdc8f079b4a8efb8e5aa5b0ff6e5190258fc0",
+      "bytes": 10412,
+      "sha256": "4e40f6963432833a8e7c81432d9f06bbf28954db1f2c1a6b1a151eb084f97107"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_fv_corruption_r2.m",
+      "blob": "2fabcfd417b497865a212c838355647594ca6298",
+      "bytes": 5809,
+      "sha256": "7d67c473e6d61fa4c6a247f637ea022a55ef9a503e01026f7e20e45b5159cb96"
+    },
+    {
+      "path": "Tests/experiments/T003_R2/t003_verify_writer_v_r2.m",
+      "blob": "e5e2df07ad1e9c51c8559f903551358c7c9d30b6",
+      "bytes": 17737,
+      "sha256": "ad50db8888a04b1ffbfb76dc187ed5f54a43e398950c6eac6a5bb86882e2ce8a"
+    }
+  ],
+  "fixture_manifest_sha256": "c7003e0502d18f8e3bf7ea9de669a9f0df4ff77abc957eec09fcfec32b3741ea",
+  "ordered_B_ids_sha256": "8440227417ebac446c700b48a8bcc4911fafcc44897bb89fe04a9bdf5dee18da",
+  "offline_zip_sha256": "bf1791bcbeef674a0d85e501933d61d5b72faa042278e8181bd2b0362abf5b58",
+  "runtime": "HELD",
+  "reviewed_fv_base": "9e734dd81f8d2cdc45bf166c0a43ccddc7eb358f",
+  "focused_static_checks": [
+    "54 IDs preserved",
+    "54 unique uniform fields",
+    "archive anchor 4",
+    "fault exact identifier/message",
+    "corruption phase exact",
+    "ordered recorder",
+    "no active diary in archive",
+    "terminal linked after packaging",
+    "independent route",
+    "bounded A first",
+    "no forbidden simulation calls",
+    "raw and resource status separate"
+  ]
+}

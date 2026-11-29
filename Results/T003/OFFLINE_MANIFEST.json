@@ -1,0 +1,240 @@
+{
+  "task": "T003",
+  "authorization_main": "ea985fc13b2cc0b0db75e77f1fab9c923d5093e4",
+  "pinned_base": "7c2c18f778399fc36f73630a0ec461381877f9ea",
+  "source_commit": "6aace8f8f7a4bcfe8ff0c7f6381726645bc29ca2",
+  "design_blob": "fe90247875ee8ff849e6f4f55c3cc776cbdd33bb",
+  "task_blob": "268ab54806084b3d46769285cc18f3260c7a6756",
+  "post_merge_reference": "814d4993e330af18354c481c06a8a9b688a46fd7",
+  "prior": {
+    "T001_paths": 18,
+    "T002_paths": 32,
+    "base_blobs": 61,
+    "unchanged": true,
+    "retired_tasks_absent": true
+  },
+  "source_readback": [
+    {
+      "path": "Source/controllers/baseline/t003_controller.m",
+      "blob": "28d0e091dd498e4c07bda192a92c5600df8ae4a9",
+      "bytes": 1676,
+      "sha256": "c4781e70ca1e5273d6e5cb03dbd4fc043b0f040712b08f5075ed5f8e5ea6a214"
+    },
+    {
+      "path": "Source/controllers/baseline/t003_rbf.m",
+      "blob": "64c9e7e8b6a99ada6614c29936c6c7ede3458e91",
+      "bytes": 458,
+      "sha256": "ca39fe81a6d34543196b8e4a0d986ba5ccad326cfa08df1eb902df56bcaf7b39"
+    },
+    {
+      "path": "Source/controllers/baseline/t003_virtual.m",
+      "blob": "17750e90d262bcd4d073d360f6470832661d2b7a",
+      "bytes": 558,
+      "sha256": "dfc779d9c3b5250745209732749d101874a366007de03f7d5f78815ed9616451"
+    },
+    {
+      "path": "Source/experiments/T003/README.md",
+      "blob": "a2cd223cc00601274933c5fd28ccb6f7a7ce8339",
+      "bytes": 1560,
+      "sha256": "b5931d2138c603ba1f37842d654f72fa37601315c8f02a160e649241d5838d78"
+    },
+    {
+      "path": "Source/experiments/T003/t003_case.m",
+      "blob": "53c1cd0d569b115dce4d57da864dc3ed2ef4666e",
+      "bytes": 2192,
+      "sha256": "fbb3e16a0a54a9300815114d4c446a52f39e06787c5ad94fb867d84bb71e52ea"
+    },
+    {
+      "path": "Source/experiments/T003/t003_eval.m",
+      "blob": "d99ce5de8ba8a55e32b6cbf042fe660af60ac50d",
+      "bytes": 1129,
+      "sha256": "3ffea7194ef5023bda9228c3c00bc72b7d6105838f5299e5f7bf147ab923e830"
+    },
+    {
+      "path": "Source/experiments/T003/t003_json.m",
+      "blob": "ed5cb2eb9eababb2a3a9e77876d8f79e08e84892",
+      "bytes": 202,
+      "sha256": "f5f41edbb0713c98810ff3a5899417c7b44a4ec63c8f522d32665b92b81cd4d7"
+    },
+    {
+      "path": "Source/experiments/T003/t003_plots.m",
+      "blob": "94e6b9420482a85a78461bc284c35b456ab637ba",
+      "bytes": 1098,
+      "sha256": "4927ca8679d3514c2ee9560971e6cd6ff6ac8c3e4b11475420ce3b1332f8bd16"
+    },
+    {
+      "path": "Source/experiments/T003/t003_run.m",
+      "blob": "651194b35ddb15a96c076914e37a0a0fbc9b9c67",
+      "bytes": 8045,
+      "sha256": "1d7b039795ae6e522ed683a98bb2440e4dd09f29e3b6c95d2191009832128810"
+    },
+    {
+      "path": "Source/metrics/t003_metrics.m",
+      "blob": "16206cd886e988a45ad4d8094fa272f3284e819f",
+      "bytes": 3311,
+      "sha256": "e674ff43cc709eed755b4ba96aed2f40e7f34927abe795fdbdb2bf51391cf4ae"
+    },
+    {
+      "path": "Tests/controllers/baseline/t003_fixtures.m",
+      "blob": "e7dcf370dd3bdd60a01c4ee87c6e179569179a28",
+      "bytes": 796,
+      "sha256": "325f90105aed030c3661887fad7791d9e0025ef94921c33d38ded1e4575cddd5"
+    },
+    {
+      "path": "Tests/controllers/baseline/t003_unit.m",
+      "blob": "7006fc7962563eb7acb609644a6185117a38e46a",
+      "bytes": 7289,
+      "sha256": "9d88f5adfe5b0529e31311dbc1c11f1f60601b75e4e4f09915b996e39744f242"
+    },
+    {
+      "path": "Tests/metrics/T003/t003_metric_tests.m",
+      "blob": "d27fcf84d94548e968830426480e80e5618ec375",
+      "bytes": 2467,
+      "sha256": "464f64bd401017fa907f980527b737600b36cd23ab25a7af3ce9c9560f0d627b"
+    }
+  ],
+  "offline": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "rc": 0,
+    "fixtures": 12,
+    "controller_evaluations": 72,
+    "failures": 0,
+    "max_algebra": 1.1733610525099819e-15,
+    "max_alpha_derivative": 4.289337997778922e-10,
+    "max_FK": 1.4719244406237268e-16,
+    "min_rcond1": 0.022828677554818256,
+    "zero_weight_equivalence_max": 0,
+    "channel_leak_max": 0,
+    "edge_subset": 20,
+    "edge_failures": 0,
+    "metric_subset": 4,
+    "metric_failures": 0,
+    "original_hashes_pre_post": 5,
+    "fixture_manifest_sha256": "88c1346f7a86c043a35506c8bf367538a7ca2814f570bca71f28cacd28c050fb",
+    "unit_rows_sha256": "7072be983a160b726f6596d23ad0c9a8f2419c0ce9671982f8127d8c9ea12fca",
+    "script_sha256": "280a2e72547b81b65c9767bc363cf8485e3e3beae9c8aeb4db51e7073965ed53",
+    "geometry_dependency_sha256": "52633afc9c3bcd63363e74a357ffc3f0c778178c09ed119a4a5922c8f445d4f0",
+    "smoke_probe_rc": 0,
+    "smoke_probe_rows_sha256": "3cce90640f25bde2f3518e9b1a7ef9fa13c8130364e6246f7713a46d95662474",
+    "smoke_probes": [
+      {
+        "ID": "B0",
+        "mode": "ZERO",
+        "max_ratio": 0.6139849694294894,
+        "peak_cmd": 83.29690870285373,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B0",
+        "mode": "PAPER_OPPOSING",
+        "max_ratio": 0.6147584012544061,
+        "peak_cmd": 83.29690870285373,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B1",
+        "mode": "ZERO",
+        "max_ratio": 0.6139849694294894,
+        "peak_cmd": 89.0185724685355,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B1",
+        "mode": "PAPER_OPPOSING",
+        "max_ratio": 0.6180589841655596,
+        "peak_cmd": 89.0185724685355,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B2",
+        "mode": "ZERO",
+        "max_ratio": 0.6139849694294894,
+        "peak_cmd": 83.29690870285373,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B2",
+        "mode": "PAPER_OPPOSING",
+        "max_ratio": 0.6147284186869321,
+        "peak_cmd": 83.29690870285373,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B3",
+        "mode": "ZERO",
+        "max_ratio": 0.6139849694294894,
+        "peak_cmd": 89.0185724685355,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      },
+      {
+        "ID": "B3",
+        "mode": "PAPER_OPPOSING",
+        "max_ratio": 0.617842890116502,
+        "peak_cmd": 89.0185724685355,
+        "peak_applied": 60,
+        "completed_steps": 10,
+        "h": 0.01,
+        "horizon": 0.1,
+        "status": "EXPLORATORY_COMPLETE"
+      }
+    ]
+  },
+  "bundle": {
+    "name": "T003_offline_evidence.zip",
+    "bytes": 542557,
+    "entries": 14,
+    "sha256": "63e1c375dd60718bdaf90f20b2435ca40cb55cfeaedcc910f3dde3e45a93e7fe",
+    "payload_manifest_sha256": "7899db3f9c4c947a2c0076c7614f765e82efb3ac25510e9a90c77748503cfd2c"
+  },
+  "launcher": {
+    "name": "T003_Run_HELD.ps1",
+    "sha256": "c277413af18bdea0af5c4e5d675e5909a662721f1a68daf364c6f20fc20cffb8",
+    "status": "PROPOSED_HELD_UNEXECUTED",
+    "requires_exact_SA_release": true
+  },
+  "runtime": {
+    "matlab": "BLOCKED_RUNTIME",
+    "unit": "NOT_RUN",
+    "smoke_executed": 0,
+    "smoke_planned": 8,
+    "long_executed": 0,
+    "long_planned": 24,
+    "G3": "HOLD",
+    "T004": "HOLD"
+  },
+  "limitations": [
+    "No MATLAB/Octave or local Git clone (DNS failure); exact connector source readback, independent Python replica only.",
+    "Offline edge and metric subsets do not exercise all prepared MATLAB tests; NN-off replica ignores zero W arrays rather than using empty W. Actual MATLAB syntax, path, receipts, RK4 metrics and plots remain unverified.",
+    "No 50s runs, no formal G3 acceptance; short exploratory Python probes not runtime gate.",
+    "Exact PDF path on Owner machine unknown; proposed launcher locates only by frozen SHA256 or supplied path verified at run. Windows launcher not executed."
+  ]
+}
