@@ -27,17 +27,27 @@ try
  assert(strcmp(sm.ordered_ids_sha256,'ecc9d934919ed98923e93e1431f09cbec70ed9b730c56423ce1843e907aa204d'));
  assert(strcmp(sm.fixture_manifest_sha256,fixtureSHA));
  source=sourceCheck(repo,head,sm); t004_io('json',fullfile(out,'source_pre.json'),source);
- if any(strcmp(cluster,{'Q1_REMAINDER_R1','Q2_R1'}))
-  rec.continuation=t004_r1_gate('historical',repo,sm,source);
-  t004_io('json',fullfile(out,'historical_pre.json'),rec.continuation);
- end
- if strcmp(cluster,'Q2_R1')
-  rec.prior=t004_r1_gate('prerequisite',priorPath,priorSHA,head,manifest,rec.continuation);
- elseif ~isempty(spec.prereq)
-  assert(~isempty(priorPath)&&~isempty(priorSHA),'T004:Prerequisite','Pinned accepted prior disposition required');
-  a=t004_io('hash',priorPath); assert(strcmp(a.sha256,priorSHA)); prior=t004_io('readjson',priorPath); assert(isstruct(prior)&&isscalar(prior));
-  assert(strcmp(prior.cluster,spec.prereq)&&strcmp(prior.head,head)&&strcmp(prior.status,'RECORDED_PENDING_SA')&&isequal(prior.archive_ok,true)&&isequal(prior.integrity,true),'T004:Prerequisite','Prior stage not admissible');
-  rec.prior=a;
+ if strcmp(cluster,'Q3')
+  rec.q12=t004_q34_gate(repo,source,sm,manifest,priorPath,priorSHA);
+  assert(rec.pid~=rec.q12.old_pid,'T004:FreshSession','Use fresh MATLAB process for Q3');
+  t004_io('json',fullfile(out,'q12_carry_forward.json'),rec.q12);
+ else
+  a=t004_io('hash',priorPath); assert(strcmp(a.sha256,priorSHA)); prior=t004_io('readjson',priorPath);
+  assert(strcmp(prior.cluster,spec.prereq)&&strcmp(prior.head,head)&&strcmp(prior.status,'RECORDED_PENDING_SA')&&isequal(prior.archive_ok,true)&&isequal(prior.integrity,true)&&isequal(prior.shared_safe,true)&&isequal(prior.consumed,true),'T004:Prerequisite','Prior stage not admissible');
+  assert(isequaln(t004_io('hash',prior.archive.path),prior.archive)&&isequaln(t004_io('hash',prior.terminal.path),prior.terminal)&&isequaln(t004_io('hash',prior.sidecar.path),prior.sidecar)&&strcmp(strtrim(fileread(prior.sidecar.path)),prior.archive.sha256)&&isequaln(t004_io('hash',prior.packaging_log.path),prior.packaging_log)&&isempty(prior.warning_lines)&&isempty(prior.last_warning));
+  pt=t004_io('readjson',prior.terminal.path);
+  assert(strcmp(pt.head,head)&&pt.consumed&&pt.marker_present&&pt.function_called&&pt.function_returned&&pt.integrity&&pt.retry_count==0&&pt.pid~=rec.pid&&isfile(pt.marker),'T004:FreshSession','Prior provenance or fresh process mismatch');
+  assert(isequaln(t004_io('readjson',fullfile(prior.attempt,'source_pre.json')),t004_io('readjson',fullfile(prior.attempt,'source_post.json'))));
+  if strcmp(cluster,'Q5a')
+   pb=t004_io('readjson',fullfile(prior.attempt,'body_terminal.json')); assert(pt.fixture_count==3&&pb.count==3&&strcmp(pb.status,'FIXTURES_RECORDED_PENDING_SA'));
+   rows=pb.fixtures; if isstruct(rows), rows=num2cell(rows); end
+   for z=1:3, assert(strcmp(rows{z}.id,manifest.Q3{z})&&strcmp(rows{z}.status,'PASS')); end
+  else
+   pb=t004_io('readjson',fullfile(prior.attempt,'body_terminal.json')); eg=t004_io('readjson',fullfile(prior.attempt,'early_gate_20_ticks.json'));
+   assert(strcmp(pb.status,'FULL_HORIZON_RECORDED_PENDING_SA')&&strcmp(pb.derived_status,'RECORDED_PENDING_SA')&&pb.accepted_ticks==100&&pb.accepted_steps==500&&strcmp(eg.status,'PASS')&&eg.ticks==20&&eg.steps==100);
+  end
+  if isfield(pt,'prior_pid'), assert(rec.pid~=pt.prior_pid,'T004:FreshSession','Do not reuse earlier runtime process'); end
+  rec.prior=a; rec.prior_pid=pt.pid;
  end
  if startsWith(cluster,'Q6')
   assert(~isempty(g3Path)&&~isempty(g3SHA),'T004:G3','Separate pinned SA G3 disposition required');
@@ -65,7 +75,7 @@ if ready
   rec.consumed=true; rec.status='STARTED'; t004_io('json',fullfile(out,'STARTED.json'),rec);
   diary(fullfile(out,'runtime.log')); diary on; lastwarn('');
   rec.function_called=true; t004_io('json',fullfile(out,'invocation_started.json'),rec);
-  if any(strcmp(cluster,{'Q1_REMAINDER_R1','Q2_R1','Q3'}))
+  if strcmp(cluster,'Q3')
    body=t004_fixtures(cluster,out,manifest);
    if strcmp(body.status,'FIXTURES_RECORDED_PENDING_SA'), rec.status='RECORDED_PENDING_SA'; else, rec.status='FIXTURE_HOLD'; end
    rec.fixture_count=body.count;
@@ -80,7 +90,8 @@ if ready
  end
  try
   after=sourceCheck(repo,head,sm); t004_io('json',fullfile(out,'source_post.json'),after);
-  if isfield(rec,'continuation'), hist=t004_r1_gate('historical',repo,sm,after); assert(isequaln(hist,rec.continuation),'T004:HistoricalMutation','Historical identity changed'); end
+  if isfield(rec,'q12'), hist=t004_q34_gate(repo,after,sm,manifest,priorPath,priorSHA); assert(isequaln(hist,rec.q12),'T004:HistoricalMutation','Q12 carry-forward identity changed'); end
+  if isfield(rec,'prior'), assert(isequaln(t004_io('hash',priorPath),rec.prior)); end
   rec.handles_after=sort(fopen('all')); rec.integrity=isequal(source,after)&&isequal(rec.handles_before,rec.handles_after)&&isequal(rec.source_manifest,t004_io('hash',rec.source_manifest.path))&&isequal(rec.fixture_manifest,t004_io('hash',rec.fixture_manifest.path));
   assert(rec.integrity,'T004:Integrity','Source or file ownership changed');
   [~,mem]=memory; rec.available_ram_post=mem.PhysicalMemory.Available; rec.free_disk_post=double(java.io.File(folder).getUsableSpace());
@@ -97,12 +108,28 @@ end
 rec.utc_end=utc(); rec.marker_present=isfile(marker);
 terminal=t004_io('json',fullfile(out,'terminal.json'),rec);
 result=struct('cluster',cluster,'head',head,'status',rec.status,'terminal',terminal,'archive_ok',false,'integrity',rec.integrity,'shared_safe',safe,'attempt',out,'consumed',rec.consumed);
-packlog=[out '_packaging.log']; diary(packlog); diary on; lastwarn('');
+packlog=[out '_packaging.log']; diary(packlog); diary on; lastwarn(''); fprintf('===== T004 STAGE PACKAGING =====\n');
 try
  before=sort(fopen('all'));
- result.archive=t004_io('archive',out,[out '.zip']); result.sidecar=t004_io('hash',[out '.zip.sha256']);
+ required={'terminal.json','preflight.json','preflight.log'};
+ if rec.consumed, required{end+1}='STARTED.json'; end
+ if rec.function_called, required=[required {'invocation_started.json','runtime.log','source_pre.json'}]; end
+ if rec.function_returned, required{end+1}='body_terminal.json'; end
+ if strcmp(rec.status,'RECORDED_PENDING_SA')
+  required=[required {'source_pre.json','source_post.json','STARTED.json','invocation_started.json','body_terminal.json','runtime.log'}];
+  if strcmp(cluster,'Q3')
+   required=[required {'q12_carry_forward.json','q34_bit_fixture.mat','q34_journal_fixture.json','q34_malformed_reports.mat','single_solve.mat'}];
+   for j=1:3, required{end+1}=sprintf('fixture_%02d_%s.json',j,manifest.Q3{j}); end
+  else
+   required=[required {'case_config.json','initial_node.mat','accepted_grid.mat','control_intervals.mat','case_terminal.json','tracking.png','bounds.png','torque.png','cost.png'}];
+   if strcmp(cluster,'Q5a'), required{end+1}='early_gate_20_ticks.json'; end
+   for j=0:round(spec.T/.05)-1, required{end+1}=sprintf('tick_%06d.mat',j); required{end+1}=sprintf('commit_%06d.json',j); end
+  end
+ end
+ result.archive=t004_io('archive',out,[out '.zip'],required); result.sidecar=t004_io('hash',[out '.zip.sha256']);
  assert(strcmp(strtrim(fileread(result.sidecar.path)),result.archive.sha256));
  result.archive_ok=true;
+ fprintf('ARCHIVE_VERIFIED=%s SHA256=%s\n',result.archive.path,result.archive.sha256);
  assert(isequal(before,sort(fopen('all'))),'T004:Ownership','Packaging handle mismatch');
 catch E
  result.status='PACKAGING_HOLD'; result.error=getReport(E,'extended','hyperlinks','off'); result.error_id=E.identifier; result.archive_ok=false; disp(result.error);
@@ -112,7 +139,11 @@ if exist('before','var')&&~isequal(before,sort(fopen('all'))), result.shared_saf
 result.packaging_log=t004_io('hash',packlog); result.warning_lines=regexp(fileread(packlog),'(?mi)^\s*warning\s*:.*$','match');
 [result.last_warning,result.last_warning_id]=lastwarn;
 if ~isempty(result.warning_lines)||~isempty(result.last_warning), result.status='PACKAGING_WARNING_HOLD'; result.shared_safe=false; result.archive_ok=false; end
-result.disposition_path=[out '_final_disposition.json']; t004_io('json',result.disposition_path,result);
+result.disposition_path=[out '_final_disposition.json']; did=t004_io('json',result.disposition_path,result);
+assert(isequaln(t004_io('hash',did.path),did)&&isequaln(t004_io('readjson',did.path),jsondecode(jsonencode(result))));
+assert(isequaln(t004_io('hash',result.terminal.path),result.terminal)&&isequaln(t004_io('hash',result.packaging_log.path),result.packaging_log));
+if result.archive_ok, assert(isequaln(t004_io('hash',result.archive.path),result.archive)&&isequaln(t004_io('hash',result.sidecar.path),result.sidecar)); end
+fprintf('POST_PUBLICATION_EXISTENCE_IDENTITY_VERIFIED=%s\n',did.sha256);
 fprintf('%s FINAL=%s CONSUMED=%d EVIDENCE=%s\n',cluster,result.status,rec.consumed,out);
 end
 function q=sourceCheck(repo,head,sm)

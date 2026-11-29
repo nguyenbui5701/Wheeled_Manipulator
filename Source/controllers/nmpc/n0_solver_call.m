@@ -11,11 +11,26 @@ try
   s.wall_s=toc(start); rethrow(E)
  end
  s.wall_s=toc(start);
- assert(isstruct(s.output)&&isfield(s.output,'constrviolation')&&isfield(s.output,'iterations')&&isfield(s.output,'funcCount'),'N0:SolverReport','Missing solver fields');
+ s.report_check=reportCheck(s.output);
+ if ~s.report_check.valid
+  s.status='SOLVER_REPORT'; s.error_id='N0:SolverReport'; s.error=s.report_check.reason; return
+ end
  [s.verification,s.prediction]=n0_verify_solution(s.z,s.fval,s.exitflag,s.output.constrviolation,tk,x,uPrev,p,cfg);
  s.accepted=s.verification.accepted; s.status=s.verification.status;
  if s.accepted, s.u=s.z(1:4); end
 catch E
  s.status='EXCEPTION'; s.error_id=E.identifier; s.error=getReport(E,'extended','hyperlinks','off'); s.stack=E.stack;
 end
+end
+function q=reportCheck(o)
+q=struct('valid',false,'reason','OUTPUT_NOT_SCALAR_STRUCT');
+if ~isstruct(o)||~isscalar(o), return; end
+for f={'iterations','funcCount','constrviolation'}
+ n=f{1}; q.reason=['INVALID_' n];
+ if ~isfield(o,n), q.reason=['MISSING_' n]; return; end
+ v=o.(n);
+ if ~isnumeric(v)||~isreal(v)||~isscalar(v)||~isfinite(v)||v<0, return; end
+ if ~strcmp(n,'constrviolation')&&v~=fix(v), return; end
+end
+q.valid=true; q.reason='PASS';
 end

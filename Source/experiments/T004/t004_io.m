@@ -16,14 +16,26 @@ switch action
   out=identity(dst); assert(strcmp(out.sha256,before.sha256)&&out.bytes==before.bytes);
   assert(isequal(readBytes(dst,8*2^20),raw),'T004:JSONBytes','Published JSON differs');
   assert(isequaln(t004_io('readjson',dst),decoded),'T004:JSONSemantic','Published decode differs');
+ case 'journal'
+  dst=varargin{1}; data=varargin{2}; validateJournal(data);
+  out=t004_io('json',dst,data); decoded=t004_io('readjson',dst); validateJournal(decoded);
+  assert(isequaln(decoded,data),'T004:JournalSemantic','Typed journal readback differs');
+ case 'case_terminal'
+  dst=varargin{1}; data=varargin{2}; validateCase(data);
+  out=t004_io('json',dst,data); decoded=t004_io('readjson',dst); validateCase(decoded);
+  assert(isequaln(decoded,jsondecode(jsonencode(data))),'T004:CaseSemantic','Case readback differs');
+ case 'validate_journal'
+  validateJournal(varargin{1}); out=true;
+ case 'bit_equal'
+  out=bitEqual(varargin{1},varargin{2});
  case 'mat'
   dst=varargin{1}; payload=varargin{2};
   assert(~isfile(dst)&&~isfile([dst '.partial']),'T004:Exists','Existing evidence');
   tmp=[dst '.partial']; save(tmp,'payload','-v7');
-  a=load(tmp,'-mat','payload'); assert(isequaln(payload,a.payload),'T004:MATReadback','MAT differs');
+  a=load(tmp,'-mat','payload'); assert(bitEqual(payload,a.payload),'T004:MATReadback','MAT bit/class/shape differs');
   before=identity(tmp); publish(tmp,dst); out=identity(dst); assert(strcmp(before.sha256,out.sha256)&&before.bytes==out.bytes);
  case 'archive'
-  out=archive(varargin{1},varargin{2});
+  out=archive(varargin{:});
  case 'bytes'
   dst=varargin{1}; bytes=varargin{2}; assert(isa(bytes,'uint8')); tmp=[dst '.partial'];
   assert(~isfile(dst)&&~isfile(tmp),'T004:Exists','Existing evidence');
@@ -109,10 +121,15 @@ opts=javaArray('java.nio.file.CopyOption',1); opts(1)=java.nio.file.StandardCopy
 java.nio.file.Files.move(java.io.File(tmp).toPath(),java.io.File(dst).toPath(),opts);
 assert(~isfile(tmp)&&isfile(dst),'T004:Publication','Publication not completed');
 end
-function out=archive(root,z)
+function out=archive(root,z,varargin)
 % All immediate regular files, no nested paths. Manifest is separate, never includes itself.
 assert(isfolder(root)&&isfolder(fileparts(z))&&~isfile(z)&&~isfile([z '.sha256'])&&~isfile([z '.partial.zip']),'T004:ArchivePath','Invalid archive destination');
-d=dir(fullfile(root,'*')); d=d(~[d.isdir]); names=sort({d.name});
+d=dir(fullfile(root,'*')); d=d(~ismember({d.name},{'.','..'}));
+if ~isempty(varargin)
+ assert(~any([d.isdir]),'T004:ArchiveInventory','Unexpected nested runtime evidence');
+ assert(all(ismember(varargin{1},{d.name})),'T004:ArchiveInventory','Missing required runtime artifact');
+end
+d=d(~[d.isdir]); names=sort({d.name});
 for k=1:numel(names), assert(strcmpi(char(java.io.File(fullfile(root,names{k})).getCanonicalPath()),fullfile(root,names{k})),'T004:ArchivePath','Noncanonical input'); end
 assert(~isempty(names)&&~any(strcmp(names,'archive_manifest.json'))&&numel(unique(lower(string(names))))==numel(names),'T004:ArchiveInventory','Invalid inventory');
 assert(all(cellfun(@(n)~isempty(regexp(n,'^[A-Za-z0-9_.-]+$','once'))&&~any(strcmp(n,{'.','..'})),names)),'T004:ArchivePath','Unsafe archive name');
@@ -141,4 +158,60 @@ for k=1:numel(names)
 end
 before=identity(tmp); publish(tmp,z); out=identity(z); assert(strcmp(before.sha256,out.sha256)&&before.bytes==out.bytes);
 t004_io('bytes',[z '.sha256'],uint8([out.sha256 newline]));
+end
+function ok=bitEqual(a,b)
+% Lossless MAT v7 readback: class, dimensions, signed zeros and NaN payload bits.
+ok=strcmp(class(a),class(b))&&isequal(size(a),size(b))&&issparse(a)==issparse(b);
+if ~ok, return; end
+if isnumeric(a)
+ if issparse(a)||isreal(a)~=isreal(b), ok=false; return; end
+ if isreal(a), ok=isequal(typecast(a(:),'uint8'),typecast(b(:),'uint8'));
+ else
+  ok=isequal(typecast(real(a(:)),'uint8'),typecast(real(b(:)),'uint8'))&&isequal(typecast(imag(a(:)),'uint8'),typecast(imag(b(:)),'uint8'));
+ end
+elseif isstruct(a)
+ f=fieldnames(a); ok=isequal(f,fieldnames(b));
+ if ok
+  for i=1:numel(a)
+   for j=1:numel(f)
+    if ~bitEqual(a(i).(f{j}),b(i).(f{j})), ok=false; return; end
+   end
+  end
+ end
+elseif iscell(a)
+ for i=1:numel(a), if ~bitEqual(a{i},b{i}), ok=false; return; end, end
+elseif islogical(a)||ischar(a)||isstring(a)
+ ok=isequal(a,b);
+else
+ ok=false;
+end
+end
+function validateJournal(q)
+assert(isstruct(q)&&isscalar(q),'T004:JournalType','Journal must be scalar struct');
+assert(isequal(sort(fieldnames(q)),sort({'tick';'previous_sha256';'mat';'rows';'completed_substeps';'phase';'accepted_steps';'accepted_ticks';'J';'interval'})),'T004:JournalType','Wrong journal fields');
+for f={'tick','rows','completed_substeps','accepted_steps','accepted_ticks'}
+ v=q.(f{1}); assert(isnumeric(v)&&isreal(v)&&isscalar(v)&&isfinite(v)&&v>=0&&v==fix(v),'T004:JournalType','Invalid count %s',f{1});
+end
+assert(q.rows<=26&&q.completed_substeps<=5&&q.accepted_ticks==q.tick+double(q.completed_substeps==5)&&q.accepted_steps==5*q.tick+q.completed_substeps&&(q.completed_substeps==0||q.rows>=1+5*q.completed_substeps)&&isnumeric(q.J)&&isscalar(q.J)&&isreal(q.J)&&isfinite(q.J)&&q.J>=0&&ischar(q.phase)&&isrow(q.phase),'T004:JournalType','Invalid journal values');
+assert(ischar(q.previous_sha256)&&(strcmp(q.previous_sha256,'GENESIS')||~isempty(regexp(q.previous_sha256,'^[0-9a-f]{64}$','once'))),'T004:JournalType','Invalid chain identity');
+assert(isstruct(q.mat)&&isscalar(q.mat)&&ischar(q.mat.path)&&ischar(q.mat.sha256)&&~isempty(regexp(q.mat.sha256,'^[0-9a-f]{64}$','once'))&&isnumeric(q.mat.bytes)&&isscalar(q.mat.bytes)&&isfinite(q.mat.bytes)&&q.mat.bytes>=0&&q.mat.bytes==fix(q.mat.bytes)&&isnumeric(q.mat.crc32)&&isscalar(q.mat.crc32)&&isfinite(q.mat.crc32)&&q.mat.crc32>=0&&q.mat.crc32<=2^32-1&&q.mat.crc32==fix(q.mat.crc32)&&isnumeric(q.mat.mtime)&&isscalar(q.mat.mtime)&&isfinite(q.mat.mtime),'T004:JournalType','Invalid MAT identity');
+v=q.interval; assert(isstruct(v)&&isscalar(v)&&islogical(v.attempted)&&isscalar(v.attempted)&&isequal(v.tick,q.tick)&&isequal(v.completed_substeps,q.completed_substeps)&&strcmp(v.phase,q.phase),'T004:JournalType','Invalid interval');
+u=v.applied; if isempty(u), u=v.command; end
+expect=t004_metrics([],'interval',q.tick,v.command,u,v.attempted,q.completed_substeps,q.phase);
+assert(isequaln(v,expect),'T004:JournalSemantic','Interval fields inconsistent');
+end
+function validateCase(q)
+assert(isstruct(q)&&isscalar(q)&&any(strcmp(q.mode,{'ZERO','PAPER_OPPOSING'}))&&isnumeric(q.requested_T)&&isscalar(q.requested_T)&&q.requested_T==5,'T004:CaseType','Invalid case identity');
+assert(any(strcmp(q.status,{'HOLD','FAILED_PARTIAL','FULL_HORIZON_RECORDED_PENDING_SA'}))&&any(strcmp(q.derived_status,{'HOLD','RECORDED_PENDING_SA'})),'T004:CaseType','Invalid case status');
+for f={'accepted_ticks','accepted_steps','journal_count','control_interval_count','solver_count','admitted_commands'}
+ v=q.(f{1}); assert(isnumeric(v)&&isreal(v)&&isscalar(v)&&isfinite(v)&&v>=0&&v==fix(v),'T004:CaseType','Invalid count');
+end
+assert(q.accepted_ticks<=100&&q.accepted_steps<=500&&q.accepted_ticks==floor(q.accepted_steps/5)&&q.journal_count==q.control_interval_count&&q.journal_count<=100&&q.solver_count<=q.journal_count&&q.admitted_commands<=q.solver_count);
+assert(isstruct(q.metric)&&isscalar(q.metric)&&islogical(q.metric.full_horizon)&&isscalar(q.metric.full_horizon)&&q.metric.steps==q.accepted_steps&&q.metric.control_ticks<=q.admitted_commands&&q.metric.command_ticks==q.admitted_commands);
+assert(isnumeric(q.metric.J)&&isscalar(q.metric.J)&&isfinite(q.metric.J)&&q.metric.J>=0&&isnumeric(q.metric.U2)&&isscalar(q.metric.U2)&&isfinite(q.metric.U2)&&q.metric.U2>=0);
+if strcmp(q.status,'FULL_HORIZON_RECORDED_PENDING_SA')
+ assert(q.accepted_ticks==100&&q.accepted_steps==500&&q.journal_count==100&&q.solver_count==100&&q.admitted_commands==100&&q.metric.full_horizon&&q.metric.violations==0&&isempty(q.failed_tick),'T004:CaseSemantic','Incomplete full horizon');
+else
+ assert(~isempty(q.failed_tick)&&~isempty(q.failed_phase),'T004:CaseSemantic','Missing failure location');
+end
 end

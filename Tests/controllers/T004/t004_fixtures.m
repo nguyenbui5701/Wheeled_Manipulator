@@ -162,6 +162,8 @@ switch id
   q.positive=n0_verify_solution(z,n0_cost(z,0,x,up,p,cfg),1,max([0;n0_constraints(z,0,x,p,cfg)]),0,x,up,p,cfg); assert(strcmp(q.positive.status,'PREDICTION_INFEASIBLE')&&q.positive.max_c>0);
   bad=x; bad(1)=bad(1)+2; q.bad_report=n0_verify_solution(z,NaN,1,0,0,x,up,p,cfg); assert(strcmp(q.bad_report.status,'SOLVER_REPORT'));
   q.initial=reject(@()n0_admission(0,bad,up,p,cfg),'N0:InitialConstraint');
+  q.malformed_reports=malformedReports(out,x,up,p,cfg);
+  q.affected_evidence=affectedEvidence(out);
  case 'WARM_AND_EXCEPTION'
   assert(isequal(n0_warm_start([]),z)); v=(1:80)'/2; shifted=n0_warm_start(v); assert(isequal(shifted,[v(5:end);v(end-3:end)])); q.shifted=shifted;
   a=n0_solver_call(@injected,0,x,up,p,cfg,[]); assert(~a.accepted&&strcmp(a.error_id,'T004:InjectedSolver')&&isempty(a.u)&&strcmp(a.status,'EXCEPTION')); q.exception=a;
@@ -205,4 +207,55 @@ if ischar(a.unicode), p.unicode_codes=double(a.unicode(:)'); p.unicode_match=ise
 end
 function yes=allText(p)
 yes=p.object&&p.fields&&p.payload_match&&p.unicode_match;
+end
+function q=malformedReports(out,x,up,p,cfg)
+good=struct('iterations',0,'funcCount',1,'constrviolation',0);
+bad={[],repmat(good,1,2),rmfield(good,'iterations'),rmfield(good,'funcCount'),rmfield(good,'constrviolation')};
+for f={'iterations','funcCount'}
+ for v={NaN,Inf,-1,.5,[1 2],1+1i,'1',true}
+  b=good; b.(f{1})=v{1}; bad{end+1}=b;
+ end
+end
+for v={NaN,Inf,-1,[1 2],1+1i,'0'}
+ b=good; b.constrviolation=v{1}; bad{end+1}=b;
+end
+q=cell(numel(bad)+1,1); raw=q;
+for i=1:numel(bad)
+ b=bad{i}; s=n0_solver_call(@(varargin)deal(zeros(80,1),0,1,b),0,x,up,p,cfg,[]);
+ assert(~s.accepted&&strcmp(s.status,'SOLVER_REPORT')&&strcmp(s.error_id,'N0:SolverReport')&&~s.report_check.valid&&isempty(s.u)&&isempty(s.prediction)&&isfinite(s.wall_s)&&s.wall_s>=0);
+ raw{i}=s; q{i}=struct('index',i,'status',s.status,'reason',s.report_check.reason,'wall_s',s.wall_s);
+end
+s=n0_solver_call(@(varargin)deal(zeros(80,1),0,0,good),0,x,up,p,cfg,[]);
+assert(s.report_check.valid&&~s.accepted&&strcmp(s.status,'EXITFLAG'));
+q{end}=struct('index',numel(q),'status','VALID_REPORT_EXITFLAG_REJECTED','reason','PASS','wall_s',s.wall_s);
+raw{end}=s; t004_io('mat',fullfile(out,'q34_malformed_reports.mat'),raw);
+end
+function q=affectedEvidence(out)
+u=[1;2;3;4]; v=2*u; w=3*u;
+a=t004_metrics([],'interval',0,u,u,true,5,'COMPLETE');
+b=t004_metrics([],'interval',1,v,v,true,2,'ACTUAL_STAGE_VIOLATION');
+c=t004_metrics([],'interval',2,w,w,true,0,'ACTUAL_STAGE_VIOLATION');
+d=t004_metrics([],'interval',2,w,w,false,0,'ACTUAL_STAGE_VIOLATION');
+I={a,b,c}; g=t004_metrics([],'plot_data',I);
+near(g.t,[0;.05;.05;.07]); assert(isequal(g.command,[u';u';v';v'])&&isequal(g.applied,g.command)&&g.tc==.1&&g.ta==.1&&isequal(g.cc,w')&&isequal(g.aa,w'));
+assert(d.completed_duration==0&&isempty(d.applied)&&strcmp(c.status,'NO_ACCEPTED_DURATION'));
+m=t004_metrics([],'init'); obs=struct('e',ones(4,1),'ev',zeros(4,1),'kb',ones(4,1),'t',0); obs=repmat(obs,1,4);
+for k=1:3
+ z=I{k}; m=t004_metrics(m,'command',z.command); m=t004_metrics(m,'attempt',z.applied,.05);
+ for l=1:z.completed_substeps
+  if l==1, m=t004_metrics(m,'completed_control',z.applied,.05); end
+  m=t004_metrics(m,'step',obs,z.applied,.01);
+ end
+end
+near(m.U2,.05*sum(u.^2)+.02*sum(v.^2)); near(m.DU2,sum((v-u).^2)/.05); near(m.attempted_DU2,(sum((v-u).^2)+sum((w-v).^2))/.05); near(m.J,500*4*.07+.1*m.U2);
+assert(m.steps==7&&m.control_ticks==2&&m.command_ticks==3&&m.attempted_ticks==3);
+sentinel=typecast(bitor(bitshift(uint64(hex2dec('7ff80000')),32),uint64(17)),'double');
+payload=struct('numeric',[-0.0 sentinel Inf -Inf],'empty',zeros(0,4),'single',single([1 -0.0]),'cells',{{uint8([0 255]),true}});
+mid=t004_io('mat',fullfile(out,'q34_bit_fixture.mat'),payload); l=load(mid.path,'payload'); assert(t004_io('bit_equal',payload,l.payload));
+changed=payload; changed.numeric(1)=0; assert(~t004_io('bit_equal',payload,changed));
+changed=payload; changed.numeric(2)=NaN; assert(~t004_io('bit_equal',payload,changed));
+j=struct('tick',0,'previous_sha256','GENESIS','mat',mid,'rows',2,'completed_substeps',0,'phase','ACTUAL_STAGE_VIOLATION','accepted_steps',0,'accepted_ticks',0,'J',0,'interval',t004_metrics([],'interval',0,u,u,true,0,'ACTUAL_STAGE_VIOLATION'));
+ji=t004_io('journal',fullfile(out,'q34_journal_fixture.json'),j);
+bad=j; bad.rows='0'; neg=reject(@()t004_io('validate_journal',bad),'T004:JournalType');
+q=struct('intervals',{{a,b,c,d}},'metrics',m,'mat',mid,'journal',ji,'typed_negative',neg,'plot_times',g.t);
 end
