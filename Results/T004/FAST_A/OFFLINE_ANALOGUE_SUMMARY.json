@@ -1,0 +1,62 @@
+{
+  "status": "OFFLINE_ANALOGUE_PASS_NOT_MATLAB",
+  "casadi": "3.7.2",
+  "platform": "Linux Python",
+  "script_sha256": "85d28c644b14d2d365ff8bb58ba6c536d5a030b92cb8326ea6243652c406f5fa",
+  "raw_local_report_sha256": "fd32836316221377b219ec904d76fa893ab6ce8921d4f778b5a56b3305f92554",
+  "q3_mat_sha256": "dd886f1e8f00707b3bc5e49ee41140c0c3ec5d2623e47d64b1fa3c4d21450722",
+  "graph_build_s": 0.3140847169997869,
+  "fd_comparisons": 96,
+  "fd_pass": 96,
+  "rows": [
+    {
+      "case": "Q3_STORED",
+      "equivalence_max": 5.2735593669694936e-15,
+      "fd_max_cost": 1.535295701758633e-8,
+      "fd_max_constraints": 8.071504263573726e-10,
+      "adjacent_steps_pass": true,
+      "wrong_sign_max": 0.23806180783927589,
+      "graph_eval_s": 0.039858051000010164,
+      "objective": 26.694059881077727,
+      "max_c": -0.152229362811854
+    },
+    {
+      "case": "ZERO",
+      "equivalence_max": 0,
+      "fd_max_cost": 7.714889648399156e-9,
+      "fd_max_constraints": 9.83785247710145e-10,
+      "adjacent_steps_pass": true,
+      "wrong_sign_max": 1.9999999999869644,
+      "graph_eval_s": 0.03640205900046567,
+      "objective": 294.58802746279423,
+      "max_c": 0.345865886705355
+    },
+    {
+      "case": "SINE",
+      "equivalence_max": 2.220446049250313e-16,
+      "fd_max_cost": 3.242660362332202e-8,
+      "fd_max_constraints": 5.989353665802888e-10,
+      "adjacent_steps_pass": true,
+      "wrong_sign_max": 1.9999999999573541,
+      "graph_eval_s": 0.03544283599967457,
+      "objective": 293.8914279949738,
+      "max_c": 0.3411914212429291
+    },
+    {
+      "case": "NEXT_NOMINAL",
+      "equivalence_max": 2.3592239273284576e-15,
+      "fd_max_cost": 6.21017895614806e-9,
+      "fd_max_constraints": 1.2035377486285803e-9,
+      "adjacent_steps_pass": true,
+      "wrong_sign_max": 0.23597174022619638,
+      "graph_eval_s": 0.03436847900047724,
+      "objective": 20.01674833083588,
+      "max_c": -0.14824690539476587
+    }
+  ],
+  "q3_next_state_error": 4.163336342344337e-16,
+  "actual_solver_calls": 0,
+  "trajectory_count": 0,
+  "limitations": "Separate Python/CasADi transcription of the exact mount/RK4/OCP formulas, not execution of MATLAB .m files, dependency ZIP, fmincon, or cache/launcher. Graph timing not MATLAB timing, no solver performance claim.",
+  "raw_report_note": "Exact raw per-direction errors and script retained as separately delivered files, SHA256 above; this is a summary, not original bytes."
+}

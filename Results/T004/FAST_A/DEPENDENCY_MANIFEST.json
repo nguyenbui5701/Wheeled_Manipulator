@@ -1,0 +1,17 @@
+{
+  "version": "3.7.2",
+  "platform": "windows64-matlab2018b",
+  "matlab": "R2018b or later; actual R2023b U7 ABI/API pending",
+  "release": "https://github.com/casadi/casadi/releases/tag/3.7.2",
+  "asset_api": "https://api.github.com/repos/casadi/casadi/releases/assets/293763578",
+  "download": "https://github.com/casadi/casadi/releases/download/3.7.2/casadi-3.7.2-windows64-matlab2018b.zip",
+  "asset_id": 293763578,
+  "bytes": 50817115,
+  "sha256": "62c14a93949d907e4354c2a30741cfe03a64935b9fd88b2f14ef18edafefb28a",
+  "digest_provenance": "Official GitHub release API asset.digest; archive bytes not downloaded by AI Code (DNS failure). Owner must verify local archive and extracted files before use.",
+  "license": "LGPL-3.0 (CasADi; bundled third-party licenses apply)",
+  "compatibility": "https://zenodo.org/records/17129864",
+  "docs": "https://web.casadi.org/docs/",
+  "no_auto_install": true,
+  "global_path_change": false
+}
