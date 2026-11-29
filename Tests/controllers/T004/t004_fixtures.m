@@ -64,18 +64,23 @@ switch id
   expected={'T004:JSONSemantic','T004:JSONSemantic','T004:JSONSemantic','T004:JSONParse','T004:JSONParse','T004:UTF8'};
   raw={unicode2native(jsonencode(struct('payload','wrong','unicode',char([65 9731]))),'UTF-8'),...
        unicode2native(jsonencode(struct('payload',1,'unicode',char([65 9731]))),'UTF-8'),...
-       uint8('{"payload":null,"unicode":"A"}'),uint8('{"payload":,}'),uint8('{"payload":"x"'),...
+       unicode2native(['{"payload":null,"unicode":"' char([65 9731]) '"}'],'UTF-8'),uint8('{"payload":,}'),uint8('{"payload":"x"'),...
        [uint8('{"payload":"') uint8([195 40]) uint8('","unicode":"A"}')]};
   for i=1:numel(ids)
    file=fullfile(out,[ids{i} '.bin']); d=struct('id',ids{i},'status','HOLD','expected_identifier',expected{i});
    try
     d.phase='WRITE'; d.identity=t004_io('bytes',file,uint8(raw{i})); d.phase='READ_UTF8';
     b=t004_io('readjson',file); d.phase='SEMANTIC'; d.predicates=textPredicates(b,empty);
+    if i<=3
+     assert(d.predicates.object&&d.predicates.fields&&~d.predicates.payload_match&&d.predicates.unicode_match,'T004:JSONIsolation','Expected isolated payload mismatch');
+    end
     assert(allText(d.predicates),'T004:JSONSemantic','Wrong semantic value');
    catch E
     d.actual_identifier=E.identifier; d.error=getReport(E,'extended','hyperlinks','off'); d.stack=E.stack;
     if i<=3, phase='SEMANTIC'; else, phase='READ_UTF8'; end
-    d.expected_phase=phase; if strcmp(E.identifier,expected{i})&&strcmp(d.phase,phase), d.status='PASS'; end
+    d.expected_phase=phase;
+    isolated=i>3||(isfield(d,'predicates')&&d.predicates.object&&d.predicates.fields&&~d.predicates.payload_match&&d.predicates.unicode_match);
+    if strcmp(E.identifier,expected{i})&&strcmp(d.phase,phase)&&isolated, d.status='PASS'; end
    end
    if ~isfield(d,'identity'), d.status='HOLD'; end
    t004_io('json',fullfile(out,[ids{i} '_receipt.json']),d);
