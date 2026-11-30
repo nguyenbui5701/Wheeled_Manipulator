@@ -1,6 +1,6 @@
 function result=n0_fast_q5a_run(out,authorization,marker)
 % Sole symbolic worker. One graph; no symbolic object or closure escapes.
-assert(strcmp(authorization,'SA_T004_FAST_Q5A_R1_GO')&&isfile(marker),'FASTQ5:Held','Consumed admission required');
+assert(strcmp(authorization,'SA_T004_FAST_Q5A_R2_GO')&&isfile(marker),'FASTQ5:Held','Consumed admission required');
 cluster='Q5a'; mode='ZERO'; T=5; backend='N0_FAST_A_AD_SQP_V1';
 assert(isfolder(out)&&isempty(dir(fullfile(out,'tick_*.mat'))),'T004:Attempt','Fresh attempt required');
 cfg=n0_config(); p=wmm_config('PAPER_FULLTRACK'); pTruth=wmm_config('PAPER_FULLTRACK'); x=p.x0; previous=[]; uPrev=zeros(4,1);
