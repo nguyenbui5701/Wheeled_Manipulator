@@ -1,0 +1,941 @@
+{
+  "schema": "FWI_V2_SOURCE_ONLY",
+  "parent": "2f433af1c27670340bc18c3e19a8b1286a313a0f",
+  "original_baseline": "2de6f453504660ed0ab4f13ad771290fa78f4569",
+  "design_main": "8bd0e26dc7838ebd64f0667e0a48c99514ab1f6d",
+  "sa_go_comment": 7349163022,
+  "variant": "N0_FAST_A_AD_SQP_FWI_V2",
+  "graph_backend": "N0_FAST_A_AD_SQP_V1",
+  "proposed_token": "SA_T004_FAST_Q5B_FWI_OFFLINE_V2_GO",
+  "runtime": "PROPOSED_HELD",
+  "final_tree_count": 132,
+  "preserved": [
+    {
+      "path": "Design/CONTROL_DESIGN.md",
+      "blob": "5985540d427e64ffce8fd5408e93bde4bcdc3b87",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/ORIGINAL_CODE_AUDIT.md",
+      "blob": "319e57d55616c3a9619dc5a88b26eeca429e3400",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/PAPER_ANALYSIS.md",
+      "blob": "6e196ecdbd8d7edf0d0f6ccd64d1efb1ef35f154",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/README.md",
+      "blob": "5aba1dfe96fbda993a3fb247607dc483c4b33506",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/REQUIREMENTS.md",
+      "blob": "60adf03c113e58b75ba4926c4e7a37cfa0d2ae46",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/RULES.md",
+      "blob": "15777b53647279b3eee279a8f6464b6a9b5b6fbf",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T001_SA_ACCEPTANCE.md",
+      "blob": "760b67010abfb676b7bc03036c03e1ffd2b0fd37",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T002_EQUATION_VERIFICATION.md",
+      "blob": "a45d8188dba73ef9c7c69941e20812f645efbf58",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T002_SA_ACCEPTANCE.md",
+      "blob": "ac6a7d2830b5c5b4a7113a4e1b801f6342661ac9",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T003_BASELINE_DESIGN.md",
+      "blob": "22938691591a50a15010aa29ed1af1bf0ea396b9",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T003_R2_EVIDENCE_DESIGN.md",
+      "blob": "ed15b1269bc01503ce4b4f0c394f9154b50d1062",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T004_NMPC_DESIGN.md",
+      "blob": "e934d51aee9189ee0867dd5df73c62b67aeaa2ff",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T004_T005_READINESS.md",
+      "blob": "86d1ed78b6957bd6b29964b4a3ba0a712399b231",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/VERIFICATION_PLAN.md",
+      "blob": "5fbfcad53dc77011f137fc31bd10a1e92dcdf7bd",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/L20_REVIEW.md",
+      "blob": "30bccda2a806a9ded37985270862adf2f4c74082",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/L50_EVIDENCE_MANIFEST.json",
+      "blob": "6944a642fdc2bbe1cbf58ef7419b1f566ce2ca35",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/L50_REVIEW.md",
+      "blob": "363f4d114a3d9fc854ff62ccd9d5a735aed20cb0",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/STATIC_AUDIT.md",
+      "blob": "1468c410553071e4118e4f38b12ced2c662919be",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/static_manifest.json",
+      "blob": "296da279d72028772bf85a0693a9698cc3a4686f",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/INDEPENDENT_AUDIT.md",
+      "blob": "b3a696676763dbb647cc998ada254e09682ca40e",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/NUMERICAL_HOLD.md",
+      "blob": "0d9a924a2d81938bc8d030f42f323f6b0a4a6d97",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R1_NEAR_RESIDUALS.csv",
+      "blob": "0e4960e5e4c0036e841c56556f8cbd7c3616d49c",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R1_OFFLINE_SUMMARY.log",
+      "blob": "6f158024fb91d56b46ac510ecd2a7fd6af7acbf7",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R1_REVIEW.md",
+      "blob": "80323886a340ed590882061a1e3b4cb0779def31",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R2_RUNTIME_MANIFEST.json",
+      "blob": "720acab2eef871594e322ffde3d28694b4ccff9f",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R2_RUNTIME_REVIEW.md",
+      "blob": "75dd69215840c14f63948a30665d1b9baeae630a",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/independent_audit.log",
+      "blob": "81daa3ec9040d956451d6c4f9421faa8a4d772d7",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/DEPENDENCY_MANIFEST.json",
+      "blob": "0c824a09127f88cd709e10a73348226fc95c3ca6",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_PUB_MANIFEST.json",
+      "blob": "eaa983426fb309e3c3e9bee4bbc6272e55612371",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_PUB_READINESS.md",
+      "blob": "db3547bd7f38276ac060d95b38ca9d8bde37a089",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_MANIFEST.json",
+      "blob": "b5daac9f716214919e8ad41008f80fda21dc3295",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R1_MANIFEST.json",
+      "blob": "36abf42483920a9b810c861de89e16ae54ee0b16",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R1_READINESS.md",
+      "blob": "575f9e284e87c4270f63794c4bc8d1691a156d38",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R2_MANIFEST.json",
+      "blob": "c40ea1e2d059c7bf2477a64e3d5a7f182823621c",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R2_READINESS.md",
+      "blob": "47a10b052ffc892f67db0c68f31ac88067ce933b",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_READINESS.md",
+      "blob": "34778d5494174e10b4671f4a05aed81edcba6b45",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V1_MANIFEST.json",
+      "blob": "278b40b2f0581aa8c4f886d8589e821d7a42de14",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V1_READINESS.md",
+      "blob": "0284ae8589dc6e2192c03232d31629f068f6c1fb",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_MANIFEST.json",
+      "blob": "fee99c02af98f3963e88ce9a3fc620c98e622f29",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_READINESS.md",
+      "blob": "6c88e7c5982fddd1fdf4455f0e9d4ce5a192227c",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FIXTURE_MANIFEST.json",
+      "blob": "493cc1c04768452690ff80c7062cf8c40c8b0156",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/OFFLINE_ANALOGUE_SUMMARY.json",
+      "blob": "c23f2ce5aa36c7ea0e261ec226ba2b252b1d6270",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/OFFLINE_READINESS.md",
+      "blob": "a35d9c417de759c2912598aaaa21e5720bc9722d",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/SOURCE_MANIFEST.json",
+      "blob": "74ef0f104c0fab49b9b1da8076329742e0d7025b",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FIXTURE_MANIFEST.json",
+      "blob": "157e73be64c5e958bf6af788deb871e6794925b9",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/OFFLINE_READINESS.md",
+      "blob": "4a37714ceecf90ad26df5dfe57f04375fe3a9419",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q12_R1_CONTINUATION.json",
+      "blob": "68fbaa2752a0d8234f124bc7cbff3fe58712e07a",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q12_R1_STATIC_REPORT.md",
+      "blob": "794bcfb8d120cef00a311fcb18197ac55165ed09",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q34_R1_CARRY_FORWARD.json",
+      "blob": "a97e7169f38db0fd55cab158871d317f7766c4a9",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q34_R1_STATIC_REPORT.md",
+      "blob": "133e79ede4a40073bdbdf93d78e90cf58fcaa174",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/SOURCE_MANIFEST.json",
+      "blob": "c2c675ea22ba2417c3b5967617487089ef7176d6",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/CONTINUATION.md",
+      "blob": "d05f8525418595c17c8438754b9a286eec52bbfb",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/README.md",
+      "blob": "64fbc9aa02c466601755895a98132623bde15dc9",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_inventory.m",
+      "blob": "a3d2e4a458ba1c19810e1391a92dce8c9834f139",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_json.m",
+      "blob": "95d90ca8ac6045d22543ff0237f40d0edac2dc9f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_l20_worker.m",
+      "blob": "c433fcb43572c6c64672319d943f6a0d2f6f1ce0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_l50_worker.m",
+      "blob": "c3cc03f84b13df966eaf76b8ec66e0f823745019",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_metrics.m",
+      "blob": "ea2ae947f306eac4e549211740c43f4157f6c754",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_postprocess.m",
+      "blob": "7338c060a6bbbd007c1ce4eae2e641df59fa5b71",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_review_worker.m",
+      "blob": "7da597055f6cc1b3a855e50f0b8d8b48d738b960",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_run_l20.m",
+      "blob": "aea9bd8bc28b51e78f4e07c77368e24d2d4d2cd4",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_run_l50.m",
+      "blob": "85040d5308cf57a199386929fe01445149bc17a2",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_sha256.m",
+      "blob": "7821d289f7188f92d46e8c4815ef9b8cb20c884f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_cache.m",
+      "blob": "13f579b06dbf2253d2e1fa9efa65199f9a72f2a5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_init.m",
+      "blob": "78f3932faaac1a8628baee421d25eda28bca3ea0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_solve.m",
+      "blob": "7782d72b06d0e96c9c7ef443cb2c0e253416f7d2",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_graph.m",
+      "blob": "a692c9f6b0ac65883345e39e16feee030447f320",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_solve.m",
+      "blob": "36bac44441f3e95d875724a2502e42d9ec8c2887",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_admission.m",
+      "blob": "687c4f04d5da2309b1ed71884eac8dc198e71be5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_config.m",
+      "blob": "1081e38cedd6c7924dfafa2824bdb79e88cd4d63",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_constraints.m",
+      "blob": "36fad4c12a9ed41497ec52447a772f8ded2da932",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_cost.m",
+      "blob": "10416e8d2dd99699223cf7e4d927f478616409c9",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_options.m",
+      "blob": "64781cda40045e51d10ac41c691b4f919debd9c6",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_predict.m",
+      "blob": "6d812a8c7d9ca9654d30e13493a8c2860ec82b8c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solve.m",
+      "blob": "4554b5ec604935992fe36196128c35fc31a4e533",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solver_call.m",
+      "blob": "adaf89a42d5bbdba8202c137dbdcd970a68ccada",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_verify_solution.m",
+      "blob": "1867331c314dc59d3e65568f5aec0c70cb60345f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_warm_start.m",
+      "blob": "6e27c2b65310f0ebfdc0e5f0383849b04f4c5848",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_dependency.m",
+      "blob": "dc1c26fb42d2221c91f50588d5ec63fcaeb94ccd",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_entry.m",
+      "blob": "5956a9a1fd94830a7f45b3948cd1fe60b628a582",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_offline_entry.m",
+      "blob": "01c271a2756620ff325240c9f38cfa780add8ed7",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_offline_run.m",
+      "blob": "79562f3171038aed4c244c9cd1b949effca3c717",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_pub.m",
+      "blob": "a960204195397c89c4d4c03e2d15e8af66e29238",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5a_entry.m",
+      "blob": "ab78cf88f955035f799a0a28aa7f5b0198e090d0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5a_run.m",
+      "blob": "979c3245f3ae9b1cbd57e577f4e8192bf36b9a1e",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5b_entry.m",
+      "blob": "232a98415ac424973658093c19e07e5032f910c3",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5b_run.m",
+      "blob": "82193ac5b0169a39a1f634acd55da68a9391ad96",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_clusters.m",
+      "blob": "786f389394f31e8ee379903e551fb39d192d3ff0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_entry.m",
+      "blob": "83d213deb588b8363ef34359898506e507abd1e5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_io.m",
+      "blob": "f1bc92e2c0e81fcba119f0188558d8ba0859ebcb",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_observe.m",
+      "blob": "8989be45557b10da29ecc094109a040cc9da4254",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_plot.m",
+      "blob": "57bbe1e1aacb2976747acdf73a597faba4e63563",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_q34_gate.m",
+      "blob": "ba62a4ec136bede647fdbc29f2361e75ad2ddd82",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_r1_gate.m",
+      "blob": "b1b3de2ac1bc7bfba6bfb22deda8a884cc8f20ea",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_run_case.m",
+      "blob": "222824e41556fa0d3979964f6305fbd23dd96186",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/metrics/t004_metrics.m",
+      "blob": "adec983bc99c116ef7b55a8b187ad6c3ed5ee041",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_boundary.m",
+      "blob": "18aad91c26e7a8827fe7d1fd3198d02b6170b5f3",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_config.m",
+      "blob": "3d31fcf076aed91cbf4ca0c9eefc14138911d76a",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_matrices.m",
+      "blob": "a86d40df082560b4df530cabdb5cdf66d08ec02f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_reduced.m",
+      "blob": "9695a04a5037512a5709fe1e5ce0c9960c59a688",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_rhs.m",
+      "blob": "8ccc1343a4f66a8b74dc2ca7c2c3cd615d0bfcc5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_step.m",
+      "blob": "3c1b546631434fc2b58deb1df950fa44f89a91d9",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_task_forms.m",
+      "blob": "575721d2660df0d72ebd10c338113f4f13fedd0b",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_truth.m",
+      "blob": "7e6ae4bc30b94c46e972b2ce13f9c7bff37e2634",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_validate.m",
+      "blob": "c02ab9a5e975c66008d0c564063956e15ae93a32",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/README.md",
+      "blob": "8077f8ceb48ea8d07355a5c81a82658f3ddca96c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_inventory.m",
+      "blob": "9dd77f52edfae0a9f21c3e595fa3cbd8e17049a8",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_paper_settings.m",
+      "blob": "e8152970101ffe0301a318f21d48c54e903ee76f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_private_patch.m",
+      "blob": "05a1eb9df390dd31ecc7ac4e04f3ae63fe51cc91",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_run.m",
+      "blob": "0f114e28422d8934a73286e0f1b85a9e5d13607c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_sha256.m",
+      "blob": "6dca7a6f829001b14a0d044bcae1aac05ea7e627",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/reference/wmm_bound.m",
+      "blob": "0415ff8326641eb7fae9605efbf701033104c709",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/reference/wmm_reference.m",
+      "blob": "52af5ea7b7227da4ae77f61c1e7daaef391e4428",
+      "mode": "100644"
+    },
+    {
+      "path": "Task/T003.md",
+      "blob": "f5253d66720269f87a74835d95ab44a175792e12",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/baseline_audit/t001_test_metrics.m",
+      "blob": "a0dd7027c39e3797a074a2608088327a58e8bbce",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/fast/n0_fast_benchmark.m",
+      "blob": "a493aba158faf861819f34c20cdf5c6a551daaf0",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_fixtures.m",
+      "blob": "0f610c83a92cd8cbba3e297a314bb0e23693dd25",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle.m",
+      "blob": "61044b4af0e59e794fdbc14b358d9b981ced91bd",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle_prediction.m",
+      "blob": "1b5910d4b2385a0d6c3c7d0489819fb21ca4b2a4",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/T002_independent_audit.py",
+      "blob": "0869ef8285870e5d42230977a41e9e2cc1153b5d",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_openloop.m",
+      "blob": "284f033cd46f184ee39a9ed3a215642f67dea762",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_r1_audit.py",
+      "blob": "aedfb3fd1030415284b06f84118e19e9f8a5e771",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_r1_edges.m",
+      "blob": "f300a3466b86ccbf1574725a02316d62a1e4ef14",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_source_oracle.m",
+      "blob": "2eb83d3d68fdfc0ab5399e2fd08aa9ebad439473",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_verify.m",
+      "blob": "4beba9e13392b5ce5abc359ac3cd868f2d0db721",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/paper_alignment/t002_reference_tests.m",
+      "blob": "d1c738e652464a22452789310f82fa9940cf9cd6",
+      "mode": "100644"
+    }
+  ],
+  "added": [
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v2_init.m",
+      "blob": "04c5221a21cc813c5c51833c1dd86b2e9a24a692",
+      "mode": "100644",
+      "sha256": "96cb5ddba0a88f3093aac89a3ddf76bd52719a484c71d6bdaa14f62a2e384323",
+      "bytes": 11620
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v2_solve.m",
+      "blob": "cecacdad7d2f6693de4529f4190d4cdd5ba425a1",
+      "mode": "100644",
+      "sha256": "37c0d3c0ed632189db089ed90dbd1dc714516f0ec8c5857a49337a37efc9d06d",
+      "bytes": 3890
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v2_offline_entry.m",
+      "blob": "c5f47f36277691fb9857ee949896969ae197cfda",
+      "mode": "100644",
+      "sha256": "472f850db2a71307732d2526f0b8d0ee7a42ec62775f59dcaa0860f7f3c8818e",
+      "bytes": 35906
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v2_offline_run.m",
+      "blob": "9f027a28a59f6f647eba0222d063853d42b0b9fd",
+      "mode": "100644",
+      "sha256": "3c98d8021023860538c39df9936cde070ef5f9bac667a37403012c6e03f5f01d",
+      "bytes": 4277
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V2_READINESS.md",
+      "blob": "99dbe7bfe77cbad877cd3793f117cd5940e06988",
+      "mode": "100644",
+      "sha256": "12879d2484646f2c1fcd484b9a35a68bddfb2aae3c498ca54af8a79261c204b5",
+      "bytes": 9895
+    }
+  ],
+  "self_excluded": "Results/T004/FAST_A/FAST_Q5B_FWI_V2_MANIFEST.json",
+  "parser_contract": [
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_graph.m",
+      "arity": 2
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_cache.m",
+      "arity": 4
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_predict.m",
+      "arity": 5
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_config.m",
+      "arity": 0
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_admission.m",
+      "arity": 5
+    },
+    {
+      "path": "Source/model/wmm_config.m",
+      "arity": 1
+    },
+    {
+      "path": "Source/model/wmm_matrices.m",
+      "arity": 2
+    },
+    {
+      "path": "Source/model/wmm_validate.m",
+      "arity": 1
+    },
+    {
+      "path": "Source/model/wmm_step.m",
+      "arity": 4
+    },
+    {
+      "path": "Source/model/wmm_reduced.m",
+      "arity": 3
+    },
+    {
+      "path": "Source/model/wmm_rhs.m",
+      "arity": 4
+    },
+    {
+      "path": "Source/reference/wmm_reference.m",
+      "arity": 1
+    },
+    {
+      "path": "Source/reference/wmm_bound.m",
+      "arity": 1
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_pub.m",
+      "arity": -2
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_options.m",
+      "arity": 0
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_warm_start.m",
+      "arity": 1
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_verify_solution.m",
+      "arity": 9
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v2_init.m",
+      "arity": 6
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v2_solve.m",
+      "arity": 5
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v2_offline_entry.m",
+      "arity": 6
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v2_offline_run.m",
+      "arity": 4
+    }
+  ],
+  "limits": {
+    "A_initializer": 1,
+    "B_initializer": 49,
+    "total_initializer": 50,
+    "rounds": 8,
+    "trials": 6,
+    "qp": 16,
+    "qp_iterations": 100,
+    "scalar_initializer": 2,
+    "fmincon": 1,
+    "verifier": 1,
+    "graph_build": 1,
+    "truth_access": 0,
+    "actual_trajectories": 0,
+    "candidate_application": 0,
+    "T_Nm": 20,
+    "L_m": 1,
+    "eta_m": 0.0001,
+    "qp1_ridge": 0.000001,
+    "slack_allowance": 1e-7,
+    "qp2_ridge": 0.01,
+    "qp_constraint_tolerance": 1e-9,
+    "qp_optimality_tolerance": 1e-8,
+    "qp_primal_gate": 1e-8,
+    "qp_obj_gate": 1e-10,
+    "nonlinear_reduction": 0.1,
+    "scalar_agreement": 1e-10,
+    "qp_problem_cap": 327680,
+    "qp_return_cap": 196608,
+    "graph_mat_cap": 262144,
+    "raw_bytes": 67108864,
+    "prospective_reserve": 55574528
+  },
+  "historical": {
+    "V1": "INFRASTRUCTURE_PASS_SCOPED_A_PASSTHROUGH_PASS_B_RESTORATION_HOLD_CLOSED_CONSUMED",
+    "V1_transport_sha256": "68924e0f88b3f72e158cca71b5edf23d2dc07d24467c7ff666da09d0d4b05362",
+    "V1_members": 279,
+    "V1_aggregate": "94a3ca9bae7bda2e5406fbf156e40698a190a9ab3d9d04b839222562b5aab42d",
+    "markers": 8,
+    "retired_absent": 2,
+    "excluded_pids": [
+      23672,
+      9880,
+      13616,
+      4520,
+      21964,
+      22908,
+      6392,
+      19732,
+      7660,
+      2180,
+      12236,
+      11868
+    ],
+    "V1_pins": 12,
+    "original_input_pins": 15,
+    "FA1_pins": 11,
+    "dependency_files": 2698
+  },
+  "static_checks": [
+    "V1 solve exact except function and variant",
+    "one quadprog and one fmincon call site",
+    "one graph/cache/scalar call site each",
+    "full normalized 160 rows",
+    "QP1 exact constants and bounds",
+    "QP2 exact slack cap and curvature",
+    "options exact constructor preflight and invocation",
+    "strict QP admission, not flag 2",
+    "KKT signs and complementarity diagnostic only",
+    "durable QP problem then intent then call then raw return",
+    "both stage failures stop without fallback",
+    "nonlinear progress, exact box and first accepted",
+    "bounded calls and no A QP",
+    "A pass-through and B solver gate",
+    "no old runner, truth, rejected seed or V1 result load",
+    "source132, eight old markers, previous exclusions",
+    "V1 twelve pinned artifacts",
+    "QP cap and preflight reserve",
+    "marker after size/API proof",
+    "parser21 unchanged arity vector",
+    "new parser Source/controllers/nmpc/fast/n0_fast_fwi_v2_init.m",
+    "new parser Source/controllers/nmpc/fast/n0_fast_fwi_v2_solve.m",
+    "new parser Source/experiments/T004/fast/n0_fast_fwi_v2_offline_entry.m",
+    "new parser Source/experiments/T004/fast/n0_fast_fwi_v2_offline_run.m",
+    "fixture normalization and all-row slack witness",
+    "fixture initially feasible row can block objective step",
+    "fixture slack cap protects progress",
+    "fixture worsened slack rejected",
+    "fixture exact bound coordinates movable inward",
+    "fixture curvature quadratic identity",
+    "fixture PD ridge lower bound",
+    "fixture QP objective and primal independent",
+    "fixture flags 0,2 rejected",
+    "fixture residual above tolerance rejected",
+    "fixture objective mismatch rejected",
+    "fixture failure paths",
+    "fixture actual reduction gate",
+    "fixture worsening phi rejected",
+    "fixture strict nonlinear feasible overrides",
+    "fixture budget exact",
+    "fixture prospective raw limit"
+  ],
+  "fixtures": [
+    {
+      "name": "normalization and all-row slack witness",
+      "detail": "a=0.4001,-0.0099, M=-0.4,0.4, s0=0.4001, shat=0.2001, sbar=0.2001001"
+    },
+    {
+      "name": "initially feasible row can block objective step",
+      "detail": "second row included; violated-only would omit"
+    },
+    {
+      "name": "slack cap protects progress",
+      "detail": "exact frozen cap"
+    },
+    {
+      "name": "worsened slack rejected",
+      "detail": "QP1 no-progress hold"
+    },
+    {
+      "name": "exact bound coordinates movable inward",
+      "detail": "+60 p=[-1,0], -60 p=[0,1]"
+    },
+    {
+      "name": "curvature quadratic identity",
+      "detail": "direct quadratic 1.6152000000000009, difference-form 1.6152"
+    },
+    {
+      "name": "PD ridge lower bound",
+      "detail": "H2 >= .01 I (Htorque SPD)"
+    },
+    {
+      "name": "QP objective and primal independent",
+      "detail": "H=2 f=-1 y=.5 gives -0.25 and residual0"
+    },
+    {
+      "name": "flags 0,2 rejected",
+      "detail": "only flag1"
+    },
+    {
+      "name": "residual above tolerance rejected",
+      "detail": "no tolerance enlargement"
+    },
+    {
+      "name": "objective mismatch rejected",
+      "detail": "no tolerance enlargement"
+    },
+    {
+      "name": "failure paths",
+      "detail": "both stop before any trial if respective QP fails"
+    },
+    {
+      "name": "actual reduction gate",
+      "detail": "accept"
+    },
+    {
+      "name": "worsening phi rejected",
+      "detail": "even when v improves"
+    },
+    {
+      "name": "strict nonlinear feasible overrides",
+      "detail": "no interior eta in final gate"
+    },
+    {
+      "name": "budget exact",
+      "detail": "A1 B49 QP16"
+    },
+    {
+      "name": "prospective raw limit",
+      "detail": "reserve 55574528, current allowance 11534336"
+    }
+  ],
+  "actual_runtime": "NOT_RUN"
+}
