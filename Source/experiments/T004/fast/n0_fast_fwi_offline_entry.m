@@ -1,0 +1,406 @@
+function final=n0_fast_fwi_offline_entry(repo,head,releaseMain,manifestSHA,approval,attempt)
+% Section42 source-only prepared entry. No actual trajectory or action.
+base='2de6f453504660ed0ab4f13ad771290fa78f4569';
+sourceMain='da899c3c7f6641a0ead3ebc10c14a19c81d1ca7a';
+token='SA_T004_FAST_Q5B_FWI_OFFLINE_V1_GO';
+assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'FWI:Held','Separate exact source release required');
+root='D:\dktn\Results\T004'; cas='D:\dktn\Dependencies\casadi-3.7.2-windows64-matlab2018b'; zipPath=[cas '.zip'];
+assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(repo),repo)&&strcmp(get(0,'Diary'),'off'));
+assert(strcmpi([mfilename('fullpath') '.m'],fullfile(repo,'Source','experiments','T004','fast','n0_fast_fwi_offline_entry.m')));
+initial=session(); pub=[]; consumed=false; admitted=false; postOK=false; cleanupOK=false; pre=[]; diag=[];
+assert(isfolder(attempt)&&strcmp(fileparts(attempt),root)&&startsWith(attempt,[root '\FAST_Q5B_FWI_OFFLINE_V1_'])&&strcmpi(canon(attempt),attempt));
+stage=fullfile(attempt,'stage'); outer=fullfile(attempt,'outer'); assert(java.io.File(stage).mkdir()&&java.io.File(outer).mkdir());
+marker=fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_FWI_OFFLINE_V1_' head '.marker']);
+lt=datetime('now','TimeZone','local');
+rec=struct('status','STOP_NOT_INVOKED','head',head,'baseline',base,'main',releaseMain,'manifest_sha256',manifestSHA,'token',token,'attempt',attempt,'repo',repo,'pid',feature('getpid'),'matlab',version,'os',system_dependent('getos'),'architecture',computer('arch'),'utc_start',utc(),'local_start',char(lt),'timezone',char(lt.TimeZone),'utc_offset',char(tzoffset(lt)),'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','retry_count',0,'actual_trajectories',0,'truth_access',0,'candidate_application',0,'consumed',false);
+rec.command=sprintf('n0_fast_fwi_offline_entry(''%s'',''%s'',''%s'',''%s'',''%s'',''%s'')',repo,head,releaseMain,manifestSHA,approval,attempt);
+emergency(fullfile(stage,'STARTED.json'),rec);
+log=fullfile(stage,'runtime.log');
+try
+ assert(ispc&&strcmp(computer('arch'),'win64')&&strcmp(version('-release'),'2023b')&&contains(version,'23.2.0.2515942')&&usejava('jvm')&&license('test','Optimization_Toolbox'));
+ assert(~any(rec.pid==[23672 9880 13616 4520 21964 22908 6392 19732 7660 2180 12236])&&isempty(initial.warning)&&isempty(initial.warning_id)&&isempty(initial.casadi)&&isempty(initial.handles));
+ [lm,lx,lc]=inmem('-completenames'); assert(~any(contains(lower([string(lm(:));string(lx(:));string(lc(:))]),'casadi')));
+ assert(isempty(which('n0_fast_pub'))&&isempty(which('n0_fast_graph')));
+ [~,mem]=memory; rec.ram=mem.PhysicalMemory.Available; rec.disk=double(java.io.File(root).getUsableSpace()); assert(rec.ram>=2*2^30&&rec.disk>=2e9);
+ verifyRepo(repo,head,releaseMain,base,token,manifestSHA);
+ pf=fullfile(repo,'Source','experiments','T004','fast','n0_fast_pub.m');
+ assert(strcmp(git(repo,sprintf('hash-object --no-filters -- "%s"',pf)),'a960204195397c89c4d4c03e2d15e8af66e29238'));
+ addpath(fileparts(pf),'-begin'); rehash; assert(strcmpi(which('n0_fast_pub'),pf)&&nargin('n0_fast_pub')==-2); pub=@n0_fast_pub;
+ rec.initial_session=emit(pub,stage,'session_initial.json',initial,2^21);
+ diary(log); diary on;
+ [inp,old]=inputs(pub,root);
+ assert(strcmp(old.head,base)&&strcmp(old.status,'CASE_HOLD')&&old.pid==2180&&old.consumed&&old.integrity&&isequaln(old.source_pre,old.source_post)&&isequaln(old.history_pre,old.history_post));
+ assert(strcmp(old.token,'SA_T004_FAST_Q5B_GO')&&strcmp(old.main,'10abe6281a44fadd8dee0b1d0ceb317ac8baf057'));
+ fa=fa1Proof(pub,root);
+ pre=struct('inputs',{inp},'source',{sourceProof(pub,repo,head,releaseMain,base,token,manifestSHA,old)},'dependency',{dependencyProof(pub,cas,zipPath,old)},'fa1',{fa},'markers',{markers(pub,root,old,fa,marker,false)});
+ rec.proof_pre=proofReceipts(pub,stage,pre,'pre');
+ data=makeCases(pub,inp);
+ rec.fixed_cases=saveRaw(pub,stage,'fixed_cases.mat',data,2^17);
+ dirs={'Source/model','Source/reference','Source/controllers/nmpc','Source/controllers/nmpc/fast'};
+ for k=1:numel(dirs), addpath(fullfile(repo,strrep(dirs{k},'/','\')),'-begin'); end
+ rehash; rec.parser_receipts=parserProof(pub,stage,repo);
+ addpath(cas,'-begin'); rehash;
+ for k=1:numel(old.dependency.api_names)
+  w=which(old.dependency.api_names{k}); assert(strcmpi(w,old.dependency.api_paths{k})&&strcmpi(canon(w),w));
+ end
+ assert(strcmp(char(casadi.CasadiMeta.version()),'3.7.2'));
+ assert(startsWith(lower(which('fmincon')),lower(matlabroot)));
+ rec.admission_session=emit(pub,stage,'session_admission.json',session(),2^21);
+ % Prospective size check on compact terminal and individual session receipts.
+ assert(rec.initial_session.bytes<=2^21&&rec.admission_session.bytes<=2^21);
+ rec.attestation=input('Fresh independent session, no competing heavy task, unused FWI authorization? Type T004_UNUSED_CONFIRMED: ','s');
+ assert(strcmp(rec.attestation,'T004_UNUSED_CONFIRMED'));
+ [w,wi]=lastwarn; assert(isempty(w)&&isempty(wi)&&isequal(initial.handles,sort(fopen('all'))));
+ assert(~isfile(marker)&&~isfolder(marker));
+ rec.preflight_end=utc(); rec.status='PREFLIGHT_PASS';
+ assert(jsonSize(rec)<=2^17);
+ rec.preflight=emit(pub,stage,'preflight.json',rec,2^18);
+ % Verify all compact preflight links and exact parser inventory before consumption.
+ assert(numel(rec.parser_receipts)==21);
+ verifyLinks(pub,rec.proof_pre); verifyLinks(pub,rec.parser_receipts); verifyLinks(pub,{rec.initial_session,rec.admission_session,rec.fixed_cases,rec.preflight});
+ verifyRepo(repo,head,releaseMain,base,token,manifestSHA);
+ admitted=true; assert(java.io.File(marker).createNewFile(),'FWI:Consumed','Exclusive marker failed'); consumed=true; rec.consumed=true;
+ rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0&&strcmp(rec.marker.sha256,old.marker_identity.sha256));
+ emit(pub,stage,'consumption.json',rec.marker,4096);
+ emit(pub,stage,'worker_intent.json',struct('utc',utc(),'backend','N0_FAST_A_AD_SQP_FWI_V1'),4096);
+ diag=n0_fast_fwi_offline_run(pub,stage,data,token); rec.worker_returned=true;
+ rec.status=diag.status;
+catch E
+ if consumed, rec.status='FWI_STOP_PARTIAL'; else, rec.status='STOP_NOT_INVOKED'; end
+ disp(getReport(E,'extended','hyperlinks','off')); rec.error_id=E.identifier;
+ rec.error=safeError(pub,stage,'runtime_error.json',E);
+end
+% All graph and cache objects are confined to the worker.
+try
+ if ~isempty(pub), rec.before_restore=emit(pub,stage,'session_before_restore.json',session(),2^21); end
+catch E
+ cleanupOK=false; rec.status='FWI_OWNERSHIP_HOLD'; rec.capture_error_id=E.identifier; rec.capture_error=safeError(pub,stage,'capture_error.json',E);
+end
+try
+ diary off; path(initial.path); cd(initial.cwd); after=session();
+ if ~isempty(pub), rec.after_restore=emit(pub,stage,'session_after_restore.json',after,2^21); end
+ assert(isequaln(initial,after),'FWI:Cleanup','Full session mismatch');
+ if isfile(log), assert(noWarning(log),'FWI:Warning','Runtime warning'); end
+ assert(isfield(rec,'before_restore')&&isfield(rec,'after_restore'));
+ cleanupOK=true;
+catch E
+ rec.status='FWI_OWNERSHIP_HOLD'; rec.cleanup_error_id=E.identifier;
+ rec.cleanup_error=safeError(pub,stage,'cleanup_error.json',E);
+end
+if ~isempty(pub)&&~isempty(pre)
+ try
+  [inp,old2]=inputs(pub,root); fa=fa1Proof(pub,root);
+  post=struct('inputs',{inp},'source',{sourceProof(pub,repo,head,releaseMain,base,token,manifestSHA,old2)},'dependency',{dependencyProof(pub,cas,zipPath,old2)},'fa1',{fa},'markers',{markers(pub,root,old2,fa,marker,consumed)});
+  rec.proof_post=proofReceipts(pub,stage,post,'post');
+  assert(isequaln(pre,post)&&isequaln(initial,session()));
+  if consumed, assert(isequaln(rec.marker,pub('hash',marker))); end
+  postOK=true;
+ catch E
+  rec.status='FWI_INTEGRITY_HOLD'; rec.post_error=safeError(pub,stage,'post_error.json',E);
+ end
+end
+rec.consumed=consumed; rec.admitted=admitted; rec.diag=diag; rec.cleanup_pass=cleanupOK; rec.post_identity_pass=postOK; rec.counts=counts(stage); rec.utc_end=utc();
+try
+ assert(rec.counts.initializer_A<=1&&rec.counts.initializer_B<=49&&rec.counts.svd<=8&&rec.counts.scalar<=2&&rec.counts.solver<=1&&rec.counts.build<=1);
+ if strcmp(rec.status,'FWI_OFFLINE_RECORDED_PENDING_SA')
+  assert(consumed&&admitted&&cleanupOK&&postOK&&rec.counts.initializer_A==1&&rec.counts.initializer_B>=1&&rec.counts.scalar==2&&rec.counts.solver==1&&rec.counts.build==1&&rec.counts.graph_done==rec.counts.initializer_A+rec.counts.initializer_B&&rec.counts.scalar_done==2&&diag.A_pass&&diag.B_pass&&diag.solver_accepted);
+ end
+catch E
+ rec.status='FWI_INTEGRITY_HOLD'; rec.budget_error_id=E.identifier;
+end
+final=struct('status',rec.status,'attempt',attempt);
+try
+ assert(~isempty(pub),'FWI:NoPublication','Frozen helper unavailable');
+ term=emit(pub,stage,'terminal.json',rec,2^18);
+ rawBound(attempt,55*2^20);
+ pack=fullfile(outer,'stage_packaging.log'); diary(pack); diary on;
+ arc=pub('archive',stage,fullfile(attempt,'stage.zip'),{'STARTED.json','terminal.json'});
+ diary off; assert(noWarning(pack)); side=pub('hash',[arc.path '.sha256']); verifySide(pub,arc,side);
+ sd=emit(pub,attempt,'stage_final_disposition.json',struct('status',rec.status,'terminal',term,'archive',arc,'sidecar',side,'counts',rec.counts),2^17);
+ osess=emit(pub,outer,'session_outer.json',session(),2^21);
+ ot=emit(pub,outer,'terminal.json',struct('status',rec.status,'stage',sd,'stage_packaging_log',pub('hash',pack),'session',osess,'retry_count',0),2^18);
+ rawBound(attempt,57*2^20);
+ op=fullfile(attempt,'outer_packaging.log'); diary(op); diary on;
+ oa=pub('archive',outer,fullfile(attempt,'outer.zip'),{'terminal.json','stage_packaging.log','session_outer.json'});
+ diary off; assert(noWarning(op)); os=pub('hash',[oa.path '.sha256']); verifySide(pub,oa,os);
+ verifyLinks(pub,{term,sd,ot,osess});
+ if cleanupOK
+  assert(isequaln(initial,session())); verifyLinks(pub,{rec.initial_session,rec.before_restore,rec.after_restore});
+  assert(isequaln(pub('readjson',rec.initial_session.path),pub('readjson',rec.after_restore.path))&&isequaln(pub('readjson',rec.initial_session.path),pub('readjson',osess.path)));
+ end
+ fd=emit(pub,attempt,'FWI_OFFLINE_final_disposition.json',struct('status',rec.status,'stage',sd,'outer_terminal',ot,'outer_archive',oa,'outer_sidecar',os,'outer_packaging_log',pub('hash',op),'counts',rec.counts,'consumed',consumed,'retry_count',0),2^17);
+ verifySide(pub,arc,side); verifySide(pub,oa,os); verifyArchive(pub,stage,arc); verifyArchive(pub,outer,oa);
+ rawBound(attempt,58*2^20);
+ comp=emit(pub,attempt,'POST_PUBLICATION_COMPLETION.json',struct('status',rec.status,'final_disposition',fd,'postpublication_checks_completed',true,'post_identity_pass',postOK,'cleanup_pass',cleanupOK,'counts',rec.counts),2^16);
+ verifyLinks(pub,{fd,comp});
+ rs=emit(pub,attempt,'session_return.json',session(),2^21);
+ if cleanupOK, assert(isequaln(initial,session())&&isequaln(pub('readjson',rs.path),pub('readjson',rec.initial_session.path))); end
+ ret=emit(pub,attempt,'ENTRY_RETURN.json',struct('status',rec.status,'completion',comp,'session',rs,'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','retry_count',0),2^17);
+ verifyLinks(pub,{ret,rs}); rawBound(attempt,60*2^20);
+ final=struct('status',rec.status,'attempt',attempt,'completion',comp,'entry_return',ret,'counts',rec.counts);
+catch E
+ diary off; final.status='FWI_PUBLICATION_HOLD';
+ if ~consumed&&~isfile(fullfile(attempt,'FWI_OFFLINE_final_disposition.json')), final.status='STOP_NOT_INVOKED'; end
+ emergency(fullfile(attempt,'PUBLICATION_OR_PREFLIGHT_HOLD.json'),struct('status',final.status,'original_status',rec.status,'error',err(E),'consumed',consumed,'counts',counts(stage),'attempt',attempt));
+end
+fprintf('FWI_OFFLINE_ENTRY_FINAL=%s\nEVIDENCE=%s\nNO_RETRY\n',final.status,attempt);
+end
+
+function verifyRepo(repo,head,mainHead,base,token,manifestSHA)
+assert(strcmp(git(repo,'rev-parse HEAD'),head)&&isempty(git(repo,'status --porcelain --untracked-files=all')));
+[rc,v]=system(sprintf('git -C "%s" symbolic-ref -q HEAD',repo)); assert(rc==1&&isempty(strtrim(v)));
+assert(strcmp(git(repo,'remote get-url origin'),'https://github.com/nguyenbui5701/Wheeled_Manipulator.git')&&strcmp(git(repo,'config --local --get core.autocrlf'),'false'));
+assert(strcmp(git(repo,'rev-parse --verify "HEAD^"'),base));
+refs=splitlines(string(git(repo,'ls-remote origin refs/heads/main refs/heads/task/t004-nominal-nmpc refs/heads/task/t004-fast-q5b-fwi-v1')));
+assert(any(refs==string(sprintf('%s\trefs/heads/main',mainHead)))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-nominal-nmpc',base)))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-fwi-v1',head))));
+task=git(repo,['show ' mainHead ':Task/T004.md']);
+assert(contains(task,['GO ONLY ' token])&&contains(task,head)&&contains(task,manifestSHA),'FWI:Held','Exact distinct release missing');
+end
+function rows=sourceProof(pub,repo,head,mainHead,base,token,manifestSHA,old)
+verifyRepo(repo,head,mainHead,base,token,manifestSHA);
+mp='Results/T004/FAST_A/FAST_Q5B_FWI_V1_MANIFEST.json'; mf=pub('hash',fullfile(repo,strrep(mp,'/','\'))); assert(strcmp(mf.sha256,manifestSHA));
+sm=pub('readjson',mf.path); assert(strcmp(sm.parent,base)&&strcmp(sm.proposed_token,token)&&strcmp(sm.runtime,'PROPOSED_HELD')&&sm.final_tree_count==126&&strcmp(sm.self_excluded,mp));
+p=rowsOf(sm.preserved,120,{'path','blob','mode'}); a=rowsOf(sm.added,5,{'path','blob','mode','sha256','bytes'}); rr=old.source_pre.rows; if isstruct(rr), rr=num2cell(rr); end
+assert(iscell(rr)&&numel(rr)==120);
+paths=cellstr(splitlines(string(git(repo,'ls-files'))));
+expected=[cellfun(@(x)x.path,p,'UniformOutput',false);cellfun(@(x)x.path,a,'UniformOutput',false);{mp}];
+assert(numel(paths)==126&&numel(unique(expected))==126&&isequal(sort(paths(:)),sort(expected(:))));
+oldPaths=cellfun(@(x)x.path,rr,'UniformOutput',false); assert(numel(unique(oldPaths))==120);
+rows=cell(126,1);
+for k=1:126
+ pathName=expected{k}; assert(~isempty(regexp(pathName,'^[A-Za-z0-9_. /-]+$','once'))&&~any(strcmp(strsplit(pathName,'/'),'..')));
+ f=fullfile(repo,strrep(pathName,'/','\')); assert(startsWith(lower(f),[lower(repo) '\'])&&strcmpi(canon(f),f));
+ b=git(repo,sprintf('rev-parse "HEAD:%s"',pathName)); id=pub('hash',f);
+ assert(strcmp(git(repo,sprintf('hash-object --no-filters -- "%s"',f)),b));
+ mode=git(repo,sprintf('ls-files --stage -- "%s"',pathName));
+ if k<=120
+  e=p{k}; j=find(strcmp(oldPaths,pathName)); assert(isscalar(j)); o=rr{j};
+  assert(strcmp(e.blob,o.blob)&&strcmp(b,e.blob)&&id.bytes==o.bytes&&strcmp(id.sha256,o.sha256));
+  baseRow=git(repo,sprintf('ls-tree %s -- "%s"',base,pathName)); assert(startsWith(baseRow,[e.mode ' blob ' b char(9)]));
+ elseif k<=125
+  e=a{k-120}; assert(strcmp(b,e.blob)&&id.bytes==e.bytes&&strcmp(id.sha256,e.sha256)&&strcmp(e.mode,'100644'));
+ else
+  e=struct('mode','100644'); assert(isequaln(id,mf));
+ end
+ assert(startsWith(mode,[e.mode ' ' b ' 0' char(9)]));
+ rows{k}=struct('path',pathName,'blob',b,'mode',e.mode,'identity',id);
+end
+end
+function x=rowsOf(x,n,fields)
+if isstruct(x), x=num2cell(x); end
+assert(iscell(x)&&numel(x)==n); x=x(:);
+for k=1:n
+ e=x{k}; assert(isstruct(e)&&isscalar(e)&&isequal(sort(fieldnames(e)),sort(fields(:))));
+ assert(ischar(e.path)&&isrow(e.path)&&ischar(e.blob)&&~isempty(regexp(e.blob,'^[0-9a-f]{40}$','once'))&&any(strcmp(e.mode,{'100644','100755'})));
+ if isfield(e,'bytes'), assert(isa(e.bytes,'double')&&isscalar(e.bytes)&&isfinite(e.bytes)&&e.bytes>=0&&e.bytes==fix(e.bytes)&&~isempty(regexp(e.sha256,'^[0-9a-f]{64}$','once'))); end
+end
+end
+
+function data=makeCases(pub,ids)
+for i=1:2
+ o=(i-1)*7;
+ v=load(ids{o+1}.path,'payload'); a=v.payload;
+ v=load(ids{o+2}.path,'payload'); b=v.payload; % only measured state and original shifted guess; rejected z is never referenced
+ j0=pub('readjson',ids{o+3}.path); j1=pub('readjson',ids{o+4}.path);
+ it0=pub('readjson',ids{o+5}.path); it1=pub('readjson',ids{o+6}.path); ct=pub('readjson',ids{o+7}.path);
+ assert(j0.tick==0&&j1.tick==1&&a.tick==0&&b.tick==1&&it0.tick==0&&it1.tick==1&&strcmp(j0.previous_sha256,'GENESIS')&&strcmp(j1.previous_sha256,ids{o+3}.sha256));
+ for k=1:2
+  if k==1, j=j0; else, j=j1; end
+  q=ids{o+k}; assert(strcmp(j.mat.sha256,q.sha256)&&j.mat.bytes==q.bytes&&j.mat.crc32==q.crc32&&strcmpi(j.mat.path,q.path));
+ end
+ assert(isequal(it0.x(:),a.fast_diagnostics.x)&&isequal(it0.uPrev(:),a.fast_diagnostics.uPrev)&&isequal(it1.x(:),b.fast_diagnostics.x)&&isequal(it1.uPrev(:),b.fast_diagnostics.uPrev));
+ assert(strcmp(it0.graph_id,it1.graph_id)&&strcmp(it0.graph_id,a.fast_diagnostics.graph_id)&&strcmp(it1.graph_id,b.fast_diagnostics.graph_id)&&strcmp(ct.graph_id,it1.graph_id));
+ assert(a.solver.accepted&&a.solver.exitflag>0&&a.completed_substeps==5&&isequal(a.interval.command,a.interval.applied)&&isequal(a.interval.applied,b.fast_diagnostics.uPrev)&&isequal(a.last_accepted_state,b.fast_diagnostics.x));
+ assert(isequal(a.fast_diagnostics.x,[0;0;0;pi/3;-pi/3;zeros(4,1)])&&isequal(a.fast_diagnostics.uPrev,zeros(4,1))&&isequal(a.solver.guess,zeros(80,1)));
+ z=a.solver.z; guess=b.solver.guess; x=b.fast_diagnostics.x; up=b.fast_diagnostics.uPrev;
+ assert(isa(z,'double')&&isreal(z)&&isequal(size(z),[80 1])&&all(isfinite(z))&&all(abs(z)<=60));
+ assert(isa(guess,'double')&&isequal(typecast(guess,'uint64'),typecast([z(5:end);z(end-3:end)],'uint64')));
+ assert(isa(x,'double')&&isreal(x)&&isequal(size(x),[9 1])&&all(isfinite(x))&&isa(up,'double')&&isreal(up)&&isequal(size(up),[4 1])&&all(isfinite(up)));
+ if i==1
+  assert(strcmp(ct.status,'FULL_HORIZON_RECORDED_PENDING_SA')&&strcmp(ct.mode,'ZERO')&&ct.accepted_ticks==100&&ct.accepted_steps==500&&b.solver.accepted);
+ else
+  assert(strcmp(ct.status,'FAILED_PARTIAL')&&strcmp(ct.mode,'PAPER_OPPOSING')&&ct.failed_tick==1&&strcmp(ct.failed_phase,'SOLVER_EXITFLAG')&&ct.accepted_ticks==1&&ct.accepted_steps==5&&strcmp(ct.last_hash,ids{o+4}.sha256));
+  assert(~b.solver.accepted&&b.solver.exitflag==0&&b.completed_substeps==0&&isempty(b.interval.applied)&&isempty(b.interval.command)&&isequal(b.last_accepted_state,a.last_accepted_state));
+ end
+ data(i)=struct('id',char('A'+i-1),'x',x,'up',up,'previous',z,'guess',guess); %#ok<AGROW>
+ clear a b v
+end
+assert(isequal(data(1).previous,data(2).previous)&&isequal(data(1).up,data(2).up)&&isequal(data(1).guess,data(2).guess));
+end
+function [ids,old]=inputs(pub,root)
+bases={'FAST_Q5A_R2_71652591-a4f7-4e09-8c7b-0022028ba4c6','FAST_Q5B_b7044d0a-e198-4f65-852b-6f213e093380'};
+files={'tick_000000.mat','tick_000001.mat','commit_000000.json','commit_000001.json','solve_intent_000000.json','solve_intent_000001.json','case_terminal.json'};
+sizes=[16351 17532 973 1031 418 611 4263;16875 3845 970 836 418 613 4190];
+hashes={...
+'8354bcc6ed075e763c1791c7ea53693b89d17c6dc3267169f6d0fa186a806a3f','dc89dee81b9e3942ad3a83cb843a78e487b36729e70228949d64723678ffe4eb','f2fc8549dadc4ec66e025beb87f9f37ea43c07b9774880d21386d1c79209b69a','76039a15a855e2c51fe1fc6ec3bf89804fb228e989f2aa804af0dfc6ce2d90d9','7a1566b4491e16b3d0a7a8309d9af738f81d751af13b66752bdb4e4def6dcbef','3a96b122f20b32c44dc2f839af02ec070182c934ed4e3b06e5234d1d0d45adb1','1964e5323b44aadcfcec16a8fc9b960e5136976cd8119bba3404277b2ff84fa8';...
+'546c4a802c51c249a001f7c996bebeb827a8378453bcd2f339edff9e7b6a66be','c00029382ae49ca9133c27eb56c90e0ca16927e84ae0615bd0cb6abf738ba65b','6389d2bfff062b8ce1f10c771c40518da9055a2ba0b0b5c37e7bf7955fa8f6b7','49b3fdfa5ae07780156fb199ed48dbe0333f0714b5c47f54e1540e781cecdd7b','c1e98c8a7e8fbc5b0d4452630b52470c1c88ead5d6e09328d6408983fd03fca3','eac8963ce89bbae2c32a8968a43115b946495fccc5b507b1c952a5087a17d73b','045b9a0a9d8629032dfde8247bb39d666a8cc1173af97bbb9cac332f89e6a2b7'};
+ids=cell(15,1);
+for i=1:2, for j=1:7
+ f=fullfile(root,bases{i},'stage',files{j}); a=pub('hash',f); assert(a.bytes==sizes(i,j)&&strcmp(a.sha256,hashes{i,j})); ids{(i-1)*7+j}=a;
+end, end
+f=fullfile(root,bases{2},'stage','terminal.json'); a=pub('hash',f);
+assert(a.bytes==2307272&&strcmp(a.sha256,'dbcd775ca109b0eeb9a3ee6bd1bd6db4b42d6470a03ac3daa10586673f17ed53')); ids{15}=a;
+old=pub('readjson',f);
+end
+
+function fa=fa1Proof(pub,root)
+d=fullfile(root,'FAST_Q5B_FA1_EVAL_ce2ca8cf-74b4-4961-9b26-6afeaf375941');
+p={...
+'PUBLICATION_OR_PREFLIGHT_HOLD.json',1152,'114059902f45a83fba9a6efeb507d3d463341cbc9d6a6e00cf2bd7a3487e0c57';
+'stage/preflight.json',119719,'2e339adcf367a64708efb1bce43e797200085b279e4ac6bee098ca8cadf8de73';
+'stage/source_pre.json',49497,'329876478c1f83d414eaf3e68bc482d1998fbee59b2978eed49f20bd9712f6c3';
+'stage/source_post.json',49497,'329876478c1f83d414eaf3e68bc482d1998fbee59b2978eed49f20bd9712f6c3';
+'stage/dependency_pre.json',768323,'59b3925dac96fc2d030ad3b0c408c963bd38efa040fbce72e3823dd2d6851e24';
+'stage/dependency_post.json',768323,'59b3925dac96fc2d030ad3b0c408c963bd38efa040fbce72e3823dd2d6851e24';
+'stage/input_pre.json',4288,'2de592d3a276e39015a10978f695177e68e5056c6efd6a94421ef36ec8a2de28';
+'stage/input_post.json',4288,'2de592d3a276e39015a10978f695177e68e5056c6efd6a94421ef36ec8a2de28';
+'stage/markers_pre.json',1640,'9c0cf8010ec8c2a5fdbb56449bf6dd331edbd8e6f70ebe2d9adb9005deb774c7';
+'stage/markers_post.json',1640,'9c0cf8010ec8c2a5fdbb56449bf6dd331edbd8e6f70ebe2d9adb9005deb774c7';
+'stage/consumption.json',262,'51d1bc38dbb63162c70cc39a25ebd233dcda03f58699143486ca20bdee1a4e91'};
+ids=cell(size(p,1),1);
+for k=1:size(p,1)
+ a=pub('hash',fullfile(d,strrep(p{k,1},'/','\'))); assert(a.bytes==p{k,2}&&strcmp(a.sha256,p{k,3})); ids{k}=a;
+end
+h=pub('readjson',ids{1}.path); q=pub('readjson',ids{2}.path); mark=pub('readjson',ids{end}.path);
+assert(strcmp(h.status,'EVALUATOR_PUBLICATION_HOLD')&&strcmp(h.original_status,'EVALUATOR_RECORDED_PENDING_SA')&&h.consumed&&h.counts.graph_attempts==410&&h.counts.graph_done==410&&h.counts.scalar_done==5&&h.counts.points_done==5);
+assert(q.pid==12236&&strcmp(q.token,'SA_T004_FAST_Q5B_FA1_EVAL_GO')&&strcmp(q.head,'2de6f453504660ed0ab4f13ad771290fa78f4569'));
+% Preserve original publication HOLD: only hash identities, do not recover or run any diagnostic.
+fa=struct('pins',{ids},'marker',mark,'status',h.status,'counts',h.counts);
+end
+function rows=dependencyProof(pub,cas,zipPath,old)
+d=old.dependency; assert(strcmp(d.root,cas)&&strcmp(d.version,'3.7.2')&&d.member_count==2698&&strcmpi(canon(cas),cas));
+a=pub('hash',zipPath); assert(a.bytes==50817115&&strcmp(a.sha256,'62c14a93949d907e4354c2a30741cfe03a64935b9fd88b2f14ef18edafefb28a')&&isequaln(a,d.archive));
+p=d.files; if isstruct(p), p=num2cell(p); end
+assert(iscell(p)&&numel(p)==2698); names=cell(2698,1); rows=cell(2699,1); rows{1}=a;
+for k=1:2698
+ e=p{k}; f=e.path; assert(startsWith(lower(f),[lower(cas) '\'])&&strcmpi(canon(f),f));
+ a=pub('hash',f); assert(isequaln(a,e)); names{k}=f; rows{k+1}=a;
+end
+assert(numel(unique(lower(string(names))))==2698);
+dd=dir(fullfile(cas,'**','*')); dd=dd(~[dd.isdir]); actual=cell(numel(dd),1);
+for k=1:numel(dd), actual{k}=fullfile(dd(k).folder,dd(k).name); end
+assert(isequal(sort(lower(string(actual))),sort(lower(string(names)))));
+end
+
+function rows=markers(pub,root,old,fa,marker,consumed)
+p=old.history_pre.markers; if isstruct(p), p=num2cell(p); end
+assert(iscell(p)&&numel(p)==5); p{6}=old.marker_identity; p{7}=fa.marker;
+folder=fullfile(root,'FAST_A'); rows=cell(7,1); expected=cell(7,1);
+for k=1:7
+ e=p{k}; assert(strcmpi(fileparts(e.path),folder)); a=pub('hash',e.path);
+ assert(isequaln(a,e)&&a.bytes==0&&a.crc32==0&&strcmp(a.sha256,'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'));
+ rows{k}=a; [~,n,ext]=fileparts(e.path); expected{k}=[n ext];
+end
+assert(numel(unique(expected))==7);
+if consumed, [~,n,ext]=fileparts(marker); expected{8}=[n ext]; end
+d=dir(fullfile(folder,'CONSUMED_*.marker')); assert(~any([d.isdir])&&isequal(sort({d.name}'),sort(expected(:))));
+for n={'CONSUMED_FAST_Q5A_5fa7079c9618b90f4598bcf524ff540f2bbb9dc4.marker','CONSUMED_FAST_Q5A_R1_b907c4ea08fbb829bf95703b8c6c676dcec360c5.marker'}
+ f=fullfile(folder,n{1}); assert(~isfile(f)&&~isfolder(f));
+end
+if ~consumed, assert(~isfile(marker)&&~isfolder(marker)); end
+end
+function ids=parserProof(pub,stage,repo)
+p={...
+'Source/controllers/nmpc/fast/n0_fast_graph.m',2;
+'Source/controllers/nmpc/fast/n0_fast_cache.m',4;
+'Source/controllers/nmpc/n0_predict.m',5;
+'Source/controllers/nmpc/n0_config.m',0;
+'Source/controllers/nmpc/n0_admission.m',5;
+'Source/model/wmm_config.m',1;
+'Source/model/wmm_matrices.m',2;
+'Source/model/wmm_validate.m',1;
+'Source/model/wmm_step.m',4;
+'Source/model/wmm_reduced.m',3;
+'Source/model/wmm_rhs.m',4;
+'Source/reference/wmm_reference.m',1;
+'Source/reference/wmm_bound.m',1;
+'Source/experiments/T004/fast/n0_fast_pub.m',-2;
+'Source/controllers/nmpc/n0_options.m',0;
+'Source/controllers/nmpc/n0_warm_start.m',1;
+'Source/controllers/nmpc/n0_verify_solution.m',9;
+'Source/controllers/nmpc/fast/n0_fast_fwi_init.m',6;
+'Source/controllers/nmpc/fast/n0_fast_fwi_solve.m',5;
+'Source/experiments/T004/fast/n0_fast_fwi_offline_entry.m',6;
+'Source/experiments/T004/fast/n0_fast_fwi_offline_run.m',4};
+% Entry resolved via captured handle and addpath in preflight.
+ids=cell(size(p,1),1);
+for k=1:size(p,1)
+ expected=fullfile(repo,strrep(p{k,1},'/','\')); [~,n]=fileparts(expected);
+ row=struct('name',n,'expected',expected,'expected_arity',p{k,2},'actual','','actual_arity',[],'pass',false);
+ try
+  row.actual=which(n); row.actual_arity=nargin(n); row.pass=strcmpi(row.actual,expected)&&row.actual_arity==p{k,2};
+ catch E
+  row.error_id=E.identifier; row.error=E.message;
+ end
+ ids{k}=emit(pub,stage,sprintf('parser_%02d.json',k),row,2^16); assert(row.pass,'FWI:Parser','Parser mismatch: %s',n);
+end
+end
+function ids=proofReceipts(pub,stage,p,phase)
+names={'inputs','source','dependency','fa1','markers'}; limits=[2^17 2^20 2*2^20 2^17 2^16]; ids=cell(5,1);
+for k=1:5
+ n=names{k}; ids{k}=emit(pub,stage,[n '_' phase '.json'],p.(n),limits(k));
+end
+end
+function verifyLinks(pub,ids)
+for k=1:numel(ids), assert(isequaln(pub('hash',ids{k}.path),ids{k})); end
+end
+function q=counts(stage)
+q=struct('initializer_A',numel(dir(fullfile(stage,'init_A_g_*_intent.json'))),'initializer_B',numel(dir(fullfile(stage,'init_B_g_*_intent.json'))),'graph_done',numel(dir(fullfile(stage,'init_*_g_*_done.json'))),'svd',numel(dir(fullfile(stage,'init_*_svd_*_intent.json'))),'scalar',numel(dir(fullfile(stage,'init_*_scalar_intent.json'))),'scalar_done',numel(dir(fullfile(stage,'init_*_scalar_done.json'))),'solver',numel(dir(fullfile(stage,'solver_B_intent.json'))),'verifier',numel(dir(fullfile(stage,'verifier_B_intent.json'))),'build',numel(dir(fullfile(stage,'graph_build_intent.json'))));
+end
+function id=safeError(pub,stage,name,E)
+id=struct('id',E.identifier,'receipt_written',false);
+try
+ if isempty(pub), emergency(fullfile(stage,name),err(E)); id.receipt_written=true;
+ else, id=emit(pub,stage,name,err(E),2^21); end
+catch W
+ id.receipt_error_id=W.identifier; fprintf(2,'%s\n',W.message);
+end
+end
+function n=jsonSize(data), n=numel(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8')); end
+function id=saveRaw(pub,folder,name,payload,cap)
+dst=fullfile(folder,name); tmp=[dst '.work.mat']; assert(~isfile(tmp)&&~isfolder(tmp)&&~isfile(dst)&&~isfolder(dst));
+save(tmp,'payload','-v7'); a=pub('hash',tmp); assert(a.bytes<=cap,'FA1:RawBound','MAT exceeds per-file limit');
+v=load(tmp,'payload'); assert(isequaln(v.payload,payload),'FA1:MAT','MAT semantic mismatch');
+fid=fopen(tmp,'rb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); [raw,n]=fread(fid,a.bytes,'*uint8'); [~,er]=ferror(fid); assert(n==a.bytes&&er==0); clear own
+id=pub('bytes',dst,raw); assert(id.bytes==a.bytes&&id.crc32==a.crc32&&strcmp(id.sha256,a.sha256)); v=load(dst,'payload'); assert(isequaln(v.payload,payload)); delete(tmp);
+end
+function id=emit(pub,folder,name,data,cap)
+assert(numel(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8'))<=cap,'FA1:ReceiptBound','Receipt exceeds cap: %s',name);
+id=pub('json',fullfile(folder,name),data); assert(id.bytes<=cap&&isequaln(pub('hash',id.path),id));
+end
+function rawBound(attempt,limit)
+d=dir(fullfile(attempt,'**','*')); d=d(~[d.isdir]); total=0;
+for k=1:numel(d)
+ if contains(d(k).folder,'.zip.verify')||endsWith(d(k).name,'.zip'), continue; end
+ total=total+d(k).bytes;
+end
+assert(total<=limit,'FA1:RawBound','Raw evidence exceeds bound');
+end
+function verifySide(pub,a,s)
+assert(isequaln(pub('hash',a.path),a)&&isequaln(pub('hash',s.path),s)&&strcmp(strtrim(fileread(s.path)),a.sha256));
+end
+function verifyArchive(pub,folder,a)
+assert(isequaln(pub('hash',a.path),a)); mf=pub('readjson',fullfile(folder,'archive_manifest.json')); if isstruct(mf), mf=num2cell(mf); end
+d=dir(fullfile(folder,'*')); d=d(~[d.isdir]); names=sort({d.name}); v=dir(fullfile([a.path '.verify'],'*')); v=v(~[v.isdir]); assert(isequal(names,sort({v.name}))&&numel(mf)+1==numel(names));
+for k=1:numel(mf)
+ e=mf{k}; [~,n,ext]=fileparts(e.path); f=[n ext]; assert(strcmpi(e.path,fullfile(folder,f))&&isequaln(pub('hash',e.path),e));
+ x=pub('hash',fullfile([a.path '.verify'],f)); assert(x.bytes==e.bytes&&x.crc32==e.crc32&&strcmp(x.sha256,e.sha256));
+end
+x=pub('hash',fullfile(folder,'archive_manifest.json')); y=pub('hash',fullfile([a.path '.verify'],'archive_manifest.json')); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));
+end
+function s=session()
+[w,wi]=lastwarn; s=struct('path',path,'cwd',pwd,'handles',sort(fopen('all')),'warning',w,'warning_id',wi,'casadi',which('casadi.Function'));
+end
+function ok=noWarning(f), ok=isempty(regexp(fileread(f),'(?mi)^\s*warning\s*:','once')); end
+function e=err(E), e=struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','hyperlinks','off'),'stack',E.stack); end
+function t=utc(), t=char(datetime('now','TimeZone','UTC')); end
+function p=canon(p), p=char(java.io.File(p).getCanonicalPath()); end
+function v=git(repo,cmd)
+[rc,v]=system(sprintf('git -C "%s" %s 2>&1',repo,cmd)); assert(rc==0,'FA1:Git','%s',v); v=strtrim(v);
+end
+function emergency(dst,data)
+assert(~isfile(dst)&&~isfolder(dst)&&java.io.File(dst).createNewFile());
+raw=uint8(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8')); assert(numel(raw)<=2^20);
+fid=fopen(dst,'wb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); n=fwrite(fid,raw,'uint8'); [~,er]=ferror(fid); assert(n==numel(raw)&&er==0); clear own
+assert(isequaln(jsondecode(fileread(dst)),jsondecode(native2unicode(raw,'UTF-8'))));
+end
