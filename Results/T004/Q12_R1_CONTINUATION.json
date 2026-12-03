@@ -1,0 +1,221 @@
+{
+  "old_head": "35803bc69527d2c758f938fb6016606d416ef3cb",
+  "old_Q1": "CLOSED_CONSUMED",
+  "old_Q2": "RETIRED_NOT_INVOKED",
+  "old_attempt": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab",
+  "old_outer": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8",
+  "empty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "evidence": [
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab.zip",
+      "sha256": "98a02b0ef4008328a7656c544c5a4b347cf35a5e6f1b48a6996dfd1755e89d66"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab.zip.sha256",
+      "sha256": "18520ac82050da71d87ee103b076bf07d9beaebb9842d57f6bdd2fdab79507e7"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab_final_disposition.json",
+      "sha256": "39eae1b50ccefc356b9917c5425571695eeb6d836d568e3c713f6bf07a268fa5"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/terminal.json",
+      "sha256": "b40e4600d7a72592042267d93eb75ef43a865daa93a2024d0def2536217f49ca"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/source_pre.json",
+      "sha256": "1a96779d78fa7a3b958587544fb96e3b3398011be65f53c2352601989223cb77"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/source_post.json",
+      "sha256": "1a96779d78fa7a3b958587544fb96e3b3398011be65f53c2352601989223cb77"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/body_terminal.json",
+      "sha256": "ffba9eb3814db8d524cb27649ea77ebe6e11e78ce8828aeacb14b7f83bbb4c09"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/fixture_01_API_OPTIONS.json",
+      "sha256": "23a84f5acb3d9586a1be884e24359598f3c4b2e0ccd33f039e168b7c10b97c14"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/fixture_02_ANALYTIC_SQP.json",
+      "sha256": "1a7bc132397b6806bc948d750bff903f2c21bd754e24cf01979456f67c5af0fc"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/fixture_03_JSON_BOUNDARIES.json",
+      "sha256": "29da464ea0e1c09f779fff734f530a02d9927b7133dca485b7022b78a04c2aab"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/json_0.json",
+      "sha256": "d40625c505716096a789c3b6b2d2b16882f280c76619a9289292258d03bdb7ae"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/archive_manifest.json",
+      "sha256": "16e4069030ef79fa369e5822db8beb6ad32f7b226e4731761e216bee269acd47"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/preflight.log",
+      "sha256": "0c38c2f788cfb9b49c21ae9951203c2a5701a425a9cc562a038996cf59dfde9d"
+    },
+    {
+      "path": "Q1/preflight_6d38e7b4-89d4-446d-8605-9eefa7020bab/runtime.log",
+      "sha256": "fa640bf7f37b0ca899748c62b1c1d009fea79c7675779725d38bd608e3e4f6a1"
+    },
+    {
+      "path": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8.zip",
+      "sha256": "b2f46c998f1718f03252c6e635e5d9fadab545830d7e0d3073a5f0d375990573"
+    },
+    {
+      "path": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8.zip.sha256",
+      "sha256": "9cb1c2d7f33fb4be54625fbcc687567bebf24d3fb197e2781d8a59fff22350a6"
+    },
+    {
+      "path": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8_final_disposition.json",
+      "sha256": "e337d48f81bbaad923e75898436f7aec4b16c832b75cbf0c75c16d8c4a5eaf0e"
+    },
+    {
+      "path": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8/terminal.json",
+      "sha256": "d1c6005f2b1ced4188b6ab3ee898c00851814baa8e4cbfc67911ba4aacf243f4"
+    },
+    {
+      "path": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8/archive_manifest.json",
+      "sha256": "7be4e442f20435f7522916a4fb2d1c56718c57c54c94e945f251b0bdadd5c178"
+    },
+    {
+      "path": "Q1_Q2_outer_ea951085-7fbe-4836-bd2d-824b136fdbb8/Q1_source_post.json",
+      "sha256": "714e8d5d4c8e9acdf593df1fde13c46d8482a2bb885e4096340bcfbb62d2568c"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "Source/model/wmm_config.m",
+      "blob": "3d31fcf076aed91cbf4ca0c9eefc14138911d76a"
+    },
+    {
+      "path": "Source/model/wmm_matrices.m",
+      "blob": "a86d40df082560b4df530cabdb5cdf66d08ec02f"
+    },
+    {
+      "path": "Source/model/wmm_reduced.m",
+      "blob": "9695a04a5037512a5709fe1e5ce0c9960c59a688"
+    },
+    {
+      "path": "Source/model/wmm_rhs.m",
+      "blob": "8ccc1343a4f66a8b74dc2ca7c2c3cd615d0bfcc5"
+    },
+    {
+      "path": "Source/model/wmm_step.m",
+      "blob": "3c1b546631434fc2b58deb1df950fa44f89a91d9"
+    },
+    {
+      "path": "Source/model/wmm_truth.m",
+      "blob": "7e6ae4bc30b94c46e972b2ce13f9c7bff37e2634"
+    },
+    {
+      "path": "Source/model/wmm_validate.m",
+      "blob": "c02ab9a5e975c66008d0c564063956e15ae93a32"
+    },
+    {
+      "path": "Source/reference/wmm_reference.m",
+      "blob": "52af5ea7b7227da4ae77f61c1e7daaef391e4428"
+    },
+    {
+      "path": "Source/reference/wmm_bound.m",
+      "blob": "0415ff8326641eb7fae9605efbf701033104c709"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_admission.m",
+      "blob": "687c4f04d5da2309b1ed71884eac8dc198e71be5"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_config.m",
+      "blob": "1081e38cedd6c7924dfafa2824bdb79e88cd4d63"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_constraints.m",
+      "blob": "36fad4c12a9ed41497ec52447a772f8ded2da932"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_cost.m",
+      "blob": "10416e8d2dd99699223cf7e4d927f478616409c9"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_options.m",
+      "blob": "64781cda40045e51d10ac41c691b4f919debd9c6"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_predict.m",
+      "blob": "6d812a8c7d9ca9654d30e13493a8c2860ec82b8c"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solve.m",
+      "blob": "4554b5ec604935992fe36196128c35fc31a4e533"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solver_call.m",
+      "blob": "549864960ec291f46fafe5f1c6f7d4e7341af01a"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_verify_solution.m",
+      "blob": "1867331c314dc59d3e65568f5aec0c70cb60345f"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_warm_start.m",
+      "blob": "6e27c2b65310f0ebfdc0e5f0383849b04f4c5848"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "setup",
+      "begin": "function q=runFixture(id,out)",
+      "end_anchor": " case 'API_OPTIONS'"
+    },
+    {
+      "name": "accepted_cases",
+      "begin": " case 'API_OPTIONS'",
+      "end_anchor": " case 'JSON_BOUNDARIES'"
+    }
+  ],
+  "accepted_ids": [
+    "API_OPTIONS",
+    "ANALYTIC_SQP"
+  ],
+  "remainder_ids": [
+    "JSON_BOUNDARIES",
+    "BINARY_BOUNDARIES",
+    "MAT_ROUNDTRIP",
+    "ARCHIVE_AND_OWNERSHIP",
+    "PLOT_API",
+    "IO_NEGATIVES"
+  ],
+  "positive_sizes": [
+    0,
+    1,
+    262143,
+    262144,
+    262145,
+    1048576
+  ],
+  "negative_ids": [
+    "JSON_WRONG_TEXT",
+    "JSON_WRONG_TYPE",
+    "JSON_NULL",
+    "JSON_MALFORMED",
+    "JSON_TRUNCATED",
+    "JSON_INVALID_UTF8"
+  ],
+  "negative_expected": [
+    "T004:JSONSemantic",
+    "T004:JSONSemantic",
+    "T004:JSONSemantic",
+    "T004:JSONParse",
+    "T004:JSONParse",
+    "T004:UTF8"
+  ],
+  "tokens": [
+    "SA_T004_Q1_REMAINDER_R1_GO",
+    "SA_T004_Q2_R1_GO"
+  ],
+  "runtime": "HELD"
+}

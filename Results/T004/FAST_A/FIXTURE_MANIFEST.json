@@ -1,0 +1,41 @@
+{
+  "backend": "N0_FAST_A_AD_SQP_V1",
+  "groups": [
+    "API_GRAPH_CACHE",
+    "EQUIVALENCE_AD",
+    "COLD_SOLVE",
+    "WARM_SOLVE"
+  ],
+  "cases": [
+    "Q3_STORED",
+    "ZERO",
+    "SINE",
+    "NEXT_NOMINAL"
+  ],
+  "fd": {
+    "steps": [
+      0.0001,
+      0.00001,
+      0.000001
+    ],
+    "directions": [
+      "normalized cos(0.37*i)",
+      "e1",
+      "e40",
+      "e80"
+    ],
+    "adjacent_steps": 2,
+    "tolerance": 0.000001
+  },
+  "equivalence_tolerance": 1e-10,
+  "cold_cost": {
+    "reference": 26.694059881077713,
+    "relative_allowance": 0.00001
+  },
+  "max_actual_fast_solves": 2,
+  "max_original_solves": 0,
+  "warm_condition": "Cold strict independent acceptance and cost nonregression; engineering wall-time HOLD assessed after both numerical calls.",
+  "warm_state": "Five original nominal RK4 substeps using stored Q3 first torque, not plant trajectory.",
+  "practical_solver_s": 5,
+  "preferred_solver_s": 1
+}

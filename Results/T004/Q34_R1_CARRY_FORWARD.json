@@ -1,0 +1,89 @@
+{
+  "status": "Q12_SCOPED_ACCEPTED",
+  "authorization_main": "1a5123a895a8763b2673e0e392c249c80011214f",
+  "accepted_head": "124eca1d0f7cd8fe4d0e02716b4b36c4dfe2ce06",
+  "sa_review": 6101229767,
+  "outer": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8",
+  "q2": "Q2_R1\\preflight_1c6e6528-356d-48c7-823a-392da03ca8dc",
+  "combined": "Q12_R1_outer_7d0373c3-3522-4a37-a545-8e19a7a77e14\\Q1_COMBINED_R1.json",
+  "q2_disposition_sha256": "0d23d7833af7b5c83ca92444d59be8e948db3114bc6876974517bc9856290f17",
+  "closed": [
+    "SA_T004_Q1_REMAINDER_R1_GO",
+    "SA_T004_Q2_R1_GO"
+  ],
+  "files": [
+    {
+      "path": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8.zip",
+      "sha256": "b6be30c3ac53a9bc17d7f16ba1e28a4390e446a5b1487c385789583e80b8a53e"
+    },
+    {
+      "path": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8_final_disposition.json",
+      "sha256": "e7ce9a84c7fff2f63ef540b531054ac5bba5d6dd05f6b6befc7d00c7ca6042ba"
+    },
+    {
+      "path": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8\\terminal.json",
+      "sha256": "2b8cd7d25f58ea95a06543d00a25cd34e44214e7bae3aec262837f1da25e8bf5"
+    },
+    {
+      "path": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8\\Q2_R1_outer_gate.json",
+      "sha256": "f8d04fd9647a8f64bc5a275ae783d3e86a62431aeb4ba01642a11c12ddf43a0c"
+    },
+    {
+      "path": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8\\RAW_OUTER_RECOVERY_RECEIPT.json",
+      "sha256": "8b9113a9ca5d59e904d2ced89af3f9bf806c5f265e1f9cca287697b64c18283e"
+    },
+    {
+      "path": "Q12_R1_Q2ONLY_RECOVERY_outer_9ca57576-d9e3-4685-b6cc-81d9d5352ae8_RECOVERED_RAW_OUTER.zip",
+      "sha256": "438faeab8b97fdd2ed6a793533f4b1685179e2e0683579b8eea939d19f1329aa"
+    },
+    {
+      "path": "Q12_R1_outer_7d0373c3-3522-4a37-a545-8e19a7a77e14\\Q1_COMBINED_R1.json",
+      "sha256": "85f8f6bebc743c2350d25a6c96b22302604a4db0e9555844e974ad2ce6fa92de"
+    },
+    {
+      "path": "Q2_R1\\preflight_1c6e6528-356d-48c7-823a-392da03ca8dc.zip",
+      "sha256": "0a9ec20462a96be5870d7f874c799e883ba2d264ff63ed93d9a1d8e37997ef76"
+    },
+    {
+      "path": "Q2_R1\\preflight_1c6e6528-356d-48c7-823a-392da03ca8dc\\terminal.json",
+      "sha256": "bab2542842a1ddfe835db3fc44971327ef642fae2c757605057afb2d55583499"
+    },
+    {
+      "path": "Q2_R1\\preflight_1c6e6528-356d-48c7-823a-392da03ca8dc\\source_pre.json",
+      "sha256": "10e125d8902e01289179e684ed1cda5e78c39808d58640ee88cef2bb4d50222c"
+    },
+    {
+      "path": "Q2_R1\\preflight_1c6e6528-356d-48c7-823a-392da03ca8dc\\historical_pre.json",
+      "sha256": "557524c673d05fdf5a49ef0961daa71476ee8268116c454a90a19b110b9e897d"
+    },
+    {
+      "path": "Q2_R1\\preflight_1c6e6528-356d-48c7-823a-392da03ca8dc\\body_terminal.json",
+      "sha256": "a67e10c2d5bcbe274e62896a4483f01c014880637e356e498c2d7b738ae85ea4"
+    },
+    {
+      "path": "Q1_REMAINDER_R1\\preflight_7d53cab5-f1e3-4e61-b6b6-d61969e4d8e1.zip",
+      "sha256": "a7efb12b6dbdb5b124c01766566a4ec65c5331d4ac393ebcf68921d0f7b1d9e5"
+    },
+    {
+      "path": "Q2_R1\\preflight_ab9a5513-4b2c-4ab1-9d72-cdc7e13ebfb3.zip",
+      "sha256": "bd7f2778631add398c7a9c6959a6428aad072124a3cc8527b381f179883d3586"
+    }
+  ],
+  "changed_old_paths": [
+    "Source/controllers/nmpc/n0_solver_call.m",
+    "Source/metrics/t004_metrics.m",
+    "Source/experiments/T004/t004_plot.m",
+    "Tests/controllers/T004/t004_fixtures.m",
+    "Source/experiments/T004/t004_io.m",
+    "Source/experiments/T004/t004_run_case.m",
+    "Source/experiments/T004/t004_clusters.m",
+    "Source/experiments/T004/t004_entry.m",
+    "Results/T004/SOURCE_MANIFEST.json"
+  ],
+  "new_paths": [
+    "Source/experiments/T004/t004_q34_gate.m",
+    "Results/T004/Q34_R1_CARRY_FORWARD.json",
+    "Results/T004/Q34_R1_STATIC_REPORT.md"
+  ],
+  "limitations": "Original outer ZIP missing; three external stage packages not independently supplied; historical same PID scoped acceptance. No Q12 rerun."
+}

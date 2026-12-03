@@ -1,0 +1,234 @@
+{
+  "task": "T004-Q34-R1",
+  "authorization_main": "1a5123a895a8763b2673e0e392c249c80011214f",
+  "design_base": "89a254a3f9a2557b8c646ea9ba76aca50e0eb0c5",
+  "base_count": 65,
+  "final_tree_count": 94,
+  "model_pins": [
+    {
+      "path": "Source/model/wmm_config.m",
+      "blob": "3d31fcf076aed91cbf4ca0c9eefc14138911d76a"
+    },
+    {
+      "path": "Source/model/wmm_matrices.m",
+      "blob": "a86d40df082560b4df530cabdb5cdf66d08ec02f"
+    },
+    {
+      "path": "Source/model/wmm_reduced.m",
+      "blob": "9695a04a5037512a5709fe1e5ce0c9960c59a688"
+    },
+    {
+      "path": "Source/model/wmm_rhs.m",
+      "blob": "8ccc1343a4f66a8b74dc2ca7c2c3cd615d0bfcc5"
+    },
+    {
+      "path": "Source/model/wmm_step.m",
+      "blob": "3c1b546631434fc2b58deb1df950fa44f89a91d9"
+    },
+    {
+      "path": "Source/model/wmm_truth.m",
+      "blob": "7e6ae4bc30b94c46e972b2ce13f9c7bff37e2634"
+    },
+    {
+      "path": "Source/model/wmm_validate.m",
+      "blob": "c02ab9a5e975c66008d0c564063956e15ae93a32"
+    },
+    {
+      "path": "Source/reference/wmm_reference.m",
+      "blob": "52af5ea7b7227da4ae77f61c1e7daaef391e4428"
+    },
+    {
+      "path": "Source/reference/wmm_bound.m",
+      "blob": "0415ff8326641eb7fae9605efbf701033104c709"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Source/controllers/nmpc/n0_admission.m",
+      "blob": "687c4f04d5da2309b1ed71884eac8dc198e71be5",
+      "bytes": 571,
+      "sha256": "4dccb00523b7fe938d69284777e07e75488ae3685845ff17d18638ef1f7ca827"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_config.m",
+      "blob": "1081e38cedd6c7924dfafa2824bdb79e88cd4d63",
+      "bytes": 328,
+      "sha256": "c13170081c10ed803a980694e134b6273bd92fb77770ea59bf2ac2aa9d5b5e1e"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_constraints.m",
+      "blob": "36fad4c12a9ed41497ec52447a772f8ded2da932",
+      "bytes": 164,
+      "sha256": "61851f96a546e201e6d29016a725dd7f8b3a5346da0511f1c826eb20a5036a38"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_cost.m",
+      "blob": "10416e8d2dd99699223cf7e4d927f478616409c9",
+      "bytes": 470,
+      "sha256": "f3cc848fb884568df4edd531dec003b65e233357f2303550390a16b73dfbb4b8"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_options.m",
+      "blob": "64781cda40045e51d10ac41c691b4f919debd9c6",
+      "bytes": 430,
+      "sha256": "9108b29d0987e95ebc9d995978e0fc4025636adf0fa14e4249e004bb86cd6365"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_predict.m",
+      "blob": "6d812a8c7d9ca9654d30e13493a8c2860ec82b8c",
+      "bytes": 1301,
+      "sha256": "802ed49cf5bd9a256ae5846319dd1efde40ea9833980119cc8cd8dbbc5478ac0"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solve.m",
+      "blob": "4554b5ec604935992fe36196128c35fc31a4e533",
+      "bytes": 202,
+      "sha256": "680f196f9b5a6bc73bc982b37b9a0850d3fa522b6acfa590f4067ecacc5e58dc"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solver_call.m",
+      "blob": "adaf89a42d5bbdba8202c137dbdcd970a68ccada",
+      "bytes": 1702,
+      "sha256": "fb862e767487f969ceb4a96d9d927c2ea1edc5ea5fff0ae24cd79e005a1cea51"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_verify_solution.m",
+      "blob": "1867331c314dc59d3e65568f5aec0c70cb60345f",
+      "bytes": 1835,
+      "sha256": "dcabc9e81b5ecd1a1a26e79115fbd7309ec95c7d8256a166bb17103ca4f0e83c"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_warm_start.m",
+      "blob": "6e27c2b65310f0ebfdc0e5f0383849b04f4c5848",
+      "bytes": 394,
+      "sha256": "c381ce08478a6ed72d3d63d264a5469ff2b5ca979ba43fe12ec303ec4f43ecd1"
+    },
+    {
+      "path": "Source/experiments/T004/t004_clusters.m",
+      "blob": "786f389394f31e8ee379903e551fb39d192d3ff0",
+      "bytes": 709,
+      "sha256": "b0880002a26365bd28ef284798c5e177221353d11e6d9872e98b8f36e3beeda2"
+    },
+    {
+      "path": "Source/experiments/T004/t004_entry.m",
+      "blob": "83d213deb588b8363ef34359898506e507abd1e5",
+      "bytes": 14870,
+      "sha256": "ce291986765f266901f87d6f13b16d24031980f264d11becf0cd5687d931f351"
+    },
+    {
+      "path": "Source/experiments/T004/t004_io.m",
+      "blob": "f1bc92e2c0e81fcba119f0188558d8ba0859ebcb",
+      "bytes": 14068,
+      "sha256": "a65976650601d05eda1f3dd8d0da4a8827846e8613c0abd20cc2102c20360bb4"
+    },
+    {
+      "path": "Source/experiments/T004/t004_observe.m",
+      "blob": "8989be45557b10da29ecc094109a040cc9da4254",
+      "bytes": 426,
+      "sha256": "8e585fa4886070b0352a15aaec6a998d1c09416ae7c3182b93771486d2464cc0"
+    },
+    {
+      "path": "Source/experiments/T004/t004_plot.m",
+      "blob": "57bbe1e1aacb2976747acdf73a597faba4e63563",
+      "bytes": 958,
+      "sha256": "ca886fb75c0c8f7bd7525bb16ba4ef8e90eacd950f106fdc42afe13d4088d36b"
+    },
+    {
+      "path": "Source/experiments/T004/t004_r1_gate.m",
+      "blob": "b1b3de2ac1bc7bfba6bfb22deda8a884cc8f20ea",
+      "bytes": 11041,
+      "sha256": "98948b61d5a4d899e00c0b1c1f5de2b40f97d3c3b9750c37fbfe7e1f06058465"
+    },
+    {
+      "path": "Source/experiments/T004/t004_run_case.m",
+      "blob": "222824e41556fa0d3979964f6305fbd23dd96186",
+      "bytes": 11111,
+      "sha256": "c85ebb76d8fa8d20bb0e88b3ce6d2aa16a1b9ee632c70bdc647b3dab67822095"
+    },
+    {
+      "path": "Source/metrics/t004_metrics.m",
+      "blob": "adec983bc99c116ef7b55a8b187ad6c3ed5ee041",
+      "bytes": 4814,
+      "sha256": "d3c15244f5025062e2302c5ab44fc842b0e246c1246a28f967776ab000d0882c"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_fixtures.m",
+      "blob": "0f610c83a92cd8cbba3e297a314bb0e23693dd25",
+      "bytes": 18460,
+      "sha256": "71ca5c8743218c55a977e6df98a2a21fa1019529efed1d03ab8b60effe74b158"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle_prediction.m",
+      "blob": "1b5910d4b2385a0d6c3c7d0489819fb21ca4b2a4",
+      "bytes": 748,
+      "sha256": "b03ede70ffb495a8af21ed35085d15f43bd4726f1db4b2ed4ba6671eca21fd32"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle.m",
+      "blob": "61044b4af0e59e794fdbc14b358d9b981ced91bd",
+      "bytes": 878,
+      "sha256": "adc9aa543b38de57a0fd26468d25ef4c0f81c185aa50e5a02d6d5ed1b6edabff"
+    },
+    {
+      "path": "Source/experiments/T004/t004_q34_gate.m",
+      "blob": "ba62a4ec136bede647fdbc29f2361e75ad2ddd82",
+      "bytes": 5583,
+      "sha256": "0cc39418f6a19289c7ce21866a5686098f56a7ff623e817f21f1665c02ed1a20"
+    }
+  ],
+  "fixture_manifest_sha256": "0eab2ee3c1c01f09666c6a6f89fbf6781949f2c9e92c1e010e8610cd137cdcbd",
+  "ordered_ids_sha256": "ecc9d934919ed98923e93e1431f09cbec70ed9b730c56423ce1843e907aa204d",
+  "offline_zip_sha256": "20d1af5f73b57b80dd622c3047de9bbf2aaa6083015546bc6531e5b969f0561d",
+  "runtime": "HELD",
+  "reviewed_base": "124eca1d0f7cd8fe4d0e02716b4b36c4dfe2ce06",
+  "continuation_sha256": "6dfdf33da6120ca81bd76e7cb3abb36afe74bfb6bfa6903ce8a00d5da3be83df",
+  "accepted_block_proof": [
+    {
+      "name": "setup",
+      "sha256": "8a17bd0ef10979dc7af7d73bcb4d4eed6dc9b30f0a25d40fa60c58800e08b837",
+      "bytes": 268
+    },
+    {
+      "name": "accepted_cases",
+      "sha256": "28a24731b175b6a7735b2dca9a2a6958d7517d6366ddf37a9b45db89ced35fba",
+      "bytes": 1509
+    },
+    {
+      "name": "analytic_callback",
+      "sha256": "bbe7d3c6584ac8ccbe89e4c5bb51e42b32b33cfaeae9ab57d955fa8b36dea6f8",
+      "bytes": 65
+    }
+  ],
+  "source_parent": "124eca1d0f7cd8fe4d0e02716b4b36c4dfe2ce06",
+  "q34_carry_sha256": "dc329f88c1f8f1ff6d8caf3cbde9796899ade49e665b7fc3a4278b02319e942b",
+  "closed_authorizations": [
+    "SA_T004_Q1_REMAINDER_R1_GO",
+    "SA_T004_Q2_R1_GO"
+  ],
+  "q34_static": {
+    "status": "SOURCE_STATIC_ONLY",
+    "actual_matlab": "NOT_RUN",
+    "actual_n0_solves": 0,
+    "trajectory_count": 0,
+    "old_source_count": 91,
+    "new_source_count": 94,
+    "changed_old_paths": [
+      "Source/controllers/nmpc/n0_solver_call.m",
+      "Source/metrics/t004_metrics.m",
+      "Source/experiments/T004/t004_plot.m",
+      "Tests/controllers/T004/t004_fixtures.m",
+      "Source/experiments/T004/t004_io.m",
+      "Source/experiments/T004/t004_run_case.m",
+      "Source/experiments/T004/t004_clusters.m",
+      "Source/experiments/T004/t004_entry.m",
+      "Results/T004/SOURCE_MANIFEST.json"
+    ],
+    "new_paths": [
+      "Source/experiments/T004/t004_q34_gate.m",
+      "Results/T004/Q34_R1_CARRY_FORWARD.json",
+      "Results/T004/Q34_R1_STATIC_REPORT.md"
+    ],
+    "unchanged_source_manifest_rows": 13,
+    "unchanged_model_pins": 9
+  }
+}

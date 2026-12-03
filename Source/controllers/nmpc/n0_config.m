@@ -1,0 +1,6 @@
+function cfg=n0_config()
+% Frozen N0_DEV_V1. All torques Nm; no normalization, slack or clipping.
+cfg=struct('id','N0_DEV_V1','Ts',.05,'Np',20,'hPred',.01,'hPlant',.01,'substeps',5,...
+ 'Qp',500*eye(4),'Qv',10*eye(4),'Ru',.1*eye(4),'Rd',.001*eye(4),'P',500*eye(4),...
+ 'cap',60,'algebraTolerance',1e-10,'fdTolerance',1e-6);
+end
