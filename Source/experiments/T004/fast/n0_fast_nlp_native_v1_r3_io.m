@@ -4,6 +4,8 @@ function id=n0_fast_nlp_native_v1_r3_io(action,pub,stage,name,obj,varargin)
 assert(ischar(name)&&isrow(name)&&~isempty(regexp(name,'^[A-Za-z0-9_.-]+$','once'))&&~any(strcmp(name,{'.','..'})));
 dst=fullfile(stage,name); assert(isfolder(stage)&&strcmpi(char(java.io.File(stage).getCanonicalPath()),stage));
 switch action
+ case 'reserve'
+  room(stage,varargin{1}); id=[];
  case 'json'
   cap=2^16; if ~isempty(varargin), cap=varargin{1}; end
   assert(cap<=2^21); room(stage,cap);
@@ -32,5 +34,7 @@ end
 end
 function room(stage,add)
 d=dir(fullfile(stage,'*')); d=d(~ismember({d.name},{'.','..'})); assert(~any([d.isdir]),'R3:StageShape','Nested stage payload');
-assert(sum([d.bytes])+add<=44*2^20&&numel(d)<220,'R3:StageBound','Stage resource bound');
+cap=44*2^20; maxFiles=220;
+if contains(fileparts(stage),'FAST_Q5B_NLP_NATIVE_V1_R3_Q0_'), cap=24*2^20-2^18; maxFiles=155; end
+assert(sum([d.bytes])+add<=cap&&numel(d)<maxFiles,'R3:StageBound','Stage resource bound');
 end

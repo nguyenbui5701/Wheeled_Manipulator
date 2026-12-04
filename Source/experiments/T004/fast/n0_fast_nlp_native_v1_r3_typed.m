@@ -1,6 +1,7 @@
 function out=n0_fast_nlp_native_v1_r3_typed(action,x)
 % Bounded lossless JSON envelope. Native input remains untouched.
 switch action
+ case 'exact', assert(iscell(x)&&numel(x)==2); out=exact(x{1},x{2},0);
  case 'pack'
   out=pack(x,0); assert(isequaln(x,unpack(out,0)),'R3:Roundtrip','Typed input mismatch');
  case 'unpack', out=unpack(x,0);
@@ -71,4 +72,22 @@ end
 function v=ints(v,maxval,n)
 assert(isnumeric(v)&&isreal(v)&&~issparse(v)&&numel(v)==n&&all(isfinite(v(:)))&&all(v(:)>=0&v(:)<=maxval&v(:)==fix(v(:))),'R3:TypedSchema','Invalid code units');
 v=double(v(:)');
+end
+function ok=exact(a,b,depth)
+% Lossless comparison for stored plain MATLAB types. No coercion of class,
+% shape, numeric bits or signed zero; bounded nesting, no object dispatch.
+ok=depth<=16&&strcmp(class(a),class(b))&&isequal(size(a),size(b));
+if ~ok, return; end
+if isnumeric(a)
+ ok=isreal(a)&&isreal(b)&&~issparse(a)&&~issparse(b);
+ if ok, ok=isequal(typecast(a(:),'uint8'),typecast(b(:),'uint8')); end
+elseif islogical(a)||ischar(a)||isstring(a)
+ ok=isequaln(a,b);
+elseif iscell(a)
+ for k=1:numel(a), if ~exact(a{k},b{k},depth+1), ok=false; return; end; end
+elseif isstruct(a)
+ f=sort(fieldnames(a)); ok=isequal(f,sort(fieldnames(b))); if ~ok, return; end
+ for k=1:numel(a), for j=1:numel(f), if ~exact(a(k).(f{j}),b(k).(f{j}),depth+1), ok=false; return; end; end; end
+else, ok=false;
+end
 end

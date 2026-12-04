@@ -10,9 +10,9 @@ proof.direct=true; proof.direct_receipt=emit('fixture_direct_inherited.json',str
 assert(history.inventory_count==8&&history.session_count==9);
 proof.inherited=emit('fixture_r1_inherited.json',struct('inventory',history.inventory,'session',history.session,'inventory_count',8,'session_count',9,'actual_replayed',0,'pass',true));
 % Q0 was separately accepted on this exact source. No decoder replay.
-assert(history.q0.accepted&&history.q0.decoder_count==24&&history.q0.replay==0);
+assert(history.q0.accepted&&history.q0.decoder_count==24&&history.q0.total_count==63&&history.q0.replay==0);
 proof.decoder=history.q0.decoder;
-proof.q0=emit('fixture_q0_inherited.json',struct('source',history.q0.result,'archive',history.q0.archive,'marker',history.q0.marker,'decoder',history.q0.decoder,'count',24,'actual_replayed',0,'pass',true));
+proof.q0=emit('fixture_q0_inherited.json',struct('source',history.q0.result,'archive',history.q0.archive,'marker',history.q0.marker,'decoder',history.q0.decoder,'count',24,'total_count',63,'suite',history.q0.suite,'parser',history.q0.parser,'wrapper_audit',history.q0.wrapper_audit,'launcher_return',history.q0.launcher_return,'identity_inventory',history.q0.identity_inventory,'actual_replayed',0,'pass',true));
 z=MX.sym('z',2,1); p=MX.sym('p',1,1); sig=MX.sym('sig'); lam=MX.sym('lam');
 J=(z(1)-p)^2+(z(2)-2)^2; c=z(1)+z(2)-1;
 F=Function('fixture_ad',{z,p},{J,c,gradient(J,z),jacobian(c,z)});
@@ -33,6 +33,7 @@ for fail=0:1
  pf=channel.fault();
  try
  emit([prefix '_ownership_cleared.json'],struct('solver_cleared_before_owners',true,'unload_verified',false));
+ assert(r.projection.gate.pass&&n0_fast_nlp_native_v1_r3_schema('verify_projection',@n0_fast_pub,r.raw,r.account_receipt,r.transcript,r.diagnostic_receipt),'R3:StatsProjectionFixture','Mandatory projection gate failed');
  if fail==0
   assert(isfield(r.stats,'iter_count')&&isnumeric(r.stats.iter_count)&&isreal(r.stats.iter_count)&&isscalar(r.stats.iter_count)&&isfinite(r.stats.iter_count)&&r.stats.iter_count==fix(r.stats.iter_count)&&r.stats.iter_count>=0&&r.stats.iter_count<=100);
   assert(isfield(r.stats,'iterations')&&isfield(r.stats.iterations,'obj')&&numel(r.stats.iterations.obj)>=1&&numel(r.stats.iterations.obj)<=101);
@@ -48,7 +49,7 @@ for fail=0:1
  end
  % No PASS before final mandatory warning/ownership/publication gates.
   pf=channel.fault(); assert(~pf.present&&isempty(r.warning)&&isempty(r.warning_id)&&~r.diagnostic_classification.requires_sa_warning_disposition,'NATIVE:FixturePublicationOrWarning','Fixture warning/fatal-publication or unknown native warning: separate SA disposition required');
-  emit([prefix '_qualified.json'],struct('pass',true,'guard_work',count,'ledger',L.snapshot(),'return_raw',r.raw,'account',r.account_receipt,'log',r.transcript));
+  emit([prefix '_qualified.json'],struct('pass',true,'guard_work',count,'ledger',L.snapshot(),'return_raw',r.raw,'account',r.account_receipt,'log',r.transcript,'diagnostic',r.diagnostic_receipt));
   if fail==0, proof.convex=true; else, proof.failure=true; end
  catch E
   n0_fast_nlp_native_v1_r3_first(emit,[prefix '_qualification_rejected.json'],E,struct('ledger',L.snapshot(),'warning',r.warning,'warning_id',r.warning_id,'fatal_publication',pf));

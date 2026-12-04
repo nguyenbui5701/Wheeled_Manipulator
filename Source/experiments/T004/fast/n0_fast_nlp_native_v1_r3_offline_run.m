@@ -45,6 +45,8 @@ try
   clear solver; clear owners;
   emit('solver_B_ownership_cleared.json',struct('solver_cleared_before_owners',true,'unload_verified',false));
   after=api.stats(); delta=diffStats(before,after);
+ assert(r.projection.gate.pass&&n0_fast_nlp_native_v1_r3_schema('verify_projection',@n0_fast_pub,r.raw,r.account_receipt,r.transcript,r.diagnostic_receipt),'R3:StatsProjectionB','Mandatory projection gate failed');
+ out.projection_receipt=r.diagnostic_receipt;
  out=postB(g,api,c,emit,raw,out,L,r,delta,H);
 catch E
  clear solver; clear owners;

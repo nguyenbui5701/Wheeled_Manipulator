@@ -1,7 +1,7 @@
-function out=n0_fast_nlp_native_v1_r3_q0_suite(pub,stage,source)
+function out=n0_fast_nlp_native_v1_r3_q0_suite(pub,ch,source)
 % PURE MATLAB infrastructure only. All non-decoder payloads are explicitly
 % synthetic schema fixtures, never native solver outputs or scientific data.
-ch=n0_fast_nlp_native_v1_r3_channel(pub,stage); emit=ch.emit; raw=ch.raw; logwrite=ch.log;
+stage=ch.stage; emit=ch.emit; raw=ch.raw; logwrite=ch.log;
 decoder=n0_fast_nlp_native_v1_r3_decoder('run',emit,source);
 assert(n0_fast_nlp_native_v1_r3_decoder('verify',pub,decoder,source));
 expected={'nlp_f','nlp_g','nlp_grad_f','nlp_jac_g','nlp_hess_l'};
@@ -22,7 +22,7 @@ end
 bad={zeros(2,2,2),NaN,1+2i,sparse(1),uint64(2^53),string(missing)};
 for k=1:6
  prefix=sprintf('Q0_J%02d',k); x=bad{k}; f=[prefix '_bad.json']; g=[prefix '_pub_bad.json'];
- p=reject(@()pub('json',fullfile(stage,g),x)); q=reject(@()emit(f,x));
+ p=reject(@()ch.frozen(g,x)); q=reject(@()emit(f,x));
  assert(strcmp(p,'FASTPUB:Plain')&&~isempty(q)&&~isfile(fullfile(stage,f))&&~isfile(fullfile(stage,g))&&~isfile(fullfile(stage,[f '.partial']))&&~isfile(fullfile(stage,[g '.partial'])));
  record(prefix,struct('frozen_error',p,'adapter_error',q,'destination_absent',true,'input_class',class(x),'input_shape',size(x)));
 end
@@ -53,17 +53,44 @@ x=repmat('x',1,2^21+1); q=reject(@()logwrite('Q0_L02.log',x)); assert(strcmp(q,'
 id=emit('Q0_F01_existing.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE')); first=MException('Q0:Primary','Primary synthetic fault');
 f=n0_fast_nlp_native_v1_r3_first(emit,'Q0_F01_existing.json',first,'SYNTHETIC_SCHEMA_FIXTURE');
 assert(strcmp(f.primary_id,'Q0:Primary')&&strcmp(f.secondary_id,'FASTPUB:Exists')&&~f.written&&isequaln(pub('hash',id.path),id)); record('Q0_F01',struct('first',f,'unchanged',id));
-faultch=n0_fast_nlp_native_v1_r3_channel(pub,stage); id=emit('Q0_F02_fatal.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE'));
+id=emit('Q0_F02_fatal.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE'));
 first=struct('reason','Q0:Primary','oracle',1,'T',[1 0 0 0 0],'A',[1 0 0 0 0],'R',zeros(1,5),'success',zeros(1,5),'failed',[1 0 0 0 0]);
-z=faultch.emit('Q0_F02_fatal.json',first); fault=faultch.fault(); assert(isempty(z)&&fault.present&&strcmp(fault.first.reason,'Q0:Primary')&&strcmp(fault.id,'FASTPUB:Exists')&&isequaln(pub('hash',id.path),id)); record('Q0_F02',struct('fault',fault,'unchanged',id,'secondary',pub('hash',fullfile(stage,'Q0_F02_fatal.json_publication_failure.json'))));
+z=ch.emit('Q0_F02_fatal.json',first); fault=ch.fault(); assert(isempty(z)&&fault.present&&strcmp(fault.first.reason,'Q0:Primary')&&strcmp(fault.id,'FASTPUB:Exists')&&isequaln(pub('hash',id.path),id)); record('Q0_F02',struct('fault',fault,'unchanged',id,'secondary',pub('hash',fullfile(stage,'Q0_F02_fatal.json_publication_failure.json'))));
 % Exercise the exact production three-way independent publication helper:
 % raw failure must not stop account/log, and first error is retained.
 sentinel=raw('Q0_F03_raw.mat',struct('classification','SYNTHETIC_SCHEMA_FIXTURE'));
 [values,errors,first]=ch.collect({@()raw('Q0_F03_raw.mat',struct('replacement_forbidden',true)),@()emit('Q0_F03_account.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE','not_solver_account',true)),@()logwrite('Q0_F03.log','SYNTHETIC_SCHEMA_FIXTURE')});
 assert(~isempty(first)&&strcmp(first.identifier,'R3:MATExists')&&strcmp(first.identifier,errors{1}.id)&&isempty(values{1})&&isempty(errors{2})&&isempty(errors{3})&&isequaln(pub('hash',sentinel.path),sentinel)&&isequaln(pub('hash',values{2}.path),values{2})&&isequaln(pub('hash',values{3}.path),values{3}));
 record('Q0_F03',struct('first_error',first.identifier,'raw_error',errors{1},'raw_unchanged',sentinel,'account',values{2},'log',values{3},'no_retry',true));
-assert(numel(ids)==32&&numel(unique(ids))==32);
-out=struct('schema','R3_Q0_SUITE_V1','classification','INFRASTRUCTURE_ONLY','decoder',decoder,'decoder_count',24,'other_ids',{ids},'other_links',{links},'other_count',32,'total_count',56,'actual_casadi_calls',0,'actual_graph_calls',0,'actual_optimizer_calls',0,'checks_recorded',true);
+% Seven focused additions (all original56 still unexecuted).
+% Full production typed registration, not a native registration claim.
+for k=1:2
+ id=sprintf('Q0_R%02d',k); spec=n0_fast_nlp_native_v1_r3_q0_verify('recipe',id,[]);
+ row=spec.payload; link=n0_fast_nlp_native_v1_r3_schema('publish',emit,[id '_registration.json'],row);
+ read=pub('readjson',link.path); got=n0_fast_nlp_native_v1_r3_schema('registration_readback',read);
+ assert(got==spec.expected); record(id,struct('registration',link,'actual',got,'expected',spec.expected));
+end
+% Full production account+diagnostic payloads linked to bit-exact MAT.
+% All use synthetic already-latched reason, never a native solver or callback.
+log=logwrite('Q0_projection.log',sprintf('SYNTHETIC_SCHEMA_FIXTURE\nError in NATIVE:FixtureTrial\n'));
+for k=1:5
+ id=sprintf('Q0_P%02d',k); spec=n0_fast_nlp_native_v1_r3_q0_verify('recipe',id,[]);
+ p=spec.payload; p.projection.gate=n0_fast_nlp_native_v1_r3_schema('projection',p.stats,p.projection);
+ % Reconcile via frozen production helper, using only a synthetic snapshot.
+ snap=p.ledger; L=struct('snapshot',@()snap,'fatal',true);
+ [ok,a]=n0_fast_nlp_native_v1_reconcile(L,p.stats); assert(~ok&&strcmp(a.ledger.reason,'NATIVE:FixtureTrial'));
+ aId=n0_fast_nlp_native_v1_r3_schema('publish',emit,[id '_account.json'],a);
+ av=pub('readjson',aId.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',av,p.stats,p.ledger));
+ rawId=raw([id '_return.mat'],p);
+ observed=n0_fast_nlp_native_v1_r3_schema('diagnostic',fileread(log.path),p.warning,p.warning_id,p.ledger,p.diagnostic_prefix); assert(isequaln(observed,spec.diagnostic));
+ d=struct('diagnostic',observed,'projection',p.projection.gate,'raw',rawId,'account',aId,'log',log);
+ dId=n0_fast_nlp_native_v1_r3_schema('publish',emit,[id '_diagnostics.json'],d);
+ actual=n0_fast_nlp_native_v1_r3_schema('projection_readback',pub,rawId,aId,log,dId);
+ assert(actual==spec.expected&&p.projection.gate.pass==spec.expected&&strcmp(p.ledger.reason,'NATIVE:FixtureTrial'));
+ record(id,struct('raw',rawId,'account',aId,'diagnostic',dId,'log',log,'expected',spec.expected,'actual',actual));
+end
+assert(numel(ids)==39&&numel(unique(ids))==39);
+out=struct('schema','R3_Q0_SUITE_V1','classification','INFRASTRUCTURE_ONLY','decoder',decoder,'decoder_count',24,'other_ids',{ids},'other_links',{links},'other_count',39,'total_count',63,'actual_casadi_calls',0,'actual_graph_calls',0,'actual_optimizer_calls',0,'checks_recorded',true);
 out.receipt=emit('Q0_SUITE.json',out);
 n0_fast_nlp_native_v1_r3_q0_verify(pub,out.receipt,source);
  function record(id,row)

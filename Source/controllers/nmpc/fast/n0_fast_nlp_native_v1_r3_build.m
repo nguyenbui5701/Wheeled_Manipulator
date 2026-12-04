@@ -51,9 +51,9 @@ for k=1:5
  end
  % Keep individual durable registration receipts; the build summary links
  % them instead of duplicating five nested raw typed rows into one JSON.
- id=emit(sprintf('%s_registration_%d.json',prefix,k),row);
+ id=n0_fast_nlp_native_v1_r3_schema('publish',emit,sprintf('%s_registration_%d.json',prefix,k),row);
  zrow=n0_fast_pub('readjson',id.path);
- assert(zrow.pass&&isequaln(n0_fast_pub('hash',id.path),id));
+ assert(zrow.pass&&n0_fast_nlp_native_v1_r3_schema('registration_readback',zrow)&&isequaln(n0_fast_pub('hash',id.path),id));
  proof{k}=id;
 end
 assert(sum(ledger.T)==0&&~ledger.fatal);

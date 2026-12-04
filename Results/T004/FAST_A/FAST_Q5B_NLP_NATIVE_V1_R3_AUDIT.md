@@ -1,66 +1,44 @@
-# R3 infrastructure audit — source-only
-Section63, Rules v1.5. Parent 27bcc301306c739b820d8e043ab08e3ad59980da; main 8912c246c66e10bc2646cd5fd24f3d10abf58d31. Original R2 ZIP 1620334 bytes SHA256 3a3b7ab955dd735471bba3b4b53983ecf5f732046d99b21966b8494778a104ad; 172 entries/167 regular; CRC valid; 11/11 pre/post pairs byte identical; 15 pinned receipts match; nested stage72/outer4 raw and verify exact. R2 NATIVE_STOP_PARTIAL, actual decoder receipt absent, zero native construction/invocation/scientific calls. Historical parser31 recorded; inherited 20+8+9. No actual decoder PASS.
-
-## Finding matrix
-|Classification|Exact old evidence/source|Correction and exact R3 source|Regression|Residual risk|
-|---|---|---|---|---|
-|CONFIRMED P1-R2-01|r2_qualify.m L33,42,44: D22 char rank3 -> uint16 still rank3; n0_fast_pub.m L44 ndims<=2; actual FASTPUB:Plain stack|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_typed.m:L1; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_decoder.m:L6: typed class/rank/shape/count/values; original decoder input unchanged, independent case receipts + index|D01-D24 including D22|MATLAB JSON dimension/readback not verified until Q0|
-|CONFIRMED SOURCE P1-R2-02|r2_build.m L24-38 raw unsupported char/string/cell may itself violate publisher before rejection|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:L3 typed supported envelope, bounded metadata otherwise, raw/normalized independent, preserve original rejection|I01-I05,J01-J07|Unknown objects/shape fail closed|
-|CONFIRMED SOURCE P1-R2-02|r2_qualify.m L77-79 qualified receipt before warning gate|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m:L51 publish only after all mandatory fixture checks|native fixture 0/1 once, synthetic schema only in Q0|Unknown warning/lastwarn HOLD; SA disposition required|
-|LATENT P1-R2-02|v1_invoke.m L31-45 raw MAT before account/log; failure masks first; v1_ledger fatal latch precedes emit|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L54; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m:L30; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_first.m:L1: independent once, retain first, separate secondary failures/metadata|F01-F03 and native controlled failure|Storage failure may prevent every persistent receipt|
-|LATENT RESOURCE|r2_offline_run.m boundedRaw temp and final coexistence not reserved explicitly|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m:L12 whos bound/2x reservation, typed readback; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m:L72 +1MiB temp and 2x128KiB proof reserve|M01-M02,J07,L01-L02, archive|Serializer overhead, host memory/ZIP compression not hard proven|
-|HOST_ONLY REGISTRATION|R2 stopped before build; no actual get_function/name/arity/is_equal result|Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m:L24: exact five CallbackInternal/name/arity/sparsity and raw typed metadata; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m:L117 read-only identities|I/S synthetic; future native 0/1|Actual generated Windows wrappers and return types unverified|
-|HOST_ONLY PROJECTION/STATS|v1_invoke.m projected outputs, stats(1); CasADi MX stats forwarding|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L11; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L97 exact 8/6 symbolic cells and five finite return fields, omit lam_p; stats(1)==forwarded, exact 15 fields; ledger T=A+R and A=success+failed|S03-S11; native 0/1|Actual scalar/cell bindings, memory slot, exception status|
-|HOST_ONLY WARNINGS/OWNERSHIP|ipopt_nlp.cpp L88-214 callbacks catch and return failure; frozen ledger latch|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L112 no suppression or clearing, unknown warning HOLD, first fatal independent of secondary writes; qualify/worker original cleanup gates|F02; native controlled failure|Actual warning text/translation/ownership cleanup not proven|
-|HOST_ONLY SCIENCE|n0_verify_solution strict c<=0 and positive flag, KKT/exact Hessian; zero R2 scientific calls|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m:L48 original numeric worker, guard/cache and verification unchanged|S07-S11 schema only; future A/B max1 B|No synthetic solver acceptance; no convergence claim|
-|LATENT PUBLICATION|r2 entry terminal alone not acceptance, nested ZIP/cleanup and external return required|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m:L88; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:L37 exact archive/return/launcher/PID/marker/head/manifest and linked receipts; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m:L117 13 pre/post pairs|Q0 full ZIP/session/source/history; native inherits no replay|Host filesystem/ZIP/cleanup behavior may STOP|
-
-## Pinned upstream and wrapper audit
-CasADi 3.7.2 Windows64 MATLAB2018b archive release metadata 50817115 bytes SHA256 62c14a93949d907e4354c2a30741cfe03a64935b9fd88b2f14ef18edafefb28a. Download inaccessible in source environment; generated Windows wrapper content/actual return types not independently verified. Q0 rehashes ten pinned host files and extracts bounded signature lines read-only without invoking API/MEX: Function.m, Sparsity.m, Callback.m, DM.m, MX.m, nlpsol.m, CasadiMeta.m, has_nlpsol.m, SharedObject.m, casadiMEX.mexw64. Missing/ambiguous identity STOP; signature metadata not compatibility PASS.
-- casadi.i (7be64320ce0266738fe8d26bcdda8126875db8f8) L166-173 mexPrintf, L964 bool, L1023 integer, L1069 double, L1330-1347 numeric/string vectors, L1367 generic cell, L1594 scalar string, L1717 dict: reject malformed class/shape rather than coerce.
-- oracle_function.cpp L303-411 timing/L531-547 get_function; ipopt_nlp.cpp L88-214 callback null-output variants/exception catches. Original cache/ledger/guards and no-post-latch work retained.
-- ipopt_interface.cpp L729-741 stats; mx_function.cpp L1506-1513 never_inline/L1833-1847 stats forwarding; function_internal.cpp L2968-2990 fields; timing.cpp L35-55. Actual memory slot and 15 stats fields need native qualification; no infer or zero-fill unknown fields.
-- Unknown actual warning or unexpected controlled failure behavior remains HOLD; no policy weakening.
-
-## Producer-consumer crosswalk
-|Producer|Contract|Consumer/admission|Bounds/failure|
+# Section 64 — consolidated focused correction (source only)
+Exact reviewed parent 6224c2873bf12e767a100e30796ea814fa6ab3f6; SA source main 9b1b7ff8b5b8c3180d93034ec92c4707a00bc259; [SA review](https://github.com/nguyenbui5701/Wheeled_Manipulator/pull/12#pullrequestreview-6187624914), [disposition](https://github.com/nguyenbui5701/Wheeled_Manipulator/pull/12#issuecomment-7409264533). Original 173 historical blobs and reviewed HEAD ancestry retained. Both authorizations PROPOSED_HELD. No actual MATLAB/API/MEX/model/graph/optimizer. Original56 proposed fixtures unexecuted, now63 (24+39). No historical20+8+9 replay.
+ 
+## Focused findings and corrected exact source crosswalk
+|Finding|Reviewed evidence / classification|Corrected producer/consumer and validation|Focused checks / residual uncertainty|
 |---|---|---|---|
-|decoder cases/raw inventory|typed class/rank/shape/count, column-major char uint16, numeric bit bytes, recursive bounded cell/string|original decoder input; unpack and compare exact recipe/class/shape/value; independently hash every case|64KiB each; unsupported diagnostic explicitly incomplete, never positive|
-|normalized inventory|plain valid flag, names and reasons|raw readback, build strict five named callbacks, Q0 I readback|64KiB; preserve primary if evidence write fails|
-|registration/projection|plain scalar fields, typed raw diagnostics and exact link|named CallbackInternal/type/arity/sparsity; 8/6 MX inputs/outputs; five projected numeric fields|64KiB; mismatch STOP before solve|
-|intent/fatal/ledger/account|finite real counts/times; lower g -inf represented by explicit label in JSON; no fabricated status|frozen reconcile, schema stats/ledger, qualification and postB|64KiB; latch before I/O, independent publication|
-|typed MAT return/candidate/KKT|exact class/shape/value, rejected diagnostic nonfinite allowed only in MAT; accepted returns finite|load payload and compare; schema/strict verifier|1MiB, reserve temp coexistence 1MiB; no overwrite|
-|native transcript|UTF-8 exact log, overflow byte length/hash only|strict warning classification + qualification|2MiB, overflow HOLD|
-|Q0 synthetic S/M/F|explicit SYNTHETIC_SCHEMA_FIXTURE; typed input MAT, deterministic faults|Q0 verify exact 56 IDs/receipts; no solver claim|same production I/O caps; no API calls|
-|source/history/dependency/session/markers/parser|plain identity structs, byte count/CRC/SHA, exact canonical paths|pre/post source/history, R1 restore, pinned old markers, Q0 gate|source1MiB/dependency2MiB/history128KiB/session2MiB|
-|terminal/disposition/return/launcher|plain status, first/secondary error, actual counts, linked identities|nested ZIP and session/source postproof; separate external Q0 and launcher return; native verifyAdmission|terminal256KiB, raw64MiB, worker44MiB, archive512MiB; fail closed|
-|frozen publisher JSON/bytes/archive|plain finite real numeric <=2D, safe integer, no sparse/complex/missing/objects; uint8 bytes, immutable new target/.partial|readjson value semantics only, typed envelope exact reconstruction; archive manifest CRC/SHA/extracted identities|publisher unchanged; preserve partial; no retry|
-|historical receipts|exact bytes/identity, negative terminal status retained|15 R2 pins + prior historical pre/post proof; old marker list|read-only no replay|
+|P1-R3-01|CONFIRMED_STATIC r3_invoke reviewed L94–109, r3_qualify L44–51: controlled first fatal masks failed/mismatched forwarded stats|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:109; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:110; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:97: independent read flags, exact class/shape/bit comparison, raw native+forwarded structs and distinct secondary errors; gate independent of fatal. Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:35: raw MAT+account+log+diagnostic receipt hashes and independent gate readback.|P01 equal, P02 mismatch, P03 forwarded throw, P04 native throw, P05 missing forwarded field. Synthetic, no actual native invocation. Host-only stats representations/size/exception behavior remain unproved.|
+|P1-R3-01 final|Reviewed positive/fault fixture and scientific B acceptance lacked independent projection proof|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m:36; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m:48; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m:655 gates for fixture0/1 and B, recheck raw typed flags and linked evidence at final admission. Capture schema/typed handles before restoration to avoid path dependency. Original numerical postB through KKT unchanged.|No extra native probe; two unexecuted qualification invocations and max1 scientific B only.|
+|P1-R3-02|STATIC_COVERAGE_GAP: reviewed q0_suite L31–46, q0_verify L23–28 minimal structs and claimed bit roundtrip|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m:65, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m:77; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:23, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:72, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:110, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:140. R01/R02 use full typed named-registration schema incl nested raw arity/sparsity; P01–05 use frozen reconcile with synthetic snapshot, same account writer/readback, actual diagnostic classifier/reader and production projection gate. Every expected fixture input derived from frozen recipe, no acceptance based on pass alone.|63 actual checks NOT_RUN. Original S/M typed payload reconstructed; numeric bits incl signed zero, D22 class/rank/value, exact frozen decoder receipt fields, overflow digest and first-error sentinel/secondary paths. Actual MATLAB serialization still HOST_ONLY.|
+|P1-R3-03|STATIC_ADMISSION_GAP: reviewed q0_gate L53–85, recheck L87; wrapper summary alone not sufficient|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:37, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m:120, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:163: 14 exact paths/arities + source identity, 10 pinned wrappers, per-selector bounded signatures and disposition, MEX identity only. Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:44, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:213, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:231: seven primary pins, exact launcher50, initial/preflight/intent/return, Q0 session/source/history, exact stage/outer/bundle ZIP members+raw/extracted identities+sidecars, full bounded inventory digest pre/post. Explicit SA disposition if unresolved selectors. No fixture predicate replay.|Source signatures do not prove SWIG/native types; missing/inherited selectors require SA adjudication. Actual readback and host identity NOT_RUN.|
+|P1-R3-03 bounds|Reviewed room 44MiB applied to Q0; separate channels undercounted attempts|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m:38, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m:32, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m:54, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m:75, Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:189. Shared journal for all Q0 writes, including direct frozen negatives; reserve 256KiB for frozen archive manifest, reject temporary/partial outputs, Q0 24MiB before writes, no cap change to native44/raw64/archive512. Exact127 JSON attempts,10 MAT,4 log,18 rejected,1 overflow,124 retained before manifest/125 after; journal records individual attempted paths and error, verifies retained and raw bytes. External returns reserve3MiB.|Static count derivation only. MAT/ZIP actual size and host memory not guaranteed; fail closed.|
+ 
+## Corrections to evidence semantics
+- No native projection PASS from first-latched callback failure alone. Independently require both successful statistics reads, valid 15-field schemas, reported and recomputed exact equality, no native/forwarded/equality error, full matching account. First fatal reason untouched even when secondary statistics error exists; independent comparator errors are recorded separately and gate fails closed. The native inherited Q0 receipt also carries total63, suite/parser/wrapper/launcher links and compact inventory identity. Native B postB/KKT remains unchanged, additional gate is before it.
+- No Q0 synthetic registration/account/log is an actual native solver result. Full raw/receipt and independent expected bits/shape/value checks; expected decoder receipt fields frozen for all24 cases from source analogue, decoder recipes unchanged; no decoder/qualification predicate replay during native Q0 inheritance.
+- Parser and wrappers are separately pinned and checked. Unresolved local signature/overlarge signature is explicit, not PASS; binary MEX identity only and no load. For unresolved selectors require additional SA adjudication line with wrapper summary SHA; seven original Q0 acceptance pins remain mandatory.
+- Admission retains compact complete inventory identity digest rather than a large list in native pre/post proof. Full inventory is rehashed, includes launcher return and session, initial/preflight/intent, all nested raw/extracted/ZIP/sidecar files and consumed Q0 marker. Source pre/post and launcher50 compared to exact checkout; Q0 release main must be ancestor of native release main. No extra computation probes.
+- Resource choices: add7 cases (2 registration,5 projection) only; Q0 expected writer attempts derived statically 127+10+4=141, 18 rejects, 1 separate overflow JSON, 124 retained + archive manifest =125. Journal and exact counts validated fail closed. No numerical budget changes. Original native reserve54.5MiB, worker44MiB, raw64MiB, archive512MiB unchanged. Increased Q0 attempt caps only (140 JSON/10 MAT/4 log) and retained bounds; stage24MiB unchanged. 
+- Host-only residuals: actual MATLAB parser/JSON/MAT/ZIP/session behavior, generated Windows wrapper contents and native return types, forwarded stats memory/field representation, native warning/exception/ownership, storage failures and scientific convergence remain unproved. No claim of actual PASS or hard peak-RAM bound.
 
-## Exact producer/consumer callsite index
-Generated from the exact additive source; includes historical reads and failure branches. This is static source inspection, not actual execution coverage.
+## Corrected exact producer-consumer callsite index
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_typed.m
 
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_decoder.m
-- L11: `rows{k}=emit(sprintf('decoder_%02d.json',k),row);`
-- L14: `id=emit('fixture_decoder_regression.json',struct('source',source,'matrix',double(M),'ids',{ids},'results',{rows},'count',24,'schema','R3_DECODER_V1'));`
-- L18: `assert(isequaln(pub('hash',id.path),id)); d=pub('readjson',id.path);`
-- L23: `link=rows{k}; assert(strcmpi(link.path,fullfile(fileparts(id.path),sprintf('decoder_%02d.json',k)))&&isequaln(pub('hash',link.path),link));`
-- L24: `row=pub('readjson',link.path); x=n0_fast_nlp_native_v1_r3_typed('unpack',row.input);`
+- L12: `rows{k}=emit(sprintf('decoder_%02d.json',k),row);`
+- L15: `id=emit('fixture_decoder_regression.json',struct('source',source,'matrix',double(M),'ids',{ids},'results',{rows},'count',24,'schema','R3_DECODER_V1'));`
+- L19: `assert(isequaln(pub('hash',id.path),id)); d=pub('readjson',id.path);`
+- L24: `link=rows{k}; assert(strcmpi(link.path,fullfile(fileparts(id.path),sprintf('decoder_%02d.json',k)))&&isequaln(pub('hash',link.path),link));`
+- L25: `row=pub('readjson',link.path); x=n0_fast_nlp_native_v1_r3_typed('unpack',row.input);`
+- L94: `v=jsondecode(rows{k});`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m
-- L10: `b=unicode2native([jsonencode(obj,'PrettyPrint',true) newline],'UTF-8'); assert(numel(b)<=cap,'R3:JSONBound','Receipt exceeds cap');`
-- L11: `id=pub('json',dst,obj); assert(id.bytes<=cap&&isequaln(pub('hash',dst),id));`
-- L18: `save(tmp,'payload','-v7'); a=pub('hash',tmp); assert(a.bytes<=cap,'R3:MATBound','MAT exceeds cap');`
-- L19: `v=load(tmp,'payload'); assert(isequaln(v.payload,payload),'R3:MATReadback','MAT mismatch');`
-- L20: `fid=fopen(tmp,'rb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); [bytes,k]=fread(fid,a.bytes,'*uint8'); [~,er]=ferror(fid); assert(k==a.bytes&&er==0); clear own`
-- L21: `id=pub('bytes',dst,bytes); assert(id.bytes==a.bytes&&id.crc32==a.crc32&&strcmp(id.sha256,a.sha256)); v=load(dst,'payload'); assert(isequaln(v.payload,payload)); delete(tmp);`
-- L29: `room(stage,cap); id=pub('bytes',dst,b); assert(id.bytes==numel(b)&&isequaln(pub('hash',dst),id));`
-
-### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_first.m
-- L6: `out.receipt=emit(name,row); out.written=true;`
+- L12: `b=unicode2native([jsonencode(obj,'PrettyPrint',true) newline],'UTF-8'); assert(numel(b)<=cap,'R3:JSONBound','Receipt exceeds cap');`
+- L13: `id=pub('json',dst,obj); assert(id.bytes<=cap&&isequaln(pub('hash',dst),id));`
+- L20: `save(tmp,'payload','-v7'); a=pub('hash',tmp); assert(a.bytes<=cap,'R3:MATBound','MAT exceeds cap');`
+- L21: `v=load(tmp,'payload'); assert(isequaln(v.payload,payload),'R3:MATReadback','MAT mismatch');`
+- L22: `fid=fopen(tmp,'rb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); [bytes,k]=fread(fid,a.bytes,'*uint8'); [~,er]=ferror(fid); assert(k==a.bytes&&er==0); clear own`
+- L23: `id=pub('bytes',dst,bytes); assert(id.bytes==a.bytes&&id.crc32==a.crc32&&strcmp(id.sha256,a.sha256)); v=load(dst,'payload'); assert(isequaln(v.payload,payload)); delete(tmp);`
+- L31: `room(stage,cap); id=pub('bytes',dst,b); assert(id.bytes==numel(b)&&isequaln(pub('hash',dst),id));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m
 - L9: `assert(d.complete); ri=emit([prefix '_inventory_raw.json'],raw);`
@@ -68,14 +46,28 @@ Generated from the exact additive source; includes historical reads and failure 
 - L11: `nv=n0_fast_pub('readjson',ni.path); assert(isequaln(n0_fast_pub('hash',ni.path),ni)&&nv.valid);`
 - L16: `try, ri=emit([prefix '_inventory_raw.json'],raw); checkRaw(ri,actual,d.complete); catch W, n0_fast_nlp_native_v1_r3_first(emit,[prefix '_inventory_raw_failure.json'],primary,W.identifier); end`
 - L17: `try, emit([prefix '_inventory_normalized.json'],v); catch W, n0_fast_nlp_native_v1_r3_first(emit,[prefix '_inventory_normalized_failure.json'],primary,W.identifier); end`
-- L51: `assert(isequaln(n0_fast_pub('hash',id.path),id)); r=n0_fast_pub('readjson',id.path);`
+- L25: `out=emit(name,value);`
+- L26: `assert(isequaln(n0_fast_pub('hash',out.path),out)&&isequaln(n0_fast_pub('readjson',out.path),jsondecode(jsonencode(value))),'R3:PayloadReadback','Full payload readback mismatch');`
+- L28: `out=projectionGate(varargin{1},varargin{2},@n0_fast_nlp_native_v1_r3_typed);`
+- L30: `out=accountReadback(varargin{1},varargin{2},varargin{3});`
+- L34: `row=varargin{1}; if numel(varargin)==2, typed=varargin{2}; else, typed=@n0_fast_nlp_native_v1_r3_typed; end; out=registrationReadback(row,typed);`
+- L37: `for z={raw,account,log,id}, v=z{1}; assert(isequaln(pub('hash',v.path),v)); end`
+- L39: `v=load(raw.path,'payload'); p=v.payload; gate=projectionGate(p.stats,p.projection,typed);`
+- L40: `d=pub('readjson',id.path); a=pub('readjson',account.path);`
+- L41: `assert(isequaln(gate,p.projection.gate)&&isequaln(d.projection,jsondecode(jsonencode(gate)))&&isequaln(d.raw,raw)&&isequaln(d.account,account)&&isequaln(d.log,log),'R3:StatsProjectionEvidence','Projection raw/receipt mismatch');`
+- L42: `assert(accountReadback(a,p.stats,p.ledger),'R3:AccountReadback','Raw statistics/account/ledger mismatch');`
+- L44: `assert(isequaln(d.diagnostic,jsondecode(jsonencode(dExpected))),'R3:DiagnosticReadback','Diagnostic payload/log mismatch');`
+- L64: `assert(isequaln(n0_fast_pub('hash',id.path),id)); r=n0_fast_pub('readjson',id.path);`
+- L72: `function ok=registrationReadback(r,typed)`
+- L97: `function out=projectionGate(stats,p,typed)`
+- L110: `function out=accountReadback(a,stats,v)`
+- L124: `out=isequal(a.fields_present,present)&&isequal(a.native_calls(:),calls(:))&&isequal(a.native_wall_s(:),wall(:))&&isequal(a.native_cpu_s(:),cpu(:))&&a.stats_known==known&&a.counts_match==(known&&isequal(calls(:),v.T(:)))&&a.eligible==(known&&isempty(extra)&&v.eligible&&isequal(calls(:),v.T(:)))&&isequal(sort(cellstr(string(a.unexpected_paths(:)))),sort(cellstr(string(extra(:)))))&&isequaln(a.ledger,jsondecode(jsonenco`
 
 ### Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m
 - L28: `phase='named_registration'; requested=names{k}; emit(sprintf('%s_registration_intent_%d.json',prefix,k),struct('requested',requested,'attempt',1)); f=solver.get_function(names{k}); cb=owners{k};`
 - L49: `try, emit(sprintf('%s_registration_%d.json',prefix,k),row); catch W, n0_fast_nlp_native_v1_r3_first(emit,sprintf('%s_registration_%d_failure.json',prefix,k),primary,W.identifier); end`
-- L54: `id=emit(sprintf('%s_registration_%d.json',prefix,k),row);`
 - L55: `zrow=n0_fast_pub('readjson',id.path);`
-- L56: `assert(zrow.pass&&isequaln(n0_fast_pub('hash',id.path),id));`
+- L56: `assert(zrow.pass&&n0_fast_nlp_native_v1_r3_schema('registration_readback',zrow)&&isequaln(n0_fast_pub('hash',id.path),id));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m
 - L23: `try, emit([prefix '_projection_names.json'],row); catch W, n0_fast_nlp_native_v1_r3_first(emit,[prefix '_projection_names_failure.json'],primary,W.identifier); end`
@@ -85,39 +77,30 @@ Generated from the exact additive source; includes historical reads and failure 
 - L38: `emit([prefix '_projection.json'],struct('input_names',{inNames},'output_names',{outNames(1:5)},'omitted_output','lam_p','native_memory_index',1,'construction_s',projection_s,'regularity_check',true,'numeric_calls',0));`
 - L39: `emit([prefix '_intent.json'],struct('attempt',1,'z',z,'p',p,'lbx',lb,'ubx',ub,'lbg','NEGATIVE_INFINITY','ubg',ubg,'lam_x0',zeros(size(z)),'lam_g0',zeros(size(ubg))));`
 - L54: `[values,errors,first]=channel.collect({@()raw([prefix '_return.mat'],result),@()publishAccount(ledger,stats,emit,prefix),@()logwrite([prefix '_native.log'],transcript)});`
-- L62: `try, ss=statsSummary(stats); catch ME, metadata_error_id=ME.identifier; end`
-- L63: `try, tm=transcriptMeta(transcript); catch ME, metadata_error_id=[metadata_error_id ' ' ME.identifier]; end`
-- L74: `try, result.diagnostic_classification=diagnostics(transcript,w,wi,ledger,prefix); emit([prefix '_diagnostics.json'],result.diagnostic_classification); catch E`
-- L86: `result.final_ledger=emit([prefix '_ledger_final.json'],ledger.snapshot());`
-- L125: `a=struct('ok',ok,'account',account,'receipt',emit([prefix '_account.json'],account));`
-- L127: `function v=statsSummary(s)`
-- L140: `function v=transcriptMeta(s)`
-
-### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m
-- L22: `a=pub('hash',fullfile(d,strrep(p{k,1},'/','\'))); assert(a.bytes==p{k,2}&&strcmp(a.sha256,p{k,3})); ids{k}=a;`
-- L24: `t=pub('readjson',ids{2}.path); launch=pub('readjson',ids{1}.path);`
-- L29: `err=pub('readjson',ids{3}.path); assert(strcmp(err.id,'FASTPUB:Plain')&&contains(err.message,'Unsupported numeric'));`
-- L30: `sg=pub('readjson',ids{9}.path); ig=pub('readjson',ids{10}.path); pc=pub('readjson',ids{11}.path);`
-- L32: `marker=t.marker; assert(strcmpi(marker.path,fullfile(root,'FAST_A','CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R2_27bcc301306c739b820d8e043ab08e3ad59980da.marker'))&&isequaln(marker,pub('readjson',ids{6}.path)));`
-- L38: `assert(isequaln(pub('hash',pre{k}.path),pre{k})&&isequaln(pub('hash',post{k}.path),post{k}));`
-- L42: `marks=pub('readjson',ids{8}.path); if isstruct(marks), marks=num2cell(marks); end; marks=marks(:); assert(numel(marks)==13);`
-- L45: `a=marks{k}; assert(strcmpi(fileparts(a.path),folder)&&isequaln(pub('hash',a.path),a)&&a.bytes==0&&a.crc32==0&&strcmp(a.sha256,'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'));`
-- L51: `a=pub('hash',[d '.zip']); assert(a.bytes==transport.bytes&&strcmp(a.sha256,transport.sha256)); transport.host_identity=a;`
+- L87: `result.final_ledger=emit([prefix '_ledger_final.json'],ledger.snapshot());`
+- L129: `v=n0_fast_pub('readjson',id.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',v,stats,account.ledger));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m
-- L8: `function id=emit(name,obj)`
-- L27: `function id=raw(name,obj), matAttempts=matAttempts+1; assert(matAttempts<=11,'R3:MATCount','Typed MAT attempt cap'); id=n0_fast_nlp_native_v1_r3_io('mat',pub,stage,name,obj); end`
-- L28: `function id=logwrite(name,obj), logAttempts=logAttempts+1; assert(logAttempts<=3,'R3:LogCount','Log attempt cap'); id=n0_fast_nlp_native_v1_r3_io('log',pub,stage,name,obj); end`
+- L11: `function id=emit(name,obj)`
+- L13: `id=track('json',name,obj,2^16);`
+- L20: `track('json',[name '_publication_failure.json'],fault,2^16);`
+- L28: `function id=raw(name,obj), id=track('mat',name,obj,2^20); end`
+- L29: `function id=logwrite(name,obj), id=track('log',name,obj,2^21); end`
+- L30: `function id=sized(name,obj,cap), assert(q0); id=track('json',name,obj,cap); end`
+- L31: `function id=frozen(name,obj), assert(q0); id=track('frozen',name,obj,2^16); end`
+- L32: `function id=track(kind,name,obj,cap)`
+- L42: `id=pub('json',fullfile(stage,name),obj);`
+- L54: `function v=summary()`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m
 - L8: `proof.direct=true; proof.direct_receipt=emit('fixture_direct_inherited.json',struct('source',history.direct,'count',20,'pass',true,'actual_replayed',0,'original_head',history.head));`
 - L11: `proof.inherited=emit('fixture_r1_inherited.json',struct('inventory',history.inventory,'session',history.session,'inventory_count',8,'session_count',9,'actual_replayed',0,'pass',true));`
-- L15: `proof.q0=emit('fixture_q0_inherited.json',struct('source',history.q0.result,'archive',history.q0.archive,'marker',history.q0.marker,'decoder',history.q0.decoder,'count',24,'actual_replayed',0,'pass',true));`
+- L15: `proof.q0=emit('fixture_q0_inherited.json',struct('source',history.q0.result,'archive',history.q0.archive,'marker',history.q0.marker,'decoder',history.q0.decoder,'count',24,'total_count',63,'suite',history.q0.suite,'parser',history.q0.parser,'wrapper_audit',history.q0.wrapper_audit,'launcher_return',history.q0.launcher_return,'identity_inventory',history.q0.identity_inventory,'actual_replayed',0,'pass',true));`
 - L24: `emit([prefix '_build_intent.json'],struct('attempt',1,'controlled_failure',logical(fail)));`
 - L27: `emit([prefix '_build_done.json'],struct('registration',{registration},'options',options,'build_s',toc(bt)));`
 - L35: `emit([prefix '_ownership_cleared.json'],struct('solver_cleared_before_owners',true,'unload_verified',false));`
-- L51: `emit([prefix '_qualified.json'],struct('pass',true,'guard_work',count,'ledger',L.snapshot(),'return_raw',r.raw,'account',r.account_receipt,'log',r.transcript));`
-- L60: `proof.receipt=emit('qualification_done.json',proof);`
+- L52: `emit([prefix '_qualified.json'],struct('pass',true,'guard_work',count,'ledger',L.snapshot(),'return_raw',r.raw,'account',r.account_receipt,'log',r.transcript,'diagnostic',r.diagnostic_receipt));`
+- L61: `proof.receipt=emit('qualification_done.json',proof);`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m
 - L7: `emit('graph_build_intent.json',struct('attempt',1));`
@@ -131,24 +114,24 @@ Generated from the exact additive source; includes historical reads and failure 
 - L39: `emit('solver_B_build_intent.json',struct('attempt',1)); t=tic;`
 - L42: `emit('solver_B_build_done.json',struct('registration',{registration},'options',options,'hessian_build_s',hbuild,'solver_build_s',toc(t)));`
 - L46: `emit('solver_B_ownership_cleared.json',struct('solver_cleared_before_owners',true,'unload_verified',false));`
-- L58: `out.solver_exception=raw('solver_B_exception.mat',struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','hyperlinks','off'),'stack',E.stack));`
-- L62: `try, emit('case_B_partial_ledger.json',L.snapshot()); catch W, n0_fast_nlp_native_v1_r3_first(emit,'case_B_partial_publication_failure.json',E,struct('secondary',W.identifier,'ledger',L.snapshot())); end`
-- L65: `v=L.snapshot(); out.final_ledger=emit('case_B_final_ledger.json',v);`
-- L67: `out.case_B_done=emit('case_B_done.json',struct('pass',out.solver_accepted,'status',out.status,'ledger',out.final_ledger));`
-- L74: `L.latch('CACHE_ACCOUNTING_MISMATCH',0); emit('solver_B_cache_hold.json',delta); return`
-- L82: `emit('diagnostic_B_graph_intent.json',struct('attempt',1)); tt=tic;`
-- L84: `gid=raw('diagnostic_B_graph.mat',qf); emit('diagnostic_B_graph_done.json',struct('raw',gid,'elapsed_s',toc(tt)));`
-- L85: `L.checkLive(); emit('diagnostic_B_hessian_intent.json',struct('attempt',1)); tt=tic;`
-- L87: `[d,details]=kkt(v,qf,HH); hid=raw('diagnostic_B_kkt.mat',details);`
-- L88: `emit('diagnostic_B_hessian_done.json',struct('raw',hid,'elapsed_s',toc(tt),'diagnostic',d));`
-- L91: `L.checkLive(); emit('verifier_B_intent.json',struct('attempt',1,'adapter_flag',1,'native_status',ss.return_status)); tt=tic;`
-- L93: `vid=raw('verifier_B_result.mat',struct('verification',ver,'prediction',pa));`
-- L94: `emit('verifier_B_done.json',struct('raw',vid,'accepted',ver.accepted,'status',ver.status,'elapsed_s',toc(tt)));`
+- L60: `out.solver_exception=raw('solver_B_exception.mat',struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','hyperlinks','off'),'stack',E.stack));`
+- L64: `try, emit('case_B_partial_ledger.json',L.snapshot()); catch W, n0_fast_nlp_native_v1_r3_first(emit,'case_B_partial_publication_failure.json',E,struct('secondary',W.identifier,'ledger',L.snapshot())); end`
+- L67: `v=L.snapshot(); out.final_ledger=emit('case_B_final_ledger.json',v);`
+- L69: `out.case_B_done=emit('case_B_done.json',struct('pass',out.solver_accepted,'status',out.status,'ledger',out.final_ledger));`
+- L76: `L.latch('CACHE_ACCOUNTING_MISMATCH',0); emit('solver_B_cache_hold.json',delta); return`
+- L84: `emit('diagnostic_B_graph_intent.json',struct('attempt',1)); tt=tic;`
+- L86: `gid=raw('diagnostic_B_graph.mat',qf); emit('diagnostic_B_graph_done.json',struct('raw',gid,'elapsed_s',toc(tt)));`
+- L87: `L.checkLive(); emit('diagnostic_B_hessian_intent.json',struct('attempt',1)); tt=tic;`
+- L89: `[d,details]=kkt(v,qf,HH); hid=raw('diagnostic_B_kkt.mat',details);`
+- L90: `emit('diagnostic_B_hessian_done.json',struct('raw',hid,'elapsed_s',toc(tt),'diagnostic',d));`
+- L93: `L.checkLive(); emit('verifier_B_intent.json',struct('attempt',1,'adapter_flag',1,'native_status',ss.return_status)); tt=tic;`
+- L95: `vid=raw('verifier_B_result.mat',struct('verification',ver,'prediction',pa));`
+- L96: `emit('verifier_B_done.json',struct('raw',vid,'accepted',ver.accepted,'status',ver.status,'elapsed_s',toc(tt)));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m
 - L16: `v=pub('readjson',rp); normv=pub('readjson',np); assert(normv.valid==(k==1));`
 - L18: `record(prefix,struct('expected_error',want,'actual_error',got,'raw',pub('hash',rp),'normalized',pub('hash',np)));`
-- L25: `p=reject(@()pub('json',fullfile(stage,g),x)); q=reject(@()emit(f,x));`
+- L25: `p=reject(@()ch.frozen(g,x)); q=reject(@()emit(f,x));`
 - L29: `prefix='Q0_J07'; x=repmat('x',1,65536); q=reject(@()emit([prefix '_overflow.json'],x)); assert(strcmp(q,'R3:JSONBound')&&~isfile(fullfile(stage,[prefix '_overflow.json']))); record(prefix,struct('error',q,'input_count',numel(x),'destination_absent',true));`
 - L42: `sid=raw('Q0_schema_inputs.mat',struct('classification','SYNTHETIC_SCHEMA_FIXTURE','actions',{actions},'inputs',{vals},'expected',want));`
 - L48: `id=raw('Q0_M01_typed.mat',v); w=load(id.path,'payload'); assert(isequaln(w.payload,v)&&isequal(typecast(w.payload.numeric,'uint64'),typecast(v.numeric,'uint64'))); record('Q0_M01',struct('typed',id,'bit_roundtrip',true));`
@@ -157,87 +140,133 @@ Generated from the exact additive source; includes historical reads and failure 
 - L51: `x=repmat('x',1,2^21+1); q=reject(@()logwrite('Q0_L02.log',x)); assert(strcmp(q,'NATIVE:TranscriptBound')&&~isfile(fullfile(stage,'Q0_L02.log'))); ov=pub('readjson',fullfile(stage,'Q0_L02.log_overflow.json')); assert(ov.bytes==2^21+1&&~ov.full_transcript_published); record('Q0_L02',struct('error',q,'overflow',pub('hash',fullfile(stage,'Q0_L02.log_overflow.json'))));`
 - L53: `id=emit('Q0_F01_existing.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE')); first=MException('Q0:Primary','Primary synthetic fault');`
 - L55: `assert(strcmp(f.primary_id,'Q0:Primary')&&strcmp(f.secondary_id,'FASTPUB:Exists')&&~f.written&&isequaln(pub('hash',id.path),id)); record('Q0_F01',struct('first',f,'unchanged',id));`
-- L56: `faultch=n0_fast_nlp_native_v1_r3_channel(pub,stage); id=emit('Q0_F02_fatal.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE'));`
-- L58: `z=faultch.emit('Q0_F02_fatal.json',first); fault=faultch.fault(); assert(isempty(z)&&fault.present&&strcmp(fault.first.reason,'Q0:Primary')&&strcmp(fault.id,'FASTPUB:Exists')&&isequaln(pub('hash',id.path),id)); record('Q0_F02',struct('fault',fault,'unchanged',id,'secondary',pub('hash',fullfile(stage,'Q0_F02_fatal.json_publication_failure.json'))));`
+- L56: `id=emit('Q0_F02_fatal.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE'));`
+- L58: `z=ch.emit('Q0_F02_fatal.json',first); fault=ch.fault(); assert(isempty(z)&&fault.present&&strcmp(fault.first.reason,'Q0:Primary')&&strcmp(fault.id,'FASTPUB:Exists')&&isequaln(pub('hash',id.path),id)); record('Q0_F02',struct('fault',fault,'unchanged',id,'secondary',pub('hash',fullfile(stage,'Q0_F02_fatal.json_publication_failure.json'))));`
 - L61: `sentinel=raw('Q0_F03_raw.mat',struct('classification','SYNTHETIC_SCHEMA_FIXTURE'));`
 - L62: `[values,errors,first]=ch.collect({@()raw('Q0_F03_raw.mat',struct('replacement_forbidden',true)),@()emit('Q0_F03_account.json',struct('classification','SYNTHETIC_SCHEMA_FIXTURE','not_solver_account',true)),@()logwrite('Q0_F03.log','SYNTHETIC_SCHEMA_FIXTURE')});`
 - L63: `assert(~isempty(first)&&strcmp(first.identifier,'R3:MATExists')&&strcmp(first.identifier,errors{1}.id)&&isempty(values{1})&&isempty(errors{2})&&isempty(errors{3})&&isequaln(pub('hash',sentinel.path),sentinel)&&isequaln(pub('hash',values{2}.path),values{2})&&isequaln(pub('hash',values{3}.path),values{3}));`
-- L67: `out.receipt=emit('Q0_SUITE.json',out);`
-- L71: `link=emit([id '_result.json'],row);`
-- L72: `v=pub('readjson',link.path); assert(v.pass&&strcmp(v.id,id)&&strcmp(v.classification,'SYNTHETIC_SCHEMA_FIXTURE')&&isequaln(pub('hash',link.path),link));`
+- L70: `read=pub('readjson',link.path); got=n0_fast_nlp_native_v1_r3_schema('registration_readback',read);`
+- L75: `log=logwrite('Q0_projection.log',sprintf('SYNTHETIC_SCHEMA_FIXTURE\nError in NATIVE:FixtureTrial\n'));`
+- L83: `av=pub('readjson',aId.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',av,p.stats,p.ledger));`
+- L84: `rawId=raw([id '_return.mat'],p);`
+- L94: `out.receipt=emit('Q0_SUITE.json',out);`
+- L98: `link=emit([id '_result.json'],row);`
+- L99: `v=pub('readjson',link.path); assert(v.pass&&strcmp(v.id,id)&&strcmp(v.classification,'SYNTHETIC_SCHEMA_FIXTURE')&&isequaln(pub('hash',link.path),link));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m
-- L2: `assert(isequaln(pub('hash',id.path),id)); v=pub('readjson',id.path);`
-- L10: `a=rows{k}; assert(strcmpi(a.path,fullfile(fileparts(id.path),[ids{k} '_result.json']))&&isequaln(pub('hash',a.path),a));`
-- L11: `q=pub('readjson',a.path); assert(q.pass&&strcmp(q.id,ids{k})&&strcmp(q.classification,'SYNTHETIC_SCHEMA_FIXTURE'));`
-- L15: `raw=pub('readjson',q.raw.path); norm=pub('readjson',q.normalized.path); assert(norm.valid==(k==1));`
-- L26: `x=load(q.typed_inputs.path,'payload'); assert(strcmp(x.payload.classification,'SYNTHETIC_SCHEMA_FIXTURE')&&isequal(x.payload.expected,w)&&strcmp(q.action,x.payload.actions{j}));`
-- L34: `check(pub,q.overflow); x=pub('readjson',q.overflow.path); assert(strcmp(q.error,'NATIVE:TranscriptBound')&&x.bytes==2^21+1&&~x.full_transcript_published);`
-- L44: `function check(pub,id), assert(isequaln(pub('hash',id.path),id)); end`
+- L3: `assert(isequaln(pub('hash',id.path),id)); v=pub('readjson',id.path);`
+- L11: `a=rows{k}; assert(strcmpi(a.path,fullfile(fileparts(id.path),[ids{k} '_result.json']))&&isequaln(pub('hash',a.path),a));`
+- L12: `q=pub('readjson',a.path); assert(q.pass&&strcmp(q.id,ids{k})&&strcmp(q.classification,'SYNTHETIC_SCHEMA_FIXTURE'));`
+- L17: `raw=pub('readjson',q.raw.path); norm=pub('readjson',q.normalized.path); assert(norm.valid==(k==1)&&norm.supported==(k==1)&&strcmp(raw.schema,'R3_INVENTORY_V1')); expectedReceipt=[1 22 20 19 21]; assert(isequaln(norm,n0_fast_nlp_native_v1_r3_decoder('expected',expectedReceipt(k))));`
+- L31: `x=load(q.typed_inputs.path,'payload'); expected=recipe('S'); assert(strcmpi(q.typed_inputs.path,fullfile(fileparts(id.path),'Q0_schema_inputs.mat'))&&n0_fast_nlp_native_v1_r3_typed('exact',{x.payload,expected})&&strcmp(q.action,expected.actions{j}));`
+- L33: `check(pub,q.typed); x=load(q.typed.path,'payload'); expected=recipe('M'); assert(strcmpi(q.typed.path,fullfile(fileparts(id.path),'Q0_M01_typed.mat'))&&q.bit_roundtrip&&n0_fast_nlp_native_v1_r3_typed('exact',{x.payload,expected})&&isequal(typecast(x.payload.numeric,'uint64'),typecast(expected.numeric,'uint64')));`
+- L39: `check(pub,q.overflow); assert(strcmpi(q.overflow.path,fullfile(fileparts(id.path),'Q0_L02.log_overflow.json'))); x=pub('readjson',q.overflow.path); assert(strcmp(q.error,'NATIVE:TranscriptBound')&&x.bytes==2^21+1&&~x.full_transcript_published&&strcmp(x.status,'HOLD')&&strcmp(x.sha256,digest(repmat(uint8(120),1,2^21+1)))); absent(fileparts(id.path),'Q0_L02.log');`
+- L43: `check(pub,q.unchanged); check(pub,q.secondary); assert(strcmpi(q.unchanged.path,fullfile(fileparts(id.path),'Q0_F02_fatal.json'))&&strcmpi(q.secondary.path,fullfile(fileparts(id.path),'Q0_F02_fatal.json_publication_failure.json'))); assert(q.fault.present&&strcmp(q.fault.first.reason,'Q0:Primary')&&strcmp(q.fault.id,'FASTPUB:Exists')&&isequaln(pub('readjson',q.secondary.path),q.fault)); sentinel(pub,q.unchanged); z=q`
+- L46: `x=load(q.raw_unchanged.path,'payload'); assert(n0_fast_nlp_native_v1_r3_typed('exact',{x.payload,struct('classification','SYNTHETIC_SCHEMA_FIXTURE')}));`
+- L47: `a=pub('readjson',q.account.path); assert(isequaln(a,struct('classification','SYNTHETIC_SCHEMA_FIXTURE','not_solver_account',true)));`
+- L50: `assert(isequaln(pub('readjson',q.registration.path),jsondecode(jsonencode(spec.payload))));`
+- L54: `x=load(q.raw.path,'payload'); p=x.payload; g=p.projection.gate; p.projection=rmfield(p.projection,'gate');`
+- L58: `a=pub('readjson',q.account.path); expectedAccount=spec.account;`
+- L59: `assert(isequaln(a,jsondecode(jsonencode(expectedAccount)))&&strcmp(a.ledger.reason,'NATIVE:FixtureTrial'));`
+- L60: `d=pub('readjson',q.diagnostic.path); expectedDiagnostic=struct('diagnostic',spec.diagnostic,'projection',g,'raw',q.raw,'account',q.account,'log',q.log);`
+- L61: `assert(isequaln(d,jsondecode(jsonencode(expectedDiagnostic)))&&strcmp(fileread(q.log.path),sprintf('SYNTHETIC_SCHEMA_FIXTURE\nError in NATIVE:FixtureTrial\n')));`
+- L67: `function check(pub,id), assert(isequaln(pub('hash',id.path),id)); end`
+- L72: `assert(isequaln(pub('readjson',id.path),struct('classification','SYNTHETIC_SCHEMA_FIXTURE')));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m
 - L15: `mp='Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json'; mid=pub('hash',fullfile(repo,strrep(mp,'/','\'))); assert(strcmp(mid.sha256,ms));`
-- L16: `sm=pub('readjson',mid.path); assert(strcmp(sm.parent,base)&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD'));`
+- L16: `sm=pub('readjson',mid.path); assert(strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'6224c2873bf12e767a100e30796ea814fa6ab3f6')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD'));`
 - L17: `p=rows(sm.preserved); a=rows(sm.added); rr=rows(pub('readjson',old.source_pre.path));`
 - L26: `b=git(repo,sprintf('rev-parse "HEAD:%s"',n)); assert(strcmp(git(repo,sprintf('hash-object --no-filters -- "%s"',file)),b)); id=pub('hash',file);`
-- L50: `ret=pub('hash',fullfile(folder,'Q0_RETURN.json')); arc=pub('hash',[folder '.zip']);`
-- L52: `lid=pub('hash',fullfile(folder,'LAUNCHER_RETURN.json')); assert(strcmp(lid.sha256,launchsha));`
-- L53: `lr=pub('readjson',lid.path); assert(strcmp(lr.status,'Q0_RECORDED_PENDING_SA')&&lr.entry_called&&lr.entry_returned&&lr.retry_count==0&&lr.pid==pid&&strcmp(lr.head,head)&&strcmp(lr.manifest_sha256,ms)&&isequaln(lr.result.return_receipt,ret)&&isequaln(lr.result.archive,arc));`
-- L54: `assert(isequaln(pub('hash',lr.return_session.path),lr.return_session));`
-- L55: `q=pub('readjson',ret.path); assert(strcmp(q.status,'Q0_RECORDED_PENDING_SA')&&q.postpublication_checks_completed&&q.cleanup_pass&&q.identity_pass&&q.pid==pid&&strcmp(q.head,head)&&strcmp(q.manifest_sha256,ms)&&strcmp(q.token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO')&&q.consumed&&q.retry_count==0&&isequaln(q.archive,arc));`
-- L56: `result=q.result; assert(strcmpi(result.path,fullfile(folder,'Q0_RESULT.json'))&&isequaln(pub('hash',result.path),result));`
-- L57: `rr=pub('readjson',result.path);`
-- L59: `mark=rr.marker; assert(strcmpi(mark.path,fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_' head '.marker']))&&mark.bytes==0&&mark.crc32==0&&strcmp(mark.sha256,markerSHA)&&strcmp(markerSHA,'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')&&isequaln(pub('hash',mark.path),mark));`
-- L64: `for j=1:numel(links), assert(isequaln(pub('hash',links{j}.path),links{j})); end`
-- L69: `mi=pub('hash',fullfile(dirpath,'archive_manifest.json')); mf=rows(pub('readjson',mi.path));`
-- L72: `x=mf{k}; assert(strcmpi(fileparts(x.path),dirpath)&&isequaln(pub('hash',x.path),x)); [~,bn,ext]=fileparts(x.path); y=pub('hash',fullfile([archive.path '.verify'],[bn ext]));`
-- L87: `v=varargin{1}; for j=1:numel(v.links), assert(isequaln(pub('hash',v.links{j}.path),v.links{j})); end`
+- L57: `ret=pub('hash',fullfile(folder,'Q0_RETURN.json')); arc=pub('hash',[folder '.zip']);`
+- L59: `lid=pub('hash',fullfile(folder,'LAUNCHER_RETURN.json')); assert(strcmp(lid.sha256,launchsha));`
+- L60: `lr=pub('readjson',lid.path); assert(strcmp(lr.status,'Q0_RECORDED_PENDING_SA')&&lr.entry_called&&lr.entry_returned&&lr.retry_count==0&&lr.pid==pid&&strcmp(lr.head,head)&&strcmp(lr.manifest_sha256,ms)&&isequaln(lr.result.return_receipt,ret)&&isequaln(lr.result.archive,arc));`
+- L61: `assert(isequaln(pub('hash',lr.return_session.path),lr.return_session));`
+- L62: `q=pub('readjson',ret.path); assert(strcmp(q.status,'Q0_RECORDED_PENDING_SA')&&q.postpublication_checks_completed&&q.cleanup_pass&&q.identity_pass&&q.pid==pid&&strcmp(q.head,head)&&strcmp(q.manifest_sha256,ms)&&strcmp(q.token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO')&&q.consumed&&q.retry_count==0&&isequaln(q.archive,arc));`
+- L63: `result=q.result; assert(strcmpi(result.path,fullfile(folder,'Q0_RESULT.json'))&&isequaln(pub('hash',result.path),result));`
+- L64: `rr=pub('readjson',result.path);`
+- L66: `mark=rr.marker; assert(strcmpi(mark.path,fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_' head '.marker']))&&mark.bytes==0&&mark.crc32==0&&strcmp(mark.sha256,markerSHA)&&strcmp(markerSHA,'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855')&&isequaln(pub('hash',mark.path),mark));`
+- L74: `initial=linked(pub,lr.initial_session,fullfile(folder,'launcher_session_initial.json'));`
+- L75: `launchPre=linked(pub,lr.preflight,fullfile(folder,'launcher_preflight.json'));`
+- L76: `launchIntent=linked(pub,lr.entry_intent,fullfile(folder,'launcher_entry_intent.json'));`
+- L77: `restored=linked(pub,lr.return_session,fullfile(folder,'launcher_session_return.json'));`
+- L82: `session=linked(pub,rr.session_initial,fullfile(folder,'stage','session_initial.json'));`
+- L83: `after=linked(pub,rr.session_restored,fullfile(folder,'stage','session_restored.json'));`
+- L85: `p1=linked(pub,rr.source_pre,fullfile(folder,'stage','source_pre.json')); p2=linked(pub,rr.source_post,fullfile(folder,'stage','source_post.json'));`
+- L86: `h1=linked(pub,rr.history_pre,fullfile(folder,'stage','history_pre.json')); h2=linked(pub,rr.history_post,fullfile(folder,'stage','history_post.json'));`
+- L88: `assert(isequaln(p1,p2)&&isequaln(p1,jsondecode(jsonencode(nowSource)))&&isequaln(h1,h2)&&isequaln(h1,jsondecode(jsonencode(history)))&&strcmp(rr.source_pre.sha256,rr.source_post.sha256)&&strcmp(rr.history_pre.sha256,rr.history_post.sha256));`
+- L98: `mf=pub('readjson',fullfile(repo,'Results','T004','FAST_A','FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json'));`
+- L100: `specs=n0_fast_nlp_native_v1_r3_q0_gate('parser_specs',pub); parser=rows(linked(pub,rr.parser,fullfile(folder,'stage','q0_parser.json')));`
+- L103: `a=parser{k}; p=fullfile(repo,strrep(specs{k}.path,'/','\')); [~,nm]=fileparts(p); assert(a.id==k&&strcmp(a.name,nm)&&strcmpi(a.path,p)&&a.arity==specs{k}.arity&&a.pass&&isequaln(pub('hash',p),a.identity));`
+- L105: `wa=linked(pub,rr.wrapper_audit,fullfile(folder,'stage','wrapper_readonly.json')); wr=rows(wa.rows); expected=wrapperRows(pub,history); unresolved=0;`
+- L108: `a=linked(pub,wr{k},fullfile(folder,'stage',sprintf('wrapper_%02d.json',k))); assert(isequaln(a,jsondecode(jsonencode(expected{k}))));`
+- L118: `started=pub('readjson',fullfile(folder,'stage','STARTED.json'));`
+- L120: `term=linked(pub,rr.stage_terminal,fullfile(folder,'stage','terminal.json'));`
+- L121: `ot=linked(pub,rr.outer_terminal,fullfile(folder,'outer','terminal.json'));`
+- L125: `verifyArchive(pub,fullfile(folder,'stage'),rr.stage_archive,28*2^20);`
+- L126: `verifyArchive(pub,fullfile(folder,'outer'),rr.outer_archive,3*2^20);`
+- L127: `verifyArchive(pub,fullfile(folder,'bundle'),arc,40*2^20);`
+- L128: `copies={result,rr.stage_archive,rr.outer_archive,pub('hash',[rr.stage_archive.path '.sha256']),pub('hash',[rr.outer_archive.path '.sha256']),lr.initial_session,lr.preflight,lr.entry_intent};`
+- L131: `a=copies{k}; [~,bn,ext]=fileparts(a.path); expectedNames{k}=[bn ext]; b=pub('hash',fullfile(folder,'bundle',expectedNames{k})); assert(same(a,b));`
+- L134: `inv=inventory(pub,folder,arc,mark);`
+- L137: `v=varargin{1}; assert(isequaln(inventory(pub,fileparts(v.result.path),v.archive,v.marker),v.identity_inventory),'R3:Q0Mutation','Complete Q0 immutable inventory changed');`
+- L157: `function v=linked(pub,id,path)`
+- L158: `assert(strcmpi(id.path,path)&&isequaln(pub('hash',path),id)); v=pub('readjson',path);`
+- L164: `d=rows(pub('readjson',h.proof_pre{3}.path)); dp=cellfun(@(x)x.path,d,'UniformOutput',false);`
+- L170: `id=pub('hash',dp{idx}); assert(isequaln(id,d{idx})); ss=selectors{k}; items=cell(numel(ss),1); unresolved=0;`
+- L210: `mf=pub('hash',fullfile(stage,'archive_manifest.json')); tr=pub('hash',fullfile(stage,'terminal.json'));`
+- L213: `function verifyArchive(pub,folder,id,cap)`
+- L214: `assert(isequaln(pub('hash',id.path),id)&&id.bytes<=cap&&strcmp(strtrim(fileread([id.path '.sha256'])),id.sha256));`
+- L215: `mf=rows(pub('readjson',fullfile(folder,'archive_manifest.json'))); a=pub('hash',fullfile(folder,'archive_manifest.json')); mf{end+1}=a;`
+- L219: `a=mf{k}; assert(strcmpi(fileparts(a.path),folder)&&isequaln(pub('hash',a.path),a)); [~,n,x]=fileparts(a.path); names{k}=[n x]; b=pub('hash',fullfile([id.path '.verify'],names{k})); assert(same(a,b));`
+- L231: `function v=inventory(pub,folder,arc,marker)`
+- L236: `assert(strcmpi(arc.path,[folder '.zip'])&&isequaln(pub('hash',arc.path),arc)&&isequaln(pub('hash',marker.path),marker));`
+- L244: `assert(~endsWith(p,{'.partial','.work.mat','.partial.zip'})); a=pub('hash',p); ids{k}=a; total=total+a.bytes; files=files+1;`
+- L247: `side=pub('hash',[arc.path '.sha256']); assert(strcmp(strtrim(fileread(side.path)),arc.sha256)); ids(end-2:end)={arc;side;marker}; total=total+arc.bytes+side.bytes;`
+- L249: `raw=unicode2native(jsonencode(ids),'UTF-8'); assert(numel(raw)<=2^19); v=struct('files',files+3,'directories',numel(d)-files,'bytes',total,'sha256',digest(raw));`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m
-- L21: `rec.session_initial=write(pub,stage,'session_initial.json',initial,2^21);`
-- L23: `rec.history_pre=write(pub,stage,'history_pre.json',hist,2^17); rec.source_pre=write(pub,stage,'source_pre.json',pre,2^20);`
 - L25: `raw=pub('hash',fullfile(root,'FAST_Q5B_NLP_NATIVE_V1_R1_7f7bd408-a471-4ed7-a725-212ae9e98cf0','stage','fixture_native_0_inventory_raw.json'));`
 - L27: `q=pub('readjson',raw.path); assert(isequal(q.char_codes,double(n0_fast_nlp_native_v1_r3_decoder('matrix'))));`
-- L28: `rec.parser=emit('q0_parser.json',pureParser(repo)); % only pure MATLAB source`
-- L29: `rec.wrapper_audit=emit('wrapper_readonly.json',struct('rows',{wrappers(pub,hist,emit)},'count',10,'actual_api_called',false)); % no MEX or CasADi API`
-- L30: `rec.size_plan=emit('size_plan.json',struct('routine_json_max',100,'routine_json_cap',2^16,'mat_max',3,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_max',2,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'history_proof_max',2,'history_cap',2^17,'session_cap',2^21,'stage_cap',24*2^20,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));`
-- L33: `assert(java.io.File(marker).createNewFile(),'R3:Consumed','Exclusive marker failed'); rec.consumed=true; rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0);`
-- L34: `rec.status='STARTED'; emit('STARTED.json',rec);`
-- L40: `if ~isempty(pub), try, rec.error=write(pub,stage,'runtime_error.json',errorData(E),2^18); catch W, rec.secondary_error_id=W.identifier; end; end`
-- L45: `if ~isempty(pub), rec.session_restored=write(pub,stage,'session_restored.json',restored,2^21); end`
-- L54: `rec.history_post=write(pub,stage,'history_post.json',h2,2^17); rec.source_post=write(pub,stage,'source_post.json',p2,2^20);`
-- L56: `if rec.consumed, assert(isequaln(pub('hash',marker),rec.marker)); end`
-- L69: `term=write(pub,stage,'terminal.json',rec,2^18); assert(bytes(stage)<=24*2^20);`
-- L70: `sa=pub('archive',stage,fullfile(attempt,'stage.zip'),{'terminal.json'}); assert(sa.bytes<=28*2^20); verifyZip(pub,stage,sa);`
-- L71: `os=write(pub,outer,'terminal.json',struct('status',rec.status,'stage_terminal',term,'stage_archive',sa,'cleanup_pass',cleanupOK,'identity_pass',identityOK),2^18);`
-- L72: `oa=pub('archive',outer,fullfile(attempt,'outer.zip'),{'terminal.json'}); assert(oa.bytes<=3*2^20); verifyZip(pub,outer,oa);`
-- L74: `result=write(pub,attempt,'Q0_RESULT.json',rec,2^18);`
-- L76: `for k=1:3, launcherInputs{k}=pub('hash',fullfile(attempt,ln{k})); assert(launcherInputs{k}.bytes<=2^21); end`
-- L77: `for item=[{result,sa,oa,pub('hash',[sa.path '.sha256']),pub('hash',[oa.path '.sha256'])} launcherInputs(:)']`
-- L78: `a=item{1}; [~,bn,ext]=fileparts(a.path); b=readfile(a.path,28*2^20); copy=pub('bytes',fullfile(bundle,[bn ext]),b); assert(copy.bytes==a.bytes&&copy.crc32==a.crc32&&strcmp(copy.sha256,a.sha256));`
-- L81: `arc=pub('archive',bundle,[attempt '.zip'],{'Q0_RESULT.json','stage.zip','outer.zip','launcher_session_initial.json','launcher_preflight.json','launcher_entry_intent.json'}); assert(arc.bytes<=40*2^20); verifyZip(pub,bundle,arc);`
-- L88: `rid=write(pub,attempt,'Q0_RETURN.json',ret,2^18);`
-- L92: `if ~isempty(pub), try, write(pub,attempt,'Q0_PUBLICATION_HOLD.json',struct('status',final.status,'first_status',rec.status,'first_error',rec,'publication_error',errorData(E)),2^18); catch W, fprintf(2,'PRIMARY=%s SECONDARY=%s\n',E.identifier,W.identifier); end; end`
-- L118: `d=pub('readjson',h.proof_pre{3}.path); if iscell(d), d=[d{:}]; end`
-- L124: `id=pub('hash',d(idx).path); assert(isequaln(id,d(idx)));`
-- L140: `v{k}=emit(sprintf('wrapper_%02d.json',k),row);`
-- L143: `function id=write(pub,folder,name,obj,cap)`
-- L144: `assert(numel(unicode2native([jsonencode(obj,'PrettyPrint',true) newline],'UTF-8'))<=cap,'R3:ReceiptBound','Receipt exceeds cap');`
-- L145: `id=pub('json',fullfile(folder,name),obj); assert(id.bytes<=cap&&isequaln(pub('hash',id.path),id));`
-- L147: `function verifyZip(pub,folder,a)`
-- L148: `assert(isequaln(pub('hash',a.path),a)&&strcmp(strtrim(fileread([a.path '.sha256'])),a.sha256));`
-- L149: `m=pub('readjson',fullfile(folder,'archive_manifest.json')); if isstruct(m), m=num2cell(m); end`
-- L151: `x=m{k}; assert(isequaln(pub('hash',x.path),x)); [~,n,e]=fileparts(x.path); y=pub('hash',fullfile([a.path '.verify'],[n e])); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));`
-- L153: `x=pub('hash',fullfile(folder,'archive_manifest.json')); y=pub('hash',fullfile([a.path '.verify'],'archive_manifest.json')); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));`
-- L156: `function b=readfile(p,cap)`
-- L157: `d=dir(p); assert(isscalar(d)&&d.bytes<=cap); f=fopen(p,'rb'); assert(f>=0); own=onCleanup(@()fclose(f)); [b,n]=fread(f,d.bytes,'*uint8'); [~,er]=ferror(f); assert(n==d.bytes&&er==0); clear own`
+- L28: `rec.parser=emit('q0_parser.json',pureParser(repo,pub,gate)); % only pure MATLAB source`
+- L30: `for j=1:10, wlinks{j}=emit(sprintf('wrapper_%02d.json',j),wr{j}); unresolved=unresolved+wr{j}.unresolved_selectors; end`
+- L31: `rec.wrapper_audit=emit('wrapper_readonly.json',struct('rows',{wlinks},'count',10,'actual_api_called',false,'actual_return_types_verified',false,'unresolved_selectors',unresolved,'host_binding','UNVERIFIED_NATIVE_RUNTIME'));`
+- L33: `rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',10,'mat_retained_max',8,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'history_proof_max',2,'history_cap',2^17,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64`
+- L36: `assert(java.io.File(marker).createNewFile(),'R3:Consumed','Exclusive marker failed'); rec.consumed=true; rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0);`
+- L37: `rec.status='STARTED'; emit('STARTED.json',rec);`
+- L59: `if rec.consumed, assert(isequaln(pub('hash',marker),rec.marker)); end`
+- L72: `if strcmp(rec.status,'Q0_RECORDED_PENDING_SA'), rec.resources=ch.summary(); end`
+- L75: `z=ch.summary(); assert(z.json_attempts==127&&z.mat_attempts==10&&z.log_attempts==4&&z.overflow_count==1&&z.retained_count==124&&z.json_attempts==rec.resources.json_attempts+1&&z.retained_count==rec.resources.retained_count+1,'R3:Q0Counts','Exact Q0 resource inventory mismatch');`
+- L80: `ids=cell(1,numel(d)); for j=1:numel(d), ids{j}=pub('hash',fullfile(stage,d(j).name)); end`
+- L81: `assert(numel(unicode2native([jsonencode(ids,'PrettyPrint',true) newline],'UTF-8'))<=2^18&&bytes(stage)+2^18<=24*2^20);`
+- L82: `sa=pub('archive',stage,fullfile(attempt,'stage.zip'),{'terminal.json'}); assert(sa.bytes<=28*2^20); verifyZip(pub,stage,sa); assert(bytes(stage)<=24*2^20);`
+- L83: `os=write(pub,outer,'terminal.json',struct('status',rec.status,'stage_terminal',term,'stage_archive',sa,'cleanup_pass',cleanupOK,'identity_pass',identityOK),2^18);`
+- L84: `oa=pub('archive',outer,fullfile(attempt,'outer.zip'),{'terminal.json'}); assert(oa.bytes<=3*2^20); verifyZip(pub,outer,oa);`
+- L87: `result=write(pub,attempt,'Q0_RESULT.json',rec,2^18);`
+- L89: `for k=1:3, launcherInputs{k}=pub('hash',fullfile(attempt,ln{k})); assert(launcherInputs{k}.bytes<=2^21); end`
+- L90: `for item=[{result,sa,oa,pub('hash',[sa.path '.sha256']),pub('hash',[oa.path '.sha256'])} launcherInputs(:)']`
+- L91: `a=item{1}; [~,bn,ext]=fileparts(a.path); b=readfile(a.path,28*2^20); copy=pub('bytes',fullfile(bundle,[bn ext]),b); assert(copy.bytes==a.bytes&&copy.crc32==a.crc32&&strcmp(copy.sha256,a.sha256));`
+- L94: `arc=pub('archive',bundle,[attempt '.zip'],{'Q0_RESULT.json','stage.zip','outer.zip','launcher_session_initial.json','launcher_preflight.json','launcher_entry_intent.json'}); assert(arc.bytes<=40*2^20); verifyZip(pub,bundle,arc);`
+- L102: `rid=write(pub,attempt,'Q0_RETURN.json',ret,2^18);`
+- L106: `if ~isempty(pub), try, write(pub,attempt,'Q0_PUBLICATION_HOLD.json',struct('status',final.status,'first_status',rec.status,'first_error',rec,'publication_error',errorData(E)),2^18); catch W, fprintf(2,'PRIMARY=%s SECONDARY=%s\n',E.identifier,W.identifier); end; end`
+- L125: `v{j}=struct('id',j,'name',name,'path',actual,'arity',a,'identity',pub('hash',p),'pass',true);`
+- L128: `function id=write(pub,folder,name,obj,cap)`
+- L129: `assert(numel(unicode2native([jsonencode(obj,'PrettyPrint',true) newline],'UTF-8'))<=cap,'R3:ReceiptBound','Receipt exceeds cap');`
+- L130: `id=pub('json',fullfile(folder,name),obj); assert(id.bytes<=cap&&isequaln(pub('hash',id.path),id));`
+- L132: `function verifyZip(pub,folder,a)`
+- L133: `assert(isequaln(pub('hash',a.path),a)&&strcmp(strtrim(fileread([a.path '.sha256'])),a.sha256));`
+- L134: `m=pub('readjson',fullfile(folder,'archive_manifest.json')); if isstruct(m), m=num2cell(m); end`
+- L137: `x=m{k}; assert(isequaln(pub('hash',x.path),x)); [~,n,e]=fileparts(x.path); y=pub('hash',fullfile([a.path '.verify'],[n e])); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));`
+- L139: `x=pub('hash',fullfile(folder,'archive_manifest.json')); y=pub('hash',fullfile([a.path '.verify'],'archive_manifest.json')); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));`
+- L142: `function b=readfile(p,cap)`
+- L143: `d=dir(p); assert(isscalar(d)&&d.bytes<=cap); f=fopen(p,'rb'); assert(f>=0); own=onCleanup(@()fclose(f)); [b,n]=fread(f,d.bytes,'*uint8'); [~,er]=ferror(f); assert(n==d.bytes&&er==0); clear own`
 
 ### Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m
 - L34: `rec.initial_session=emit(pub,stage,'session_initial.json',initial,2^21);`
 - L58: `rec.native_api=emit(pub,stage,'native_api.json',struct('names',{apiNames},'paths',{apiPaths},'casadi_version',char(casadi.CasadiMeta.version()),'solver_probe',false,'actual_qualification','AFTER_CONSUMPTION'),2^14);`
 - L59: `rec.admission_session=emit(pub,stage,'session_admission.json',sessionFn('capture'),2^21);`
 - L64: `[w,wi]=lastwarn; assert(isempty(w)&&isempty(wi)&&isequal(initial.handles,sort(fopen('all'))));`
-- L78: `rec.size_plan=emit(pub,stage,'size_plan.json',struct('current_bytes',current,'reserved_bytes',reserve,'total_bound',64*2^20,'worker_reserved_bytes',workerReserve,'typed_mat_max',11,'mat_cap',2^20,'mat_temporary_peak_extra',2^20,'native_log_max',3,'native_log_cap',2^21,'routine_json_cap',2^16,'worker_json_max',100,'worker_stage_cap',44*2^20,'post_proof_reserved_bytes',postReserve,'publication_overhead_reserved_bytes',overhead,'v22_proof_cap',2^17),2^14);`
+- L78: `rec.size_plan=emit(pub,stage,'size_plan.json',struct('current_bytes',current,'reserved_bytes',reserve,'total_bound',64*2^20,'worker_reserved_bytes',workerReserve,'typed_mat_max',11,'mat_cap',2^20,'mat_temporary_peak_extra',2^20,'native_log_max',3,'native_log_cap',2^21,'routine_json_cap',2^16,'worker_json_max',100,'worker_stage_cap',44*2^20,'post_proof_reserved_bytes',postReserve,'publication_overhead_reserved_bytes',`
 - L80: `rec.preflight=emit(pub,stage,'preflight.json',rec,2^18);`
 - L83: `verifyLinks(pub,rec.proof_pre); verifyLinks(pub,rec.parser_receipts); verifyLinks(pub,{rec.initial_session,rec.admission_session,rec.fixed_cases,rec.native_api,rec.size_plan,rec.preflight});`
 - L86: `rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0&&strcmp(rec.marker.sha256,old.marker_identity.sha256));`
@@ -269,7 +298,7 @@ Generated from the exact additive source; includes historical reads and failure 
 - L180: `ret=emit(pub,attempt,'ENTRY_RETURN.json',struct('status',rec.status,'completion',comp,'session',rs,'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','retry_count',0),2^17);`
 - L181: `verifyLinks(pub,{ret,rs}); rawBound(attempt,60*2^20); physicalBound(attempt);`
 - L203: `mp='Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json'; mf=pub('hash',fullfile(repo,strrep(mp,'/','\'))); assert(strcmp(mf.sha256,manifestSHA));`
-- L204: `sm=pub('readjson',mf.path); assert(strcmp(sm.parent,base)&&strcmp(sm.proposed_token,token)&&strcmp(sm.runtime,'PROPOSED_HELD')&&sm.final_tree_count==193&&strcmp(sm.self_excluded,mp));`
+- L204: `sm=pub('readjson',mf.path); assert(strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'6224c2873bf12e767a100e30796ea814fa6ab3f6')&&strcmp(sm.proposed_token,token)&&strcmp(sm.runtime,'PROPOSED_HELD')&&sm.final_tree_count==193&&strcmp(sm.self_excluded,mp));`
 - L205: `p=rowsOf(sm.preserved,173,{'path','blob','mode'}); a=rowsOf(sm.added,19,{'path','blob','mode','sha256','bytes'}); rr=pub('readjson',vt.source_pre.path); if isstruct(rr), rr=num2cell(rr); end`
 - L215: `b=git(repo,sprintf('rev-parse "HEAD:%s"',pathName)); id=pub('hash',f);`
 - L244: `v=load(ids{o+1}.path,'payload'); a=v.payload;`
@@ -317,36 +346,76 @@ Generated from the exact additive source; includes historical reads and failure 
 - L657: `h=pub('readjson',q.direct_receipt.path); assert(h.pass&&h.count==20&&h.actual_replayed==0&&strcmp(h.original_head,'02aa5e3f1235d204858b68b633f5f34003186bbe')&&h.source.bytes==487&&strcmp(h.source.sha256,'092ddb989a2e472c47484da845c08d35f597c7fce1412ece84acf0d914a22d59')); verifyLinks(pub,{h.source});`
 - L658: `ih=pub('readjson',q.inherited.path);`
 - L660: `verifyLinks(pub,{q.inherited,q.decoder,ih.inventory,ih.session,q.q0});`
-- L661: `iq=pub('readjson',q.q0.path); assert(iq.pass&&iq.count==24&&iq.actual_replayed==0&&isequaln(iq.decoder,q.decoder)); verifyLinks(pub,{iq.source,iq.archive,iq.marker,iq.decoder});`
+- L661: `iq=pub('readjson',q.q0.path); assert(iq.pass&&iq.count==24&&iq.total_count==63&&iq.actual_replayed==0&&isequaln(iq.decoder,q.decoder)&&iq.identity_inventory.files>0&&iq.identity_inventory.bytes<=224*2^20); verifyLinks(pub,{iq.source,iq.archive,iq.marker,iq.decoder,iq.suite,iq.parser,iq.wrapper_audit,iq.launcher_return});`
 - L662: `dc=pub('readjson',q.decoder.path); assert(strcmp(dc.schema,'R3_DECODER_V1')&&dc.count==24&&dc.source.bytes==977&&strcmp(dc.source.sha256,'2d9785dccc4f9b3f381a596c7a446f4be948daa06a792cb80baa53f46f8d0b1d')); verifyLinks(pub,{dc.source});`
 - L664: `nm=prefix{1}; iv=pub('readjson',fullfile(stage,[nm '_inventory_normalized.json'])); assert(iv.valid&&iv.supported&&isempty(iv.extra)&&isempty(iv.missing)&&isempty(iv.duplicates));`
-- L665: `for j=1:5, rr=pub('readjson',fullfile(stage,sprintf('%s_registration_%d.json',nm,j))); assert(rr.pass&&strcmp(rr.type,'CallbackInternal')); end`
+- L665: `for j=1:5, rr=pub('readjson',fullfile(stage,sprintf('%s_registration_%d.json',nm,j))); assert(rr.pass&&strcmp(rr.type,'CallbackInternal')&&schemaFn('registration_readback',rr,typedFn)); end`
 - L666: `rr=pub('readjson',fullfile(stage,[nm '_ownership_cleared.json'])); assert(rr.solver_cleared_before_owners&&~rr.unload_verified);`
 - L668: `verifyLinks(pub,{q.receipt,q.direct_receipt,diag.solver.account,diag.solver.raw,diag.solver.log,diag.solver.ledger,diag.final_ledger,diag.case_B_done,diag.verifier});`
 - L670: `f=pub('readjson',fullfile(stage,sprintf('fixture_native_%d_qualified.json',k)));`
-- L671: `assert(f.pass); verifyLinks(pub,{f.return_raw,f.account,f.log});`
-- L672: `a=pub('readjson',f.account.path); assert(a.stats_known&&a.counts_match);`
-- L676: `x=pub('readjson',fullfile(stage,['init_' id{1} '_scalar_done.json'])); assert(x.pass&&all(x.errors<=1e-10)&&x.strict_feasible==strcmp(id{1},'A')); verifyLinks(pub,{x.raw});`
-- L678: `a=pub('readjson',diag.solver.account.path); l=pub('readjson',diag.final_ledger.path);`
-- L681: `v=load(diag.solver.raw.path,'payload'); assert(v.payload.confirmed&&isempty(v.payload.exception)&&islogical(v.payload.stats.success)&&isscalar(v.payload.stats.success)&&v.payload.stats.success&&strcmp(v.payload.stats.return_status,'Solve_Succeeded'));`
-- L683: `vv=load(diag.verifier.path,'payload'); assert(vv.payload.verification.accepted&&strcmp(vv.payload.verification.status,'ACCEPTED'));`
-- L684: `c=pub('readjson',diag.case_B_done.path); assert(c.pass&&strcmp(c.status,'NATIVE_OFFLINE_RECORDED_PENDING_SA')&&isequaln(c.ledger,diag.final_ledger));`
-- L690: `else, id=emit(pub,stage,name,err(E),2^21); end`
-- L695: `function n=jsonSize(data), n=numel(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8')); end`
-- L698: `save(tmp,'payload','-v7'); a=pub('hash',tmp); assert(a.bytes<=cap,'FA1:RawBound','MAT exceeds per-file limit');`
-- L699: `v=load(tmp,'payload'); assert(isequaln(v.payload,payload),'FA1:MAT','MAT semantic mismatch');`
-- L700: `fid=fopen(tmp,'rb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); [raw,n]=fread(fid,a.bytes,'*uint8'); [~,er]=ferror(fid); assert(n==a.bytes&&er==0); clear own`
-- L701: `id=pub('bytes',dst,raw); assert(id.bytes==a.bytes&&id.crc32==a.crc32&&strcmp(id.sha256,a.sha256)); v=load(dst,'payload'); assert(isequaln(v.payload,payload)); delete(tmp);`
-- L703: `function id=emit(pub,folder,name,data,cap)`
-- L704: `assert(numel(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8'))<=cap,'FA1:ReceiptBound','Receipt exceeds cap: %s',name);`
-- L705: `id=pub('json',fullfile(folder,name),data); assert(id.bytes<=cap&&isequaln(pub('hash',id.path),id));`
-- L721: `function verifySide(pub,a,s)`
-- L722: `assert(isequaln(pub('hash',a.path),a)&&isequaln(pub('hash',s.path),s)&&strcmp(strtrim(fileread(s.path)),a.sha256));`
-- L724: `function verifyArchive(pub,folder,a)`
-- L725: `assert(isequaln(pub('hash',a.path),a)); mf=pub('readjson',fullfile(folder,'archive_manifest.json')); if isstruct(mf), mf=num2cell(mf); end`
-- L728: `e=mf{k}; [~,n,ext]=fileparts(e.path); f=[n ext]; assert(strcmpi(e.path,fullfile(folder,f))&&isequaln(pub('hash',e.path),e));`
-- L729: `x=pub('hash',fullfile([a.path '.verify'],f)); assert(x.bytes==e.bytes&&x.crc32==e.crc32&&strcmp(x.sha256,e.sha256));`
-- L731: `x=pub('hash',fullfile(folder,'archive_manifest.json')); y=pub('hash',fullfile([a.path '.verify'],'archive_manifest.json')); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));`
-- L742: `raw=uint8(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8')); assert(numel(raw)<=2^20);`
-- L743: `fid=fopen(dst,'wb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); n=fwrite(fid,raw,'uint8'); [~,er]=ferror(fid); assert(n==numel(raw)&&er==0); clear own`
-- L744: `assert(isequaln(jsondecode(fileread(dst)),jsondecode(native2unicode(raw,'UTF-8'))));`
+- L671: `assert(f.pass); verifyLinks(pub,{f.return_raw,f.account,f.log,f.diagnostic});`
+- L673: `a=pub('readjson',f.account.path); assert(a.stats_known&&a.counts_match);`
+- L677: `x=pub('readjson',fullfile(stage,['init_' id{1} '_scalar_done.json'])); assert(x.pass&&all(x.errors<=1e-10)&&x.strict_feasible==strcmp(id{1},'A')); verifyLinks(pub,{x.raw});`
+- L680: `a=pub('readjson',diag.solver.account.path); l=pub('readjson',diag.final_ledger.path);`
+- L683: `v=load(diag.solver.raw.path,'payload'); assert(v.payload.confirmed&&isempty(v.payload.exception)&&islogical(v.payload.stats.success)&&isscalar(v.payload.stats.success)&&v.payload.stats.success&&strcmp(v.payload.stats.return_status,'Solve_Succeeded'));`
+- L685: `vv=load(diag.verifier.path,'payload'); assert(vv.payload.verification.accepted&&strcmp(vv.payload.verification.status,'ACCEPTED'));`
+- L686: `c=pub('readjson',diag.case_B_done.path); assert(c.pass&&strcmp(c.status,'NATIVE_OFFLINE_RECORDED_PENDING_SA')&&isequaln(c.ledger,diag.final_ledger));`
+- L692: `else, id=emit(pub,stage,name,err(E),2^21); end`
+- L697: `function n=jsonSize(data), n=numel(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8')); end`
+- L700: `save(tmp,'payload','-v7'); a=pub('hash',tmp); assert(a.bytes<=cap,'FA1:RawBound','MAT exceeds per-file limit');`
+- L701: `v=load(tmp,'payload'); assert(isequaln(v.payload,payload),'FA1:MAT','MAT semantic mismatch');`
+- L702: `fid=fopen(tmp,'rb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); [raw,n]=fread(fid,a.bytes,'*uint8'); [~,er]=ferror(fid); assert(n==a.bytes&&er==0); clear own`
+- L703: `id=pub('bytes',dst,raw); assert(id.bytes==a.bytes&&id.crc32==a.crc32&&strcmp(id.sha256,a.sha256)); v=load(dst,'payload'); assert(isequaln(v.payload,payload)); delete(tmp);`
+- L705: `function id=emit(pub,folder,name,data,cap)`
+- L706: `assert(numel(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8'))<=cap,'FA1:ReceiptBound','Receipt exceeds cap: %s',name);`
+- L707: `id=pub('json',fullfile(folder,name),data); assert(id.bytes<=cap&&isequaln(pub('hash',id.path),id));`
+- L723: `function verifySide(pub,a,s)`
+- L724: `assert(isequaln(pub('hash',a.path),a)&&isequaln(pub('hash',s.path),s)&&strcmp(strtrim(fileread(s.path)),a.sha256));`
+- L726: `function verifyArchive(pub,folder,a)`
+- L727: `assert(isequaln(pub('hash',a.path),a)); mf=pub('readjson',fullfile(folder,'archive_manifest.json')); if isstruct(mf), mf=num2cell(mf); end`
+- L730: `e=mf{k}; [~,n,ext]=fileparts(e.path); f=[n ext]; assert(strcmpi(e.path,fullfile(folder,f))&&isequaln(pub('hash',e.path),e));`
+- L731: `x=pub('hash',fullfile([a.path '.verify'],f)); assert(x.bytes==e.bytes&&x.crc32==e.crc32&&strcmp(x.sha256,e.sha256));`
+- L733: `x=pub('hash',fullfile(folder,'archive_manifest.json')); y=pub('hash',fullfile([a.path '.verify'],'archive_manifest.json')); assert(x.bytes==y.bytes&&x.crc32==y.crc32&&strcmp(x.sha256,y.sha256));`
+- L744: `raw=uint8(unicode2native([jsonencode(data,'PrettyPrint',true) newline],'UTF-8')); assert(numel(raw)<=2^20);`
+- L745: `fid=fopen(dst,'wb'); assert(fid>=0); own=onCleanup(@()fclose(fid)); n=fwrite(fid,raw,'uint8'); [~,er]=ferror(fid); assert(n==numel(raw)&&er==0); clear own`
+- L746: `assert(isequaln(jsondecode(fileread(dst)),jsondecode(native2unicode(raw,'UTF-8'))));`
+
+## Historical Section63 audit (reviewed parent, line numbers refer to prior source)
+# R3 infrastructure audit — source-only
+Section63, Rules v1.5. Parent 27bcc301306c739b820d8e043ab08e3ad59980da; main 8912c246c66e10bc2646cd5fd24f3d10abf58d31. Original R2 ZIP 1620334 bytes SHA256 3a3b7ab955dd735471bba3b4b53983ecf5f732046d99b21966b8494778a104ad; 172 entries/167 regular; CRC valid; 11/11 pre/post pairs byte identical; 15 pinned receipts match; nested stage72/outer4 raw and verify exact. R2 NATIVE_STOP_PARTIAL, actual decoder receipt absent, zero native construction/invocation/scientific calls. Historical parser31 recorded; inherited 20+8+9. No actual decoder PASS.
+
+## Finding matrix
+|Classification|Exact old evidence/source|Correction and exact R3 source|Regression|Residual risk|
+|---|---|---|---|---|
+|CONFIRMED P1-R2-01|r2_qualify.m L33,42,44: D22 char rank3 -> uint16 still rank3; n0_fast_pub.m L44 ndims<=2; actual FASTPUB:Plain stack|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_typed.m:L1; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_decoder.m:L6: typed class/rank/shape/count/values; original decoder input unchanged, independent case receipts + index|D01-D24 including D22|MATLAB JSON dimension/readback not verified until Q0|
+|CONFIRMED SOURCE P1-R2-02|r2_build.m L24-38 raw unsupported char/string/cell may itself violate publisher before rejection|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m:L3 typed supported envelope, bounded metadata otherwise, raw/normalized independent, preserve original rejection|I01-I05,J01-J07|Unknown objects/shape fail closed|
+|CONFIRMED SOURCE P1-R2-02|r2_qualify.m L77-79 qualified receipt before warning gate|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m:L51 publish only after all mandatory fixture checks|native fixture 0/1 once, synthetic schema only in Q0|Unknown warning/lastwarn HOLD; SA disposition required|
+|LATENT P1-R2-02|v1_invoke.m L31-45 raw MAT before account/log; failure masks first; v1_ledger fatal latch precedes emit|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L54; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m:L30; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_first.m:L1: independent once, retain first, separate secondary failures/metadata|F01-F03 and native controlled failure|Storage failure may prevent every persistent receipt|
+|LATENT RESOURCE|r2_offline_run.m boundedRaw temp and final coexistence not reserved explicitly|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m:L12 whos bound/2x reservation, typed readback; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m:L72 +1MiB temp and 2x128KiB proof reserve|M01-M02,J07,L01-L02, archive|Serializer overhead, host memory/ZIP compression not hard proven|
+|HOST_ONLY REGISTRATION|R2 stopped before build; no actual get_function/name/arity/is_equal result|Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m:L24: exact five CallbackInternal/name/arity/sparsity and raw typed metadata; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m:L117 read-only identities|I/S synthetic; future native 0/1|Actual generated Windows wrappers and return types unverified|
+|HOST_ONLY PROJECTION/STATS|v1_invoke.m projected outputs, stats(1); CasADi MX stats forwarding|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L11; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L97 exact 8/6 symbolic cells and five finite return fields, omit lam_p; stats(1)==forwarded, exact 15 fields; ledger T=A+R and A=success+failed|S03-S11; native 0/1|Actual scalar/cell bindings, memory slot, exception status|
+|HOST_ONLY WARNINGS/OWNERSHIP|ipopt_nlp.cpp L88-214 callbacks catch and return failure; frozen ledger latch|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m:L112 no suppression or clearing, unknown warning HOLD, first fatal independent of secondary writes; qualify/worker original cleanup gates|F02; native controlled failure|Actual warning text/translation/ownership cleanup not proven|
+|HOST_ONLY SCIENCE|n0_verify_solution strict c<=0 and positive flag, KKT/exact Hessian; zero R2 scientific calls|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m:L48 original numeric worker, guard/cache and verification unchanged|S07-S11 schema only; future A/B max1 B|No synthetic solver acceptance; no convergence claim|
+|LATENT PUBLICATION|r2 entry terminal alone not acceptance, nested ZIP/cleanup and external return required|Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m:L88; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m:L37 exact archive/return/launcher/PID/marker/head/manifest and linked receipts; Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m:L117 13 pre/post pairs|Q0 full ZIP/session/source/history; native inherits no replay|Host filesystem/ZIP/cleanup behavior may STOP|
+
+## Pinned upstream and wrapper audit
+CasADi 3.7.2 Windows64 MATLAB2018b archive release metadata 50817115 bytes SHA256 62c14a93949d907e4354c2a30741cfe03a64935b9fd88b2f14ef18edafefb28a. Download inaccessible in source environment; generated Windows wrapper content/actual return types not independently verified. Q0 rehashes ten pinned host files and extracts bounded signature lines read-only without invoking API/MEX: Function.m, Sparsity.m, Callback.m, DM.m, MX.m, nlpsol.m, CasadiMeta.m, has_nlpsol.m, SharedObject.m, casadiMEX.mexw64. Missing/ambiguous identity STOP; signature metadata not compatibility PASS.
+- casadi.i (7be64320ce0266738fe8d26bcdda8126875db8f8) L166-173 mexPrintf, L964 bool, L1023 integer, L1069 double, L1330-1347 numeric/string vectors, L1367 generic cell, L1594 scalar string, L1717 dict: reject malformed class/shape rather than coerce.
+- oracle_function.cpp L303-411 timing/L531-547 get_function; ipopt_nlp.cpp L88-214 callback null-output variants/exception catches. Original cache/ledger/guards and no-post-latch work retained.
+- ipopt_interface.cpp L729-741 stats; mx_function.cpp L1506-1513 never_inline/L1833-1847 stats forwarding; function_internal.cpp L2968-2990 fields; timing.cpp L35-55. Actual memory slot and 15 stats fields need native qualification; no infer or zero-fill unknown fields.
+- Unknown actual warning or unexpected controlled failure behavior remains HOLD; no policy weakening.
+
+## Producer-consumer crosswalk
+|Producer|Contract|Consumer/admission|Bounds/failure|
+|---|---|---|---|
+|decoder cases/raw inventory|typed class/rank/shape/count, column-major char uint16, numeric bit bytes, recursive bounded cell/string|original decoder input; unpack and compare exact recipe/class/shape/value; independently hash every case|64KiB each; unsupported diagnostic explicitly incomplete, never positive|
+|normalized inventory|plain valid flag, names and reasons|raw readback, build strict five named callbacks, Q0 I readback|64KiB; preserve primary if evidence write fails|
+|registration/projection|plain scalar fields, typed raw diagnostics and exact link|named CallbackInternal/type/arity/sparsity; 8/6 MX inputs/outputs; five projected numeric fields|64KiB; mismatch STOP before solve|
+|intent/fatal/ledger/account|finite real counts/times; lower g -inf represented by explicit label in JSON; no fabricated status|frozen reconcile, schema stats/ledger, qualification and postB|64KiB; latch before I/O, independent publication|
+|typed MAT return/candidate/KKT|exact class/shape/value, rejected diagnostic nonfinite allowed only in MAT; accepted returns finite|load payload and compare; schema/strict verifier|1MiB, reserve temp coexistence 1MiB; no overwrite|
+|native transcript|UTF-8 exact log, overflow byte length/hash only|strict warning classification + qualification|2MiB, overflow HOLD|
+|Q0 synthetic S/M/F|explicit SYNTHETIC_SCHEMA_FIXTURE; typed input MAT, deterministic faults|Q0 verify exact 56 IDs/receipts; no solver claim|same production I/O caps; no API calls|
+|source/history/dependency/session/markers/parser|plain identity structs, byte count/CRC/SHA, exact canonical paths|pre/post source/history, R1 restore, pinned old markers, Q0 gate|source1MiB/dependency2MiB/history128KiB/session2MiB|
+|terminal/disposition/return/launcher|plain status, first/secondary error, actual counts, linked identities|nested ZIP and session/source postproof; separate external Q0 and launcher return; native verifyAdmission|terminal256KiB, raw64MiB, worker44MiB, archive512MiB; fail closed|
+|frozen publisher JSON/bytes/archive|plain finite real numeric <=2D, safe integer, no sparse/complex/missing/objects; uint8 bytes, immutable new target/.partial|readjson value semantics only, typed envelope exact reconstruction; archive manifest CRC/SHA/extracted identities|publisher unchanged; preserve partial; no retry|
+|historical receipts|exact bytes/identity, negative terminal status retained|15 R2 pins + prior historical pre/post proof; old marker list|read-only no replay|

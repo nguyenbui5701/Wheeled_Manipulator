@@ -42,13 +42,13 @@ ledger.start(); wall=tic; cpu=cputime;
 diaryWasOn=strcmp(get(0,'Diary'),'on');
 if diaryWasOn, diary off; end
 restore=onCleanup(@()restoreDiary(diaryWasOn));
-transcript=evalc('[ret,stats,exception,confirmed]=callOnce(projected,solver,z,p,lb,ub,lbg,ubg,ledger);');
+transcript=evalc('[ret,stats,exception,confirmed,projection]=callOnce(projected,solver,z,p,lb,ub,lbg,ubg,ledger);');
 clear restore
 wall_s=toc(wall); cpu_s=cputime-cpu;
 [w,wi]=lastwarn;
 % Only copying stored return data below, no oracle call.
 h=owners{5};
-result=struct('return',ret,'stats',stats,'exception',exception,'confirmed',confirmed,'wall_s',wall_s,'cpu_s',cpu_s,'hessian_attempts',h.hess_attempts,'hessian_success',h.hess_success,'hessian_s',h.hess_s,'warning',w,'warning_id',wi,'projection_s',projection_s,'lam_p_requested',false,'native_stats_memory',1);
+result=struct('return',ret,'stats',stats,'projection',projection,'ledger',ledger.snapshot(),'diagnostic_prefix',prefix,'exception',exception,'confirmed',confirmed,'wall_s',wall_s,'cpu_s',cpu_s,'hessian_attempts',h.hess_attempts,'hessian_success',h.hess_success,'hessian_s',h.hess_s,'warning',w,'warning_id',wi,'projection_s',projection_s,'lam_p_requested',false,'native_stats_memory',1);
 % Keep independent publication outcomes even if an earlier writer fails.
 result.raw=[]; result.account_receipt=[]; result.transcript=[]; result.account=[];
 [values,errors,first]=channel.collect({@()raw([prefix '_return.mat'],result),@()publishAccount(ledger,stats,emit,prefix),@()logwrite([prefix '_native.log'],transcript)});
@@ -61,7 +61,7 @@ if ~isempty(first)
  ss=[]; tm=[]; metadata_error_id='';
  try, ss=statsSummary(stats); catch ME, metadata_error_id=ME.identifier; end
  try, tm=transcriptMeta(transcript); catch ME, metadata_error_id=[metadata_error_id ' ' ME.identifier]; end
- n0_fast_nlp_native_v1_r3_first(emit,[prefix '_publication_failure.json'],first,struct('original_exception',exception,'fatal_publication',pf,'ledger',ledger.snapshot(),'publication',publication,'stats_summary',ss,'transcript_metadata',tm,'metadata_error_id',metadata_error_id,'raw',result.raw,'account',result.account_receipt,'transcript',result.transcript));
+ n0_fast_nlp_native_v1_r3_first(emit,[prefix '_publication_failure.json'],first,struct('original_exception',exception,'fatal_publication',pf,'ledger',ledger.snapshot(),'publication',publication,'stats_summary',ss,'transcript_metadata',tm,'metadata_error_id',metadata_error_id,'projection',projection.gate,'raw',result.raw,'account',result.account_receipt,'transcript',result.transcript));
  if ledger.fatal
   reason=ledger.reason;
   if ~isempty(regexp(reason,'^[A-Za-z]\w*(:[A-Za-z]\w*)+$','once')), error(reason,'%s',reason); end
@@ -71,12 +71,13 @@ if ~isempty(first)
  rethrow(first)
 end
 result.log_text=transcript;
-try, result.diagnostic_classification=diagnostics(transcript,w,wi,ledger,prefix); emit([prefix '_diagnostics.json'],result.diagnostic_classification); catch E
+try, result.diagnostic_classification=n0_fast_nlp_native_v1_r3_schema('diagnostic',transcript,w,wi,ledger.snapshot(),prefix);
+ result.diagnostic_receipt=n0_fast_nlp_native_v1_r3_schema('publish',emit,[prefix '_diagnostics.json'],struct('diagnostic',result.diagnostic_classification,'projection',projection.gate,'raw',result.raw,'account',result.account_receipt,'log',result.transcript)); catch E
  n0_fast_nlp_native_v1_r3_first(emit,[prefix '_diagnostics_failure.json'],E,struct('ledger',ledger.snapshot(),'original_exception',exception,'raw',result.raw,'account',result.account_receipt,'transcript',result.transcript));
  if ledger.fatal, error('NATIVE:FirstFatal','%s',ledger.reason); end
  rethrow(E)
 end
-result.acceptable_account=ok&&confirmed&&isempty(exception);
+result.acceptable_account=ok&&confirmed&&isempty(exception)&&projection.gate.pass;
 result.adapter_flag=n0_fast_nlp_native_v1_status(stats);
 result.log_failure=result.diagnostic_classification.requires_sa_warning_disposition||~isempty(w)||~isempty(wi)||~isempty(regexp(transcript,'(?mi)IpoptUserClass::eval_[a-z_]+ failed|Error in .*nlp_(f|g|grad_f|jac_g|hess_l)|NaN detected|Inf detected','once'));
 if result.log_failure&&~ledger.fatal, ledger.latch('NATIVE_ORACLE_ERROR_REPORTED',0); end
@@ -91,7 +92,7 @@ catch E
  rethrow(E)
 end
 end
-function [ret,stats,exception,confirmed]=callOnce(projected,solver,z,p,lb,ub,lbg,ubg,ledger)
+function [ret,stats,exception,confirmed,projection]=callOnce(projected,solver,z,p,lb,ub,lbg,ubg,ledger)
 ret=struct(); stats=struct(); exception=[]; confirmed=false;
 try
  v=projected('x0',z,'p',p,'lbx',lb,'ubx',ub,'lbg',lbg,'ubg',ubg,'lam_x0',zeros(size(z)),'lam_g0',zeros(size(ubg)));
@@ -103,26 +104,30 @@ catch E
  exception=struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','hyperlinks','off'),'stack',E.stack);
  if ~ledger.fatal, ledger.latch('NATIVE_INVOCATION_EXCEPTION',0); end
 end
-try, stats=solver.stats(1); forwarded=projected.stats(); assert(isequaln(stats,forwarded),'NATIVE:StatsProjection','Projected/native statistics differ'); catch E
- if isempty(exception), exception=struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','hyperlinks','off'),'stack',E.stack); end
- if ~ledger.fatal, ledger.latch('NATIVE_STATS_EXCEPTION',0); end
+% Independent reads: even when first callback fatal is already latched.
+forwarded=struct(); nativeOK=false; forwardedOK=false; nativeError=[]; forwardedError=[]; equalityError=[];
+try, stats=solver.stats(1); nativeOK=true; catch E, nativeError=errorData(E); end
+try, forwarded=projected.stats(); forwardedOK=true; catch E, forwardedError=errorData(E); end
+equal=false;
+if nativeOK&&forwardedOK
+ try, equal=n0_fast_nlp_native_v1_r3_typed('exact',{stats,forwarded}); catch E, equalityError=errorData(E); end
+end
+projection=struct('native_read',nativeOK,'forwarded_read',forwardedOK,'equal',equal,'native_error',nativeError,'forwarded_error',forwardedError,'equality_error',equalityError,'forwarded',forwarded);
+projection.gate=n0_fast_nlp_native_v1_r3_schema('projection',stats,projection);
+if ~projection.gate.pass&&~ledger.fatal, ledger.latch('NATIVE_STATS_EXCEPTION',0); end
+% Never replace original callback/return exception or first fatal reason.
+end
+function v=errorData(E)
+v=struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','hyperlinks','off'),'stack',E.stack);
 end
 end
 function restoreDiary(on), if on, diary on; end; end
-function d=diagnostics(s,w,wi,L,prefix)
-% Diagnostic classification only: never clear/suppress warnings or relax
-% existing gates. Full transcript remains the source of truth.
-lines=splitlines(string(s)); hit=contains(lower(lines),["warning","failed","nan detected","inf detected","error in"]);
-known=false(size(lines));
-if strcmp(prefix,'fixture_native_1')&&L.fatal&&strcmp(L.reason,'NATIVE:FixtureTrial')
- known=hit&contains(lines,["NATIVE:FixtureTrial","Controlled failure at first noninitial trial","Native request refused: LATCHED","NATIVE:Refused"]);
-end
-d=struct('controlled_fault',strcmp(prefix,'fixture_native_1')&&L.fatal&&strcmp(L.reason,'NATIVE:FixtureTrial'),'diagnostic_lines',sum(hit),'known_fault_lines',sum(known),'unclassified_lines',sum(hit&~known),'unclassified_warning_lines',sum(contains(lower(lines),'warning')&~known),'requires_sa_warning_disposition',any(contains(lower(lines),'warning')&~known),'warning',w,'warning_id',wi,'policy_changed',false);
-end
 function a=publishAccount(ledger,stats,emit,prefix)
 [ok,account]=n0_fast_nlp_native_v1_reconcile(ledger,stats);
 assert((n0_fast_nlp_native_v1_r3_schema('stats',stats)&&n0_fast_nlp_native_v1_r3_schema('ledger',ledger.snapshot()))||~ok);
-a=struct('ok',ok,'account',account,'receipt',emit([prefix '_account.json'],account));
+id=n0_fast_nlp_native_v1_r3_schema('publish',emit,[prefix '_account.json'],account);
+ v=n0_fast_pub('readjson',id.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',v,stats,account.ledger));
+ a=struct('ok',ok,'account',account,'receipt',id);
 end
 function v=statsSummary(s)
 % Bounded metadata when the full typed MAT or account receipt failed.
