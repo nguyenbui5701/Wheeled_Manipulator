@@ -1,6 +1,6 @@
 function final=n0_fast_nlp_native_v1_r3_q0_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Q0 is a distinct one-use pure MATLAB infrastructure stage. No CasADi calls.
-token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO'; sourceMain='7d1b5eac97067e3fa469825b95981628cfc6bf86';
+token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO'; sourceMain='e894d0bc9117a7521c977d4ad41cdc9c2dfc0db8';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'R3:Held','Separate exact Q0 release required');
 root='D:\dktn\Results\T004'; assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(repo),repo)&&strcmp(fileparts(attempt),root)&&strcmpi(canon(attempt),attempt)&&startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_']));
 assert(strcmpi([mfilename('fullpath') '.m'],fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_q0_entry.m')));

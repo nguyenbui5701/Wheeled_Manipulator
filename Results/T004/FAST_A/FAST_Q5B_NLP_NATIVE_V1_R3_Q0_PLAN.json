@@ -3,7 +3,7 @@
   "status": "PROPOSED_HELD",
   "actual": "NOT_RUN",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "7d1b5eac97067e3fa469825b95981628cfc6bf86",
+  "source_main": "e894d0bc9117a7521c977d4ad41cdc9c2dfc0db8",
   "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO",
   "classification": "INFRASTRUCTURE_ONLY",
   "source_raw": {
@@ -464,10 +464,10 @@
     "inventory_digest_input_max": 524288,
     "git_source_trace_count": 2,
     "git_source_trace_each": 1048576,
-    "git_source_command_count_each": 766,
+    "git_source_command_count_each": 767,
     "git_source_check_cap_each": 5000,
     "preconsumption_stage_bytes": 7340032,
-    "git_source_predicate_count_each": 3637,
+    "git_source_predicate_count_each": 3641,
     "history_trace_count": 2,
     "history_trace_each": 1048576,
     "history_trace_predicate_cap_each": 1200,
@@ -499,11 +499,11 @@
     "replay": 0,
     "unresolved_wrapper_disposition": "If any selector unresolved, additional explicit SA decision R3_Q0_WRAPPER_DISPOSITION <wrapper_readonly_sha256> HOST_ONLY_UNCERTAINTIES_ACCEPTED; seven primary pins unchanged. No API compatibility inference.",
     "inventory": "Compact complete aggregate includes all raw/verify files, sidecars, archives, launcher evidence and marker, exact folder inventory and SHA256; pre/post rehash no fixture predicate replay",
-    "git_proof": "Section73 corrected exact HEAD/C2 token; six literal parent edges; schema V2 linked history and Git traces; source-only failure disposition checks, active release only, no replay"
+    "git_proof": "Section74 corrected HEAD/C2 token; seven literal parent edges; V2 history and Git traces; verified producer identity lifecycle with incremental admission provenance, active release only, no replay"
   },
   "failure": "Fail closed; first/secondary evidence; no automatic retry.",
-  "correction_parent": "c1f519ca6d59800b4b00200b3e6180d916e40874",
-  "correction": "SECTION73_FOCUSED_FAILURE_EVIDENCE_SOURCE_ONLY",
+  "correction_parent": "64e0e128cd7e146b05de41792f5927cfc88bc239",
+  "correction": "SECTION74_VERIFIED_PRODUCER_TRACE_PROVENANCE_SOURCE_ONLY",
   "original_proposed_unexecuted": 56,
   "focused_added": 11,
   "resource_reconciliation": {
@@ -518,7 +518,7 @@
     "pre_manifest_retained": 138,
     "archive_manifest": 1,
     "stage_final": 139,
-    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction. Section73: no additional positive or negative trace files requested; schema V2 replaces existing trace receipts, bounded disposition embedded in existing terminal/result/error context only. Successful 139 JSON/12 MAT/4 log=155 attempts,18 rejected,1 overflow,137 preterminal/138 premanifest/139 final unchanged. Six literal parent edges,766 commands/3637 checks per complete source trace. History trace caps 1MiB/1200 rows/8KiB value unchanged; schema validations only append a predicate row on failure. Existing caps on terminals/error/publication preserved, overflow fail closed. Native reserve 56.5625MiB unchanged; no host sizing proof."
+    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction. Section73: no additional positive or negative trace files requested; schema V2 replaces existing trace receipts, bounded disposition embedded in existing terminal/result/error context only. Successful 139 JSON/12 MAT/4 log=155 attempts,18 rejected,1 overflow,137 preterminal/138 premanifest/139 final unchanged. Six literal parent edges,766 commands/3637 checks per complete source trace. History trace caps 1MiB/1200 rows/8KiB value unchanged; schema validations only append a predicate row on failure. Existing caps on terminals/error/publication preserved, overflow fail closed. Native reserve 56.5625MiB unchanged; no host sizing proof. Section74: no added receipt names or actual fixtures. Producer/returned identity fields and provenance_error in existing negative terminal context only; at most 2 Q0 names per phase, 8 native pre/2 post; at most four incremental native admission identity tags and bounded 128 cause nodes/200 chars per identity tag. Seven ancestry edges,767 commands/3641 checks per complete source proof. 139 JSON/12 MAT/4 log,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final and all byte caps unchanged. Native reserve56.5625MiB unchanged. Existing serialization/aggregate guards fail closed; no host feasibility claim."
   },
   "section64_proposed_unexecuted": 63,
   "section65_additional": 4,
@@ -573,10 +573,11 @@
     "schema_git": "R3_C2_GIT_TRACE_V2",
     "last_completed_separate": true,
     "failed_predicate_only_observed": true,
-    "failed_trace_link": "exact receipt name + tagged producer exception + producer SHA256/bytes + readback + primary error identity",
+    "failed_trace_link": "unique name-specific producer claim extracted before disk observation; matching SHA256/bytes and primary error; returned PASS links independently checked",
     "dispositions": [
       "PASS",
       "FAILED",
+      "UNVERIFIED_PASS",
       "PARTIAL_NOT_RECORDED",
       "PARTIAL_UNATTRIBUTED",
       "PUBLICATION_FAILURE",
@@ -584,6 +585,15 @@
     ],
     "positive_file_delta": 0,
     "extra_fixture_delta": 0,
-    "actual": "NOT_RUN"
-  }
+    "actual": "NOT_RUN",
+    "producer_identity_tags": [
+      "R3:TraceIdentity",
+      "R3:TracePassIdentity"
+    ],
+    "producer_cause_nodes_max": 128,
+    "producer_identity_tag_chars_max": 200,
+    "intermediate_native_admission_provenance": "retain four returned readback-verified links before subsequent gates; attach PASS identity causes on admission failure; unbound observed PASS is UNVERIFIED_PASS",
+    "receipt_name_delta": 0
+  },
+  "section74_fixture_delta": 0
 }
