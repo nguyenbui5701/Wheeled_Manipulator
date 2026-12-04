@@ -1,0 +1,610 @@
+{
+  "schema": "R3_Q0_PLAN_V1",
+  "status": "PROPOSED_HELD",
+  "actual": "NOT_RUN",
+  "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
+  "source_main": "afe39ed43e86bcd4cad1daec61de3ae509fa500e",
+  "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO",
+  "classification": "INFRASTRUCTURE_ONLY",
+  "source_raw": {
+    "bytes": 977,
+    "sha256": "2d9785dccc4f9b3f381a596c7a446f4be948daa06a792cb80baa53f46f8d0b1d",
+    "matrix_uint16": [
+      [
+        110,
+        108,
+        112,
+        95,
+        102,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        110,
+        108,
+        112,
+        95,
+        103,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        110,
+        108,
+        112,
+        95,
+        103,
+        114,
+        97,
+        100,
+        95,
+        102
+      ],
+      [
+        110,
+        108,
+        112,
+        95,
+        104,
+        101,
+        115,
+        115,
+        95,
+        108
+      ],
+      [
+        110,
+        108,
+        112,
+        95,
+        106,
+        97,
+        99,
+        95,
+        103,
+        0
+      ]
+    ]
+  },
+  "decoder": {
+    "count": 24,
+    "positive": 4,
+    "negative": 20,
+    "cases": [
+      {
+        "id": "D01_ACTUAL_NUL",
+        "input": "char(M)",
+        "expected": true
+      },
+      {
+        "id": "D02_ASCII_SUFFIX",
+        "input": "char(M with all 0 ->32)",
+        "expected": true
+      },
+      {
+        "id": "D03_REORDER",
+        "input": "char(M([5 4 3 2 1],:))",
+        "expected": true
+      },
+      {
+        "id": "D04_PER_ROW_STYLE",
+        "input": "char(M with row1 cols6:10=32)",
+        "expected": true
+      },
+      {
+        "id": "D05_EMBED_NUL_VALID_TAIL",
+        "input": "char(M with (3,5)=0)",
+        "expected": false
+      },
+      {
+        "id": "D06_NUL_NONPAD_TAIL",
+        "input": "char(M with (1,8)=65)",
+        "expected": false
+      },
+      {
+        "id": "D07_EMBED_SPACE",
+        "input": "char(M with (3,5)=32)",
+        "expected": false
+      },
+      {
+        "id": "D08_MIXED_SUFFIX",
+        "input": "char(M with (1,10)=32)",
+        "expected": false
+      },
+      {
+        "id": "D09_BLANK_NUL",
+        "input": "char(M with row1 all0)",
+        "expected": false
+      },
+      {
+        "id": "D10_BLANK_SPACE",
+        "input": "char(M with row1 all32)",
+        "expected": false
+      },
+      {
+        "id": "D11_LEADING_NUL",
+        "input": "char(M with (1,1)=0)",
+        "expected": false
+      },
+      {
+        "id": "D12_LEADING_SPACE",
+        "input": "char(M with (1,1)=32)",
+        "expected": false
+      },
+      {
+        "id": "D13_UNKNOWN",
+        "input": "char(M with (1,5)=113)",
+        "expected": false
+      },
+      {
+        "id": "D14_DUPLICATE",
+        "input": "char(M([1 1 3 4 5],:))",
+        "expected": false
+      },
+      {
+        "id": "D15_MISSING",
+        "input": "char(M(1:4,:))",
+        "expected": false
+      },
+      {
+        "id": "D16_EXTRA",
+        "input": "[char(M);char(M(1,:))]",
+        "expected": false
+      },
+      {
+        "id": "D17_FLATTEN",
+        "input": "reshape(char(M),1,[])",
+        "expected": false
+      },
+      {
+        "id": "D18_NUMERIC",
+        "input": "M uint16 not char",
+        "expected": false
+      },
+      {
+        "id": "D19_STRING",
+        "input": "string(expected)",
+        "expected": false
+      },
+      {
+        "id": "D20_CELL",
+        "input": "expected cell",
+        "expected": false
+      },
+      {
+        "id": "D21_OVERSIZE",
+        "input": "repmat(char(M),4,1)",
+        "expected": false
+      },
+      {
+        "id": "D22_3D",
+        "input": "cat(3,char(M),char(M))",
+        "expected": false
+      },
+      {
+        "id": "D23_EMPTY",
+        "input": "empty char",
+        "expected": false
+      },
+      {
+        "id": "D24_NEWLINE",
+        "input": "char(M with (3,10)=10)",
+        "expected": false
+      }
+    ]
+  },
+  "other": {
+    "count": 43,
+    "cases": [
+      {
+        "id": "Q0_I01",
+        "input": "char(M)",
+        "expected": "valid; exact typed roundtrip"
+      },
+      {
+        "id": "Q0_I02",
+        "input": "cat(3,A,A)",
+        "expected": "NATIVE:Inventory; invalid normalized; exact typed roundtrip"
+      },
+      {
+        "id": "Q0_I03",
+        "input": "expected cell",
+        "expected": "NATIVE:Inventory; invalid normalized; exact typed roundtrip"
+      },
+      {
+        "id": "Q0_I04",
+        "input": "string(expected)",
+        "expected": "NATIVE:Inventory; invalid normalized; exact typed roundtrip"
+      },
+      {
+        "id": "Q0_I05",
+        "input": "repmat('x',40,40)",
+        "expected": "NATIVE:Inventory; invalid normalized; R3:TypedBound metadata shape 40x40"
+      },
+      {
+        "id": "Q0_J01",
+        "input": "zeros(2,2,2)",
+        "expected": "FASTPUB:Plain and adapter rejection; no destination/partial"
+      },
+      {
+        "id": "Q0_J02",
+        "input": "NaN",
+        "expected": "FASTPUB:Plain and adapter rejection; no destination/partial"
+      },
+      {
+        "id": "Q0_J03",
+        "input": "1+2i",
+        "expected": "FASTPUB:Plain and adapter rejection; no destination/partial"
+      },
+      {
+        "id": "Q0_J04",
+        "input": "sparse(1)",
+        "expected": "FASTPUB:Plain and adapter rejection; no destination/partial"
+      },
+      {
+        "id": "Q0_J05",
+        "input": "uint64(2^53)",
+        "expected": "FASTPUB:Plain and adapter rejection; no destination/partial"
+      },
+      {
+        "id": "Q0_J06",
+        "input": "string(missing)",
+        "expected": "FASTPUB:Plain and adapter rejection; no destination/partial"
+      },
+      {
+        "id": "Q0_J07",
+        "input": "repmat('x',1,65536)",
+        "expected": "R3:JSONBound; no destination"
+      },
+      {
+        "id": "Q0_S01",
+        "input": "registration requested/name nlp_f, CallbackInternal,n_in=2,n_out=1,exact=true all",
+        "expected": true
+      },
+      {
+        "id": "Q0_S02",
+        "input": "registration same except MXFunction",
+        "expected": false
+      },
+      {
+        "id": "Q0_S03",
+        "input": "all five n_call=1,t_wall=.001,t_proc=.001",
+        "expected": true
+      },
+      {
+        "id": "Q0_S04",
+        "input": "stats missing t_proc_nlp_f",
+        "expected": false
+      },
+      {
+        "id": "Q0_S05",
+        "input": "stats n_call_nlp_f=.5",
+        "expected": false
+      },
+      {
+        "id": "Q0_S06",
+        "input": "stats extra n_call_nlp_unknown=1",
+        "expected": false
+      },
+      {
+        "id": "Q0_S07",
+        "input": "return x=[0;1],f=2,g=0,lam_x=[0;0],lam_g=2,nx=2,ng=1",
+        "expected": true
+      },
+      {
+        "id": "Q0_S08",
+        "input": "return missing g",
+        "expected": false
+      },
+      {
+        "id": "Q0_S09",
+        "input": "return f=NaN",
+        "expected": false
+      },
+      {
+        "id": "Q0_S10",
+        "input": "ledger T=A=success=ones(1,5),R=failed=zeros(1,5)",
+        "expected": true
+      },
+      {
+        "id": "Q0_S11",
+        "input": "ledger R(1)=1 inconsistent",
+        "expected": false
+      },
+      {
+        "id": "Q0_S12",
+        "input": "terminal SYNTHETIC_SCHEMA_FIXTURE,cleanup_pass=true,post_identity_pass=true,retry_count=0",
+        "expected": true
+      },
+      {
+        "id": "Q0_S13",
+        "input": "terminal retry_count=1",
+        "expected": false
+      },
+      {
+        "id": "Q0_M01",
+        "input": "D22 char 5x10x2,M uint16,string(expected),cell expected,[NaN Inf -Inf -0.0]",
+        "expected": "MAT exact isequaln + numeric bit readback"
+      },
+      {
+        "id": "Q0_M02",
+        "input": "zeros(1,130000)",
+        "expected": "R3:MATBound; no destination or work MAT"
+      },
+      {
+        "id": "Q0_L01",
+        "input": "SYNTHETIC_SCHEMA_FIXTURE + LF",
+        "expected": "exact UTF-8 readback/hash"
+      },
+      {
+        "id": "Q0_L02",
+        "input": "repmat('x',1,2^21+1)",
+        "expected": "NATIVE:TranscriptBound; metadata length/hash; full log absent"
+      },
+      {
+        "id": "Q0_F01",
+        "input": "existing new JSON sentinel, MException Q0:Primary, duplicate write",
+        "expected": "FASTPUB:Exists secondary; primary retained; sentinel hash unchanged"
+      },
+      {
+        "id": "Q0_F02",
+        "input": "existing new fatal JSON; reason Q0:Primary,T=A=failed=[1 0 0 0 0],R=success=zeros(1,5)",
+        "expected": "fatal writer returns empty; fault retains first; FASTPUB:Exists; sentinel unchanged"
+      },
+      {
+        "id": "Q0_F03",
+        "input": "existing new MAT sentinel; raw duplicate, independent synthetic account and log",
+        "expected": "R3:MATExists first; account/log each written once; no retry; original hash unchanged"
+      },
+      {
+        "id": "Q0_R01",
+        "input": "Full registration nlp_f CallbackInternal; 2/1 arity; x,p,f names; x dims[2 1],p/f dims[1 1]; nnz 2/1/1; typed raw name/type/arity/names/sparsity equality/dims/nnz, all exact=true",
+        "expected": "Full typed JSON publication/readback and registration_readback=true"
+      },
+      {
+        "id": "Q0_R02",
+        "input": "R01, raw first input name string('x') rather than char 'x'; row.pass=false",
+        "expected": "Full payload roundtrip, registration_readback=false; no native qualification"
+      },
+      {
+        "id": "Q0_P01",
+        "input": "Synthetic expected first fatal NATIVE:FixtureTrial; all five native calls 1, wall/cpu .001; complete native and forwarded stats identical incl success=false,status SYNTHETIC_SCHEMA_FIXTURE, iter_count=1, iterations.obj=[2;1]; both read true, equal true; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Independent projection=true; full account eligible=false, matching counters; raw MAT and diagnostic JSON links exact; not solver acceptance; exact stable accounting/fatal fields and chronological timepoint admission. Subchecks reject backwards elapsed=1, a consistent mutated oracle2 T/A/success=2, and altered first.oracle=2."
+      },
+      {
+        "id": "Q0_P02",
+        "input": "P01 with forwarded.t_wall_nlp_f=.002, equal=false; native counters still match; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false; first fatal unchanged, full account and diagnostic evidence; exact stable accounting/fatal fields and chronological timepoint admission."
+      },
+      {
+        "id": "Q0_P03",
+        "input": "P01 with forwarded read=false, forwarded struct(), equal=false, secondary Q0:Forwarded / Synthetic forwarded read failure; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false despite matching native counts; first fatal unchanged; full secondary evidence; exact stable accounting/fatal fields and chronological timepoint admission."
+      },
+      {
+        "id": "Q0_P04",
+        "input": "P01 with native read=false, native struct(), equal=false, secondary Q0:Native / Synthetic native read failure; forwarded valid; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false; stats_known/counts_match=false; independent forwarded read retained; exact stable accounting/fatal fields and chronological timepoint admission."
+      },
+      {
+        "id": "Q0_P05",
+        "input": "P01 with forwarded missing t_proc_nlp_f, equal=false; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false; native counters still match; missing forwarded schema gate; exact stable accounting/fatal fields and chronological timepoint admission."
+      },
+      {
+        "id": "Q0_P06",
+        "input": "Full started nonfatal ledger; T=A=success=ones(1,5), R=failed=zeros, first=[], eligible/reconciled true; pre=1.25s, frozen reconcile snapshot=1.75s; matching complete stats and forwarded; same synthetic log.",
+        "expected": "Account eligible true, phase UNCHANGED, projection true, no latch. Subchecks reject backwards elapsed=1, consistent oracle2 counter mutation, and fabricated first fatal transition."
+      },
+      {
+        "id": "Q0_P07",
+        "input": "P06 but native and forwarded n_call_nlp_f=2, ledger T(1)=1; synthetic adapter records frozen reconcile latch and later snapshot=2s.",
+        "expected": "Independent projection equality true, counts_match=false, account eligible=false, transition RECONCILE_HOLD, exactly1 latch ACCOUNTING_OR_NATIVE_STATUS_HOLD oracle0 with exact pre counters; mandatory projection admission false, evidence readback valid."
+      },
+      {
+        "id": "Q0_E01",
+        "input": "Two complete synthetic R1 capture structs: identical stable path/CWD/handles/warnings/diary, verified absence and zero inmem; nine resolution rows; second first which_raw='Not on MATLAB path' instead of empty char, exact corresponding size.",
+        "expected": "Semantic equality true via frozen R1 predicate on JSON-decoded captures, both fresh; raw representations distinct."
+      },
+      {
+        "id": "Q0_E02",
+        "input": "E01 with second cwd=SYNTHETIC_CHANGED_CWD.",
+        "expected": "Semantic equality false, both fresh. No historical R1 replay."
+      }
+    ]
+  },
+  "total": 67,
+  "pure_parser_count": 14,
+  "wrapper_identity_count": 10,
+  "actual_casadi_calls": 0,
+  "actual_mex_calls": 0,
+  "actual_graph_calls": 0,
+  "actual_optimizer_calls": 0,
+  "replay_accepted_historical": 0,
+  "limits": {
+    "routine_json_max": 140,
+    "routine_json_bytes": 65536,
+    "mat_retained_max": 10,
+    "mat_attempts": 12,
+    "mat_bytes": 1048576,
+    "mat_temporary_extra_bytes": 1048576,
+    "log_retained_max": 3,
+    "log_attempts": 4,
+    "log_bytes": 2097152,
+    "source_proof_each": 1048576,
+    "history_proof_each": 131072,
+    "session_each": 2097152,
+    "terminal_bytes": 262144,
+    "stage_bytes": 25165824,
+    "raw_bytes": 67108864,
+    "stage_zip_bytes": 29360128,
+    "outer_zip_bytes": 3145728,
+    "bundle_bytes": 37748736,
+    "transport_zip_bytes": 41943040,
+    "archive_absolute_bytes": 536870912,
+    "physical_bytes": 234881024,
+    "free_disk_min": 2000000000,
+    "available_ram_min": 2147483648,
+    "json_attempts_exact": 139,
+    "overflow_json_exact": 1,
+    "expected_rejected_attempts": 18,
+    "preterminal_retained_exact": 137,
+    "pre_manifest_retained_exact": 138,
+    "stage_final_retained_exact": 139,
+    "stage_retained_max": 156,
+    "manifest_reserved_bytes": 262144,
+    "external_return_reserve": 3145728,
+    "inventory_entries_max": 512,
+    "inventory_digest_input_max": 524288,
+    "git_source_trace_count": 2,
+    "git_source_trace_each": 1048576,
+    "git_source_command_count_each": 768,
+    "git_source_check_cap_each": 5000,
+    "preconsumption_stage_bytes": 7340032,
+    "git_source_predicate_count_each": 3645,
+    "history_trace_count": 2,
+    "history_trace_each": 1048576,
+    "history_trace_predicate_cap_each": 1200,
+    "history_trace_value_cap": 8192,
+    "history_zip_member_cap": 2097152,
+    "history_zip_decompressed_cap": 8388608
+  },
+  "phases": [
+    "Exact detached source/host/session/history/markers; classify old Q0 sibling by exact role, C1 generated only, bounded named history trace and mandatory Windows production Git/source gate before marker",
+    "pure parser + read-only pinned wrapper signatures",
+    "14 exact parser source identity rows; 10 exact wrapper identity rows with per-selector match counts/signatures or explicit unresolved disposition; no API/MEX",
+    "exclusive marker",
+    "24 decoder cases, exact frozen full receipt fields + typed input reconstruction",
+    "43 other infrastructure fixtures incl R01-R02/P01-P07/E01-E02; full production typed payloads, pre/post reconciliation phase/clock and frozen R1 semantic session pair.",
+    "Restore session; exact source/history postproof and linked identical history and Git traces",
+    "nested stage/outer ZIP, bundle and pre-entry launcher evidence; CRC/SHA readback",
+    "external Q0_RETURN.json and LAUNCHER_RETURN.json; SA actual review"
+  ],
+  "native_inheritance": {
+    "release_fields": [
+      "R3_Q0_ATTEMPT",
+      "R3_Q0_RETURN_SHA256",
+      "R3_Q0_LAUNCHER_SHA256",
+      "R3_Q0_ARCHIVE_SHA256",
+      "R3_Q0_PID",
+      "R3_Q0_ACCEPTED <head> <manifest_sha256>",
+      "R3_Q0_MARKER_SHA256"
+    ],
+    "replay": 0,
+    "unresolved_wrapper_disposition": "If any selector unresolved, additional explicit SA decision R3_Q0_WRAPPER_DISPOSITION <wrapper_readonly_sha256> HOST_ONLY_UNCERTAINTIES_ACCEPTED; seven primary pins unchanged. No API compatibility inference.",
+    "inventory": "Compact complete aggregate includes all raw/verify files, sidecars, archives, launcher evidence and marker, exact folder inventory and SHA256; pre/post rehash no fixture predicate replay",
+    "git_proof": "Section75 corrected HEAD/C2 token; eight literal parent edges; V2 traces and Section74 verified producer identity lifecycle unchanged except disjoint ordinary diagnostic identifiers; active release only, no replay"
+  },
+  "failure": "Fail closed; first/secondary evidence; no automatic retry.",
+  "correction_parent": "0355b0fbe66411a3e336d976f7038124620acd85",
+  "correction": "SECTION75_MINIMAL_IDENTIFIER_NAMESPACE_SOURCE_ONLY",
+  "original_proposed_unexecuted": 56,
+  "focused_added": 11,
+  "resource_reconciliation": {
+    "json_attempts": 139,
+    "mat_attempts": 12,
+    "log_attempts": 4,
+    "rejected": 18,
+    "overflow": 1,
+    "successful_json": 124,
+    "successful_mat": 10,
+    "successful_log": 3,
+    "pre_manifest_retained": 138,
+    "archive_manifest": 1,
+    "stage_final": 139,
+    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction. Section73: no additional positive or negative trace files requested; schema V2 replaces existing trace receipts, bounded disposition embedded in existing terminal/result/error context only. Successful 139 JSON/12 MAT/4 log=155 attempts,18 rejected,1 overflow,137 preterminal/138 premanifest/139 final unchanged. Six literal parent edges,766 commands/3637 checks per complete source trace. History trace caps 1MiB/1200 rows/8KiB value unchanged; schema validations only append a predicate row on failure. Existing caps on terminals/error/publication preserved, overflow fail closed. Native reserve 56.5625MiB unchanged; no host sizing proof. Section74: no added receipt names or actual fixtures. Producer/returned identity fields and provenance_error in existing negative terminal context only; at most 2 Q0 names per phase, 8 native pre/2 post; at most four incremental native admission identity tags and bounded 128 cause nodes/200 chars per identity tag. Seven ancestry edges,767 commands/3641 checks per complete source proof. 139 JSON/12 MAT/4 log,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final and all byte caps unchanged. Native reserve56.5625MiB unchanged. Existing serialization/aggregate guards fail closed; no host feasibility claim. Section75: exactly three ordinary diagnostic identifier substitutions; no receipt/fixture/schema or cap delta. Eight literal ancestry edges,768 commands/3645 checks per complete source proof; launcher range116..119. 139 JSON/12 MAT/4 log,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final; all existing caps/native reserve56.5625MiB unchanged."
+  },
+  "section64_proposed_unexecuted": 63,
+  "section65_additional": 4,
+  "retired_token": {
+    "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
+    "status": "RETIRED_UNCONSUMED",
+    "pid": 16112,
+    "consumed": false,
+    "accepted_fixtures": 0
+  },
+  "section68_fixture_delta": 0,
+  "retired_tokens": [
+    {
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
+      "status": "RETIRED_UNCONSUMED",
+      "pid": 16112,
+      "consumed": false,
+      "accepted_fixtures": 0
+    },
+    {
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
+      "status": "RETIRED_UNCONSUMED",
+      "pid": 7780,
+      "consumed": false,
+      "accepted_fixtures": 0
+    }
+  ],
+  "section72_fixture_delta": 0,
+  "historical_archive_roles": {
+    "old_q0_generated": {
+      "bytes": 48132,
+      "sha256": "a8a4fa2737a4166e0d086d719dae5cffe6a32a344a7f153551e99342b194509f"
+    },
+    "old_q0_combined": {
+      "bytes": 267043,
+      "sha256": "a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358",
+      "regular": 43,
+      "directories": 6,
+      "manifest_rows": 13
+    },
+    "c1_generated": {
+      "bytes": 53521,
+      "sha256": "8c1ddef876cad99eb2aad1fa2283e788e942d42bcd81c477cb190dee888c95f9",
+      "regular": 9,
+      "manifest_rows": 13
+    },
+    "unknown": "HOLD_BEFORE_MARKER"
+  },
+  "section73_fixture_delta": 0,
+  "failure_evidence": {
+    "schema_history": "R3_C2_HISTORY_TRACE_V2",
+    "schema_git": "R3_C2_GIT_TRACE_V2",
+    "last_completed_separate": true,
+    "failed_predicate_only_observed": true,
+    "failed_trace_link": "unique name-specific producer claim extracted before disk observation; matching SHA256/bytes and primary error; returned PASS links independently checked",
+    "dispositions": [
+      "PASS",
+      "FAILED",
+      "UNVERIFIED_PASS",
+      "PARTIAL_NOT_RECORDED",
+      "PARTIAL_UNATTRIBUTED",
+      "PUBLICATION_FAILURE",
+      "VALIDATION_FAILURE"
+    ],
+    "positive_file_delta": 0,
+    "extra_fixture_delta": 0,
+    "actual": "NOT_RUN",
+    "producer_identity_tags": [
+      "R3:TraceIdentity",
+      "R3:TracePassIdentity"
+    ],
+    "producer_cause_nodes_max": 128,
+    "producer_identity_tag_chars_max": 200,
+    "intermediate_native_admission_provenance": "retain four returned readback-verified links before subsequent gates; attach PASS identity causes on admission failure; unbound observed PASS is UNVERIFIED_PASS",
+    "receipt_name_delta": 0,
+    "reserved_producer_identity_tags": [
+      "R3:TraceIdentity",
+      "R3:TracePassIdentity"
+    ],
+    "ordinary_identity_diagnostic_ids": [
+      "R3:TraceReadbackIdentity",
+      "R3:TraceReadbackMutation",
+      "R3:ObservedTraceIdentity"
+    ],
+    "identifier_namespace_closure": "Section75: only producer constructors use reserved tags; ordinary readback/observed validation never parsed as provenance; name-specific TraceValidation and primary/secondary unchanged"
+  },
+  "section74_fixture_delta": 0,
+  "section75_fixture_delta": 0
+}

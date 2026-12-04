@@ -1,0 +1,1701 @@
+{
+  "schema": "NLP_NATIVE_V1_R3_SECTION75_Q0_C2_SOURCE_ONLY_V8",
+  "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
+  "source_main": "afe39ed43e86bcd4cad1daec61de3ae509fa500e",
+  "source_go_comment": 7412861809,
+  "actual_review": 6186864726,
+  "backend": "N0_FAST_A_AD_IPOPT_NATIVE_V1",
+  "runtime": "PROPOSED_HELD",
+  "proposed_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO",
+  "q0_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO",
+  "active_runtime_tokens": 0,
+  "requires_explicit_owner_runtime": true,
+  "actual_MATLAB": "NOT_RUN",
+  "final_tree_count": 193,
+  "self_excluded": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json",
+  "preserved": [
+    {
+      "path": "Design/CONTROL_DESIGN.md",
+      "blob": "5985540d427e64ffce8fd5408e93bde4bcdc3b87",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/ORIGINAL_CODE_AUDIT.md",
+      "blob": "319e57d55616c3a9619dc5a88b26eeca429e3400",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/PAPER_ANALYSIS.md",
+      "blob": "6e196ecdbd8d7edf0d0f6ccd64d1efb1ef35f154",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/README.md",
+      "blob": "5aba1dfe96fbda993a3fb247607dc483c4b33506",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/REQUIREMENTS.md",
+      "blob": "60adf03c113e58b75ba4926c4e7a37cfa0d2ae46",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/RULES.md",
+      "blob": "15777b53647279b3eee279a8f6464b6a9b5b6fbf",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T001_SA_ACCEPTANCE.md",
+      "blob": "760b67010abfb676b7bc03036c03e1ffd2b0fd37",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T002_EQUATION_VERIFICATION.md",
+      "blob": "a45d8188dba73ef9c7c69941e20812f645efbf58",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T002_SA_ACCEPTANCE.md",
+      "blob": "ac6a7d2830b5c5b4a7113a4e1b801f6342661ac9",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T003_BASELINE_DESIGN.md",
+      "blob": "22938691591a50a15010aa29ed1af1bf0ea396b9",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T003_R2_EVIDENCE_DESIGN.md",
+      "blob": "ed15b1269bc01503ce4b4f0c394f9154b50d1062",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T004_NMPC_DESIGN.md",
+      "blob": "e934d51aee9189ee0867dd5df73c62b67aeaa2ff",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/T004_T005_READINESS.md",
+      "blob": "86d1ed78b6957bd6b29964b4a3ba0a712399b231",
+      "mode": "100644"
+    },
+    {
+      "path": "Design/VERIFICATION_PLAN.md",
+      "blob": "5fbfcad53dc77011f137fc31bd10a1e92dcdf7bd",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/L20_REVIEW.md",
+      "blob": "30bccda2a806a9ded37985270862adf2f4c74082",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/L50_EVIDENCE_MANIFEST.json",
+      "blob": "6944a642fdc2bbe1cbf58ef7419b1f566ce2ca35",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/L50_REVIEW.md",
+      "blob": "363f4d114a3d9fc854ff62ccd9d5a735aed20cb0",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/STATIC_AUDIT.md",
+      "blob": "1468c410553071e4118e4f38b12ced2c662919be",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T001/static_manifest.json",
+      "blob": "296da279d72028772bf85a0693a9698cc3a4686f",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/independent_audit.log",
+      "blob": "81daa3ec9040d956451d6c4f9421faa8a4d772d7",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/INDEPENDENT_AUDIT.md",
+      "blob": "b3a696676763dbb647cc998ada254e09682ca40e",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/NUMERICAL_HOLD.md",
+      "blob": "0d9a924a2d81938bc8d030f42f323f6b0a4a6d97",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R1_NEAR_RESIDUALS.csv",
+      "blob": "0e4960e5e4c0036e841c56556f8cbd7c3616d49c",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R1_OFFLINE_SUMMARY.log",
+      "blob": "6f158024fb91d56b46ac510ecd2a7fd6af7acbf7",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R1_REVIEW.md",
+      "blob": "80323886a340ed590882061a1e3b4cb0779def31",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R2_RUNTIME_MANIFEST.json",
+      "blob": "720acab2eef871594e322ffde3d28694b4ccff9f",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T002/R2_RUNTIME_REVIEW.md",
+      "blob": "75dd69215840c14f63948a30665d1b9baeae630a",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/DEPENDENCY_MANIFEST.json",
+      "blob": "0c824a09127f88cd709e10a73348226fc95c3ca6",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_PUB_MANIFEST.json",
+      "blob": "eaa983426fb309e3c3e9bee4bbc6272e55612371",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_PUB_READINESS.md",
+      "blob": "db3547bd7f38276ac060d95b38ca9d8bde37a089",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_MANIFEST.json",
+      "blob": "b5daac9f716214919e8ad41008f80fda21dc3295",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R1_MANIFEST.json",
+      "blob": "36abf42483920a9b810c861de89e16ae54ee0b16",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R1_READINESS.md",
+      "blob": "575f9e284e87c4270f63794c4bc8d1691a156d38",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R2_MANIFEST.json",
+      "blob": "c40ea1e2d059c7bf2477a64e3d5a7f182823621c",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_R2_READINESS.md",
+      "blob": "47a10b052ffc892f67db0c68f31ac88067ce933b",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5A_READINESS.md",
+      "blob": "34778d5494174e10b4671f4a05aed81edcba6b45",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V1_MANIFEST.json",
+      "blob": "278b40b2f0581aa8c4f886d8589e821d7a42de14",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V1_READINESS.md",
+      "blob": "0284ae8589dc6e2192c03232d31629f068f6c1fb",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V2_MANIFEST.json",
+      "blob": "5bde6957c6072f38159fd51d3f84fcf0e78c2a17",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V2_READINESS.md",
+      "blob": "99dbe7bfe77cbad877cd3793f117cd5940e06988",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V21_MANIFEST.json",
+      "blob": "2af7c0f0dd8efc491f42d75a712136a65fa7a211",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V21_READINESS.md",
+      "blob": "123081b5177c73ac82e903317099b1014af6ecee",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V22_MANIFEST.json",
+      "blob": "097aa5caddd9ec13bc1efac21d07852d575bb82f",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_FWI_V22_READINESS.md",
+      "blob": "5d128095f64a235a7e9251dabbdf64cf68c09893",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_MANIFEST.json",
+      "blob": "fee99c02af98f3963e88ce9a3fc620c98e622f29",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_MANIFEST.json",
+      "blob": "41f62a09ddd80fb7a1ca60b9aee7c8665dc35d5d",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R1_MANIFEST.json",
+      "blob": "a2f220b973e0f1ce983a7b2dd88a5405b8602ce7",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R1_READINESS.md",
+      "blob": "b94d2002ce2df0648f004e8c0882ee13d0d5293f",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R2_MANIFEST.json",
+      "blob": "4c838abba357a81970108dede8411bbb121e2c5d",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R2_READINESS.md",
+      "blob": "59bea51090c5604c2be29bdf713c9ae7b625f762",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_READINESS.md",
+      "blob": "a12eb1cd1bcbbc99b073ff045dbcf6de0ba0a71d",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_READINESS.md",
+      "blob": "6c88e7c5982fddd1fdf4455f0e9d4ce5a192227c",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/FIXTURE_MANIFEST.json",
+      "blob": "493cc1c04768452690ff80c7062cf8c40c8b0156",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/OFFLINE_ANALOGUE_SUMMARY.json",
+      "blob": "c23f2ce5aa36c7ea0e261ec226ba2b252b1d6270",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/OFFLINE_READINESS.md",
+      "blob": "a35d9c417de759c2912598aaaa21e5720bc9722d",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FAST_A/SOURCE_MANIFEST.json",
+      "blob": "74ef0f104c0fab49b9b1da8076329742e0d7025b",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/FIXTURE_MANIFEST.json",
+      "blob": "157e73be64c5e958bf6af788deb871e6794925b9",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/OFFLINE_READINESS.md",
+      "blob": "4a37714ceecf90ad26df5dfe57f04375fe3a9419",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q12_R1_CONTINUATION.json",
+      "blob": "68fbaa2752a0d8234f124bc7cbff3fe58712e07a",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q12_R1_STATIC_REPORT.md",
+      "blob": "794bcfb8d120cef00a311fcb18197ac55165ed09",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q34_R1_CARRY_FORWARD.json",
+      "blob": "a97e7169f38db0fd55cab158871d317f7766c4a9",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/Q34_R1_STATIC_REPORT.md",
+      "blob": "133e79ede4a40073bdbdf93d78e90cf58fcaa174",
+      "mode": "100644"
+    },
+    {
+      "path": "Results/T004/SOURCE_MANIFEST.json",
+      "blob": "c2c675ea22ba2417c3b5967617487089ef7176d6",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/CONTINUATION.md",
+      "blob": "d05f8525418595c17c8438754b9a286eec52bbfb",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/README.md",
+      "blob": "64fbc9aa02c466601755895a98132623bde15dc9",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_inventory.m",
+      "blob": "a3d2e4a458ba1c19810e1391a92dce8c9834f139",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_json.m",
+      "blob": "95d90ca8ac6045d22543ff0237f40d0edac2dc9f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_l20_worker.m",
+      "blob": "c433fcb43572c6c64672319d943f6a0d2f6f1ce0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_l50_worker.m",
+      "blob": "c3cc03f84b13df966eaf76b8ec66e0f823745019",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_metrics.m",
+      "blob": "ea2ae947f306eac4e549211740c43f4157f6c754",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_postprocess.m",
+      "blob": "7338c060a6bbbd007c1ce4eae2e641df59fa5b71",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_review_worker.m",
+      "blob": "7da597055f6cc1b3a855e50f0b8d8b48d738b960",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_run_l20.m",
+      "blob": "aea9bd8bc28b51e78f4e07c77368e24d2d4d2cd4",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_run_l50.m",
+      "blob": "85040d5308cf57a199386929fe01445149bc17a2",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/baseline_audit/t001_sha256.m",
+      "blob": "7821d289f7188f92d46e8c4815ef9b8cb20c884f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_cache.m",
+      "blob": "13f579b06dbf2253d2e1fa9efa65199f9a72f2a5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_init.m",
+      "blob": "78f3932faaac1a8628baee421d25eda28bca3ea0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_solve.m",
+      "blob": "7782d72b06d0e96c9c7ef443cb2c0e253416f7d2",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v2_init.m",
+      "blob": "04c5221a21cc813c5c51833c1dd86b2e9a24a692",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v2_solve.m",
+      "blob": "cecacdad7d2f6693de4529f4190d4cdd5ba425a1",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v21_init.m",
+      "blob": "ad2efd4ed084f29c79d1cf2610b12dd6691f595c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v21_solve.m",
+      "blob": "6b7368f0ec01f26312f038576d5796ec1ee831ea",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v22_init.m",
+      "blob": "0926e85ea7fd290112f860f07786d19559d94898",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_fwi_v22_solve.m",
+      "blob": "89f6282ada9ad101ac22a2a5d6b7bb6e72497101",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_graph.m",
+      "blob": "a692c9f6b0ac65883345e39e16feee030447f320",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_build.m",
+      "blob": "67ffd92c86c96376e9149be72592990aa79c167e",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_cache.m",
+      "blob": "cfac6049bed6ab5e5b79be2ff1875b9a8d1e633e",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_guard.m",
+      "blob": "7a71d65854d6df59dba251c708ec4ab57028255a",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_hessian.m",
+      "blob": "0e2c528de5c46ee2586f7ba4ed7a8f96a9a00e62",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_ledger.m",
+      "blob": "e6f841d072f44e229e3cc29189eafb37c0233034",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_oracle.m",
+      "blob": "b3f62d11ee8a085f1e9e73a0619eda2e93f2096e",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r1_build.m",
+      "blob": "d13339a726d1821824e6e2b65bbb430f95a56c46",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r1_inventory.m",
+      "blob": "52b55ced6bafcff1c048ffa21765e947351eaa31",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r2_build.m",
+      "blob": "38044920e57ac676b901a1d41805cb0ac9a1706d",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r2_inventory.m",
+      "blob": "a9ae1d8c851cce924b4040fc7ba2b4d74efeeb97",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_reconcile.m",
+      "blob": "9f0588411425fac3e92c659f421f809074fe531c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_status.m",
+      "blob": "01953ec3183db303fbe1348131b5e99842fd54ad",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_solve.m",
+      "blob": "36bac44441f3e95d875724a2502e42d9ec8c2887",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_admission.m",
+      "blob": "687c4f04d5da2309b1ed71884eac8dc198e71be5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_config.m",
+      "blob": "1081e38cedd6c7924dfafa2824bdb79e88cd4d63",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_constraints.m",
+      "blob": "36fad4c12a9ed41497ec52447a772f8ded2da932",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_cost.m",
+      "blob": "10416e8d2dd99699223cf7e4d927f478616409c9",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_options.m",
+      "blob": "64781cda40045e51d10ac41c691b4f919debd9c6",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_predict.m",
+      "blob": "6d812a8c7d9ca9654d30e13493a8c2860ec82b8c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solve.m",
+      "blob": "4554b5ec604935992fe36196128c35fc31a4e533",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_solver_call.m",
+      "blob": "adaf89a42d5bbdba8202c137dbdcd970a68ccada",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_verify_solution.m",
+      "blob": "1867331c314dc59d3e65568f5aec0c70cb60345f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/controllers/nmpc/n0_warm_start.m",
+      "blob": "6e27c2b65310f0ebfdc0e5f0383849b04f4c5848",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_dependency.m",
+      "blob": "dc1c26fb42d2221c91f50588d5ec63fcaeb94ccd",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_entry.m",
+      "blob": "5956a9a1fd94830a7f45b3948cd1fe60b628a582",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_offline_entry.m",
+      "blob": "01c271a2756620ff325240c9f38cfa780add8ed7",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_offline_run.m",
+      "blob": "79562f3171038aed4c244c9cd1b949effca3c717",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v2_offline_entry.m",
+      "blob": "c5f47f36277691fb9857ee949896969ae197cfda",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v2_offline_run.m",
+      "blob": "9f027a28a59f6f647eba0222d063853d42b0b9fd",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v21_offline_entry.m",
+      "blob": "2dcc5e12f63dc1a27be3ccd77701b4bb99018a15",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v21_offline_run.m",
+      "blob": "2507694146aa384a029417263eda15817919702c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v22_offline_entry.m",
+      "blob": "260596529cfe025c4fad9ebbeffdbeb60f24b032",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_fwi_v22_offline_run.m",
+      "blob": "e090ad91faf26c3fa3af98d8f7a14c3a0b763309",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_invoke.m",
+      "blob": "0e78ee8477e8eec30ea45578328bada4c1f477d7",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_offline_entry.m",
+      "blob": "83157bd96686614c8bc5393a5c73bed86afd9df5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_offline_run.m",
+      "blob": "09a12674ee156bf2204c83053b4a914d1e0bc86c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_qualify.m",
+      "blob": "cd3a05902a19b5e9aeaf6b1e1a21af806b41e979",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r1_offline_entry.m",
+      "blob": "f4e9c036d9d97662dd3bfcf8f0759731101a35c5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r1_offline_run.m",
+      "blob": "35d560c5b9ab83c474254295b97a065c744dc877",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r1_qualify.m",
+      "blob": "a4994bf96d7d021f320bd1c8bbd897c796fbe370",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r1_session.m",
+      "blob": "b8eb8caf477aa36614b623014fc16bba1467bc36",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r2_offline_entry.m",
+      "blob": "85e075d1b4dce80d268e8b06ace8b2f13dd96712",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r2_offline_run.m",
+      "blob": "af916710eddfd3b2a252fb34291c2c28bd89bc6d",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r2_qualify.m",
+      "blob": "6e2124eed6827e26be6409271708506f356439a7",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_pub.m",
+      "blob": "a960204195397c89c4d4c03e2d15e8af66e29238",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5a_entry.m",
+      "blob": "ab78cf88f955035f799a0a28aa7f5b0198e090d0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5a_run.m",
+      "blob": "979c3245f3ae9b1cbd57e577f4e8192bf36b9a1e",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5b_entry.m",
+      "blob": "232a98415ac424973658093c19e07e5032f910c3",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_q5b_run.m",
+      "blob": "82193ac5b0169a39a1f634acd55da68a9391ad96",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_clusters.m",
+      "blob": "786f389394f31e8ee379903e551fb39d192d3ff0",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_entry.m",
+      "blob": "83d213deb588b8363ef34359898506e507abd1e5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_io.m",
+      "blob": "f1bc92e2c0e81fcba119f0188558d8ba0859ebcb",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_observe.m",
+      "blob": "8989be45557b10da29ecc094109a040cc9da4254",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_plot.m",
+      "blob": "57bbe1e1aacb2976747acdf73a597faba4e63563",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_q34_gate.m",
+      "blob": "ba62a4ec136bede647fdbc29f2361e75ad2ddd82",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_r1_gate.m",
+      "blob": "b1b3de2ac1bc7bfba6bfb22deda8a884cc8f20ea",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/experiments/T004/t004_run_case.m",
+      "blob": "222824e41556fa0d3979964f6305fbd23dd96186",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/metrics/t004_metrics.m",
+      "blob": "adec983bc99c116ef7b55a8b187ad6c3ed5ee041",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_boundary.m",
+      "blob": "18aad91c26e7a8827fe7d1fd3198d02b6170b5f3",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_config.m",
+      "blob": "3d31fcf076aed91cbf4ca0c9eefc14138911d76a",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_matrices.m",
+      "blob": "a86d40df082560b4df530cabdb5cdf66d08ec02f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_reduced.m",
+      "blob": "9695a04a5037512a5709fe1e5ce0c9960c59a688",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_rhs.m",
+      "blob": "8ccc1343a4f66a8b74dc2ca7c2c3cd615d0bfcc5",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_step.m",
+      "blob": "3c1b546631434fc2b58deb1df950fa44f89a91d9",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_task_forms.m",
+      "blob": "575721d2660df0d72ebd10c338113f4f13fedd0b",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_truth.m",
+      "blob": "7e6ae4bc30b94c46e972b2ce13f9c7bff37e2634",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/model/wmm_validate.m",
+      "blob": "c02ab9a5e975c66008d0c564063956e15ae93a32",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/README.md",
+      "blob": "8077f8ceb48ea8d07355a5c81a82658f3ddca96c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_inventory.m",
+      "blob": "9dd77f52edfae0a9f21c3e595fa3cbd8e17049a8",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_paper_settings.m",
+      "blob": "e8152970101ffe0301a318f21d48c54e903ee76f",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_private_patch.m",
+      "blob": "05a1eb9df390dd31ecc7ac4e04f3ae63fe51cc91",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_run.m",
+      "blob": "0f114e28422d8934a73286e0f1b85a9e5d13607c",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/paper_alignment/t002_sha256.m",
+      "blob": "6dca7a6f829001b14a0d044bcae1aac05ea7e627",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/reference/wmm_bound.m",
+      "blob": "0415ff8326641eb7fae9605efbf701033104c709",
+      "mode": "100644"
+    },
+    {
+      "path": "Source/reference/wmm_reference.m",
+      "blob": "52af5ea7b7227da4ae77f61c1e7daaef391e4428",
+      "mode": "100644"
+    },
+    {
+      "path": "Task/T003.md",
+      "blob": "f5253d66720269f87a74835d95ab44a175792e12",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/baseline_audit/t001_test_metrics.m",
+      "blob": "a0dd7027c39e3797a074a2608088327a58e8bbce",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/fast/n0_fast_benchmark.m",
+      "blob": "a493aba158faf861819f34c20cdf5c6a551daaf0",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_fixtures.m",
+      "blob": "0f610c83a92cd8cbba3e297a314bb0e23693dd25",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle_prediction.m",
+      "blob": "1b5910d4b2385a0d6c3c7d0489819fb21ca4b2a4",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/controllers/T004/t004_oracle.m",
+      "blob": "61044b4af0e59e794fdbc14b358d9b981ced91bd",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/T002_independent_audit.py",
+      "blob": "0869ef8285870e5d42230977a41e9e2cc1153b5d",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_openloop.m",
+      "blob": "284f033cd46f184ee39a9ed3a215642f67dea762",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_r1_audit.py",
+      "blob": "aedfb3fd1030415284b06f84118e19e9f8a5e771",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_r1_edges.m",
+      "blob": "f300a3466b86ccbf1574725a02316d62a1e4ef14",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_source_oracle.m",
+      "blob": "2eb83d3d68fdfc0ab5399e2fd08aa9ebad439473",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/model/t002_verify.m",
+      "blob": "4beba9e13392b5ce5abc359ac3cd868f2d0db721",
+      "mode": "100644"
+    },
+    {
+      "path": "Tests/paper_alignment/t002_reference_tests.m",
+      "blob": "d1c738e652464a22452789310f82fa9940cf9cd6",
+      "mode": "100644"
+    }
+  ],
+  "added": [
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_typed.m",
+      "blob": "0d16080c56e22d3ee133345a69a1dd423d39a45e",
+      "mode": "100644",
+      "sha256": "cd812ded37439d6adac495216c2d101e53f52b234847e095a3cb29b43996b1ac",
+      "bytes": 4666
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_decoder.m",
+      "blob": "768b77ad5b6e701c0a411ea28b44874f51c2dfe1",
+      "mode": "100644",
+      "sha256": "c41559e4dffd7dc1312bfe850d1d5ef73c7cd5da070b10a4501450edcd6ef4dc",
+      "bytes": 9704
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m",
+      "blob": "ff1424f30d534cde15bd5d1bd007fe1c77f5fbbc",
+      "mode": "100644",
+      "sha256": "60b1e3990adba0ae69e19b5e7b547a6bbbc212bd9085ecd7195cbdeac48969a2",
+      "bytes": 2836
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_first.m",
+      "blob": "7129fd2df733212dc26d6278dc37dffdbce4ccde",
+      "mode": "100644",
+      "sha256": "693bbb411e7ccf066bff8efed783f37564fa7cdd07dc940e7b5714fe200cc49d",
+      "bytes": 577
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m",
+      "blob": "5e96708cd2de665a2af394a1ecbfa297e4fd6e8b",
+      "mode": "100644",
+      "sha256": "d1da76c59885402c3faa24df4cdb3978d9acee0a84a278e3a85e6c8a6b6e0f93",
+      "bytes": 13409
+    },
+    {
+      "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m",
+      "blob": "d35946eef0b8c7778a51aa288057519cf2a02c10",
+      "mode": "100644",
+      "sha256": "23e8056e2b73aac0c156f5044c4b878f6f1c3fe09bf1ac99b93e9b73c375c4fc",
+      "bytes": 5725
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m",
+      "blob": "906dc0dee831219287cac9cb1d6bd6f7f2d3028c",
+      "mode": "100644",
+      "sha256": "d0446de42ef68145aee9357ab9c0b60b0606372c8304e071466c7d192b989c7b",
+      "bytes": 10773
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
+      "blob": "d007ef40f8071177344457d58ce72972be7ab803",
+      "mode": "100644",
+      "sha256": "f09f284a7c6e6cace1eeb12d42e760199d833883355a09c5045ad66434f4172d",
+      "bytes": 39138
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
+      "blob": "8793f7cecab69b52c93ca11bf9650d7f1530c690",
+      "mode": "100644",
+      "sha256": "f02e0448815c8681abdd570924a7ef9b6269574e468d0d8e7852fd958bd28809",
+      "bytes": 4201
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m",
+      "blob": "313cebda645b26033d6289a9fefae39fb5d81170",
+      "mode": "100644",
+      "sha256": "04541c6ee0d0e0e2cdfe680145641a385843f90dfc3356120195bc7212204a5c",
+      "bytes": 5939
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m",
+      "blob": "4d9e32f6ed8dc5d92ea0ea127e2e4dc4f217b441",
+      "mode": "100644",
+      "sha256": "a0c2efb6b3eecbb22e26c2a3cd39a45c7d906d763e5aba7a6f095a54eaf60f9e",
+      "bytes": 10024
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m",
+      "blob": "4dea6d2f586497ce2b314342a0e36edfdcdc602f",
+      "mode": "100644",
+      "sha256": "f342716cb3cc1387a5c7d179992006da3daabd731d9fe33444d6b1a906b27190",
+      "bytes": 12483
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m",
+      "blob": "55c76f72b1cd908f6f4cba5bcc3ec9789b9cb4b7",
+      "mode": "100644",
+      "sha256": "5d617315ed445845201e7d1362946127062adf6558c6bbb1c2d466b6a8c90f4a",
+      "bytes": 15715
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
+      "blob": "217d50dc8004b9ce1c72a6610c6a0050f2bfd42f",
+      "mode": "100644",
+      "sha256": "8565a95b65af87011884cdfca284974fba659f49d4dcf18521e25b475f107ce8",
+      "bytes": 46938
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
+      "blob": "6b9eaca07b59622f665f535fb6934f94dac7fce1",
+      "mode": "100644",
+      "sha256": "8fc5006d905b267c85b886c6595ada3e395ef7d4498ac820aa10872296e1d0d5",
+      "bytes": 16074
+    },
+    {
+      "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
+      "blob": "835c7515a7af9f91c3841b2aeade799057ff57b8",
+      "mode": "100644",
+      "sha256": "d5b03a2a8014ebc2c091b9b834a6a8b6177191babbda54e317d415bccc5579ff",
+      "bytes": 64740
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
+      "blob": "baf87aaf583a74012c7d06156d4f695362603a7f",
+      "mode": "100644",
+      "sha256": "b223ad92d39b97ba7accd9eb0e4b21fc559e159c5d5b3d41a4a55372a75717ed",
+      "bytes": 24559
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
+      "blob": "361032afd3b045bc6601e280ea2c3960a9d7618c",
+      "mode": "100644",
+      "sha256": "623713f64657f66b9dc491f4e8bf351a2934c5af07157af0cfff270582c1d807",
+      "bytes": 91239
+    },
+    {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
+      "blob": "d39485b47f8cb3fe6751a39c2d6c550e136530d2",
+      "mode": "100644",
+      "sha256": "5a140a0ec73f0351ffcf9015fb3b73dfcca787bf6f896d630060ac35093c01fa",
+      "bytes": 1048
+    }
+  ],
+  "allowlist": [
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_typed.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_decoder.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_first.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m",
+    "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json"
+  ],
+  "static_checks": {
+    "preserved_parent_blobs": 173,
+    "added_payloads": 19,
+    "decoder_24_exact_plan": true,
+    "q0_fixture_count": 67,
+    "q0_no_casadi_call_pattern": true,
+    "one_projected_call": true,
+    "post_proof_13": true,
+    "parser40": true,
+    "source_count193": true,
+    "scientific_postB_through_KKT_exact": true,
+    "solver_options_exact": true,
+    "actual": "NOT_RUN",
+    "section64_source_only": true,
+    "original56_unexecuted": true,
+    "focused_7_added": true,
+    "independent_native_and_forwarded_read": true,
+    "final_three_projection_gate": true,
+    "reviewed_ancestry_required": true,
+    "compact_complete_q0_inventory": true,
+    "stage_resource_journal": true,
+    "section65_focused_integration": true,
+    "section64_63_unexecuted": true,
+    "section65_4_added": true,
+    "source_counterexamples": {
+      "old_full_equality_rejects": true,
+      "stable_later_accepts": true,
+      "consistent_counter_mutation_rejects": true,
+      "backwards_rejects": true,
+      "session_source_uses_frozen": true,
+      "production_shared_reconcile": true,
+      "same_raw_account_log": true,
+      "no_extra_projected_call": true,
+      "counts": true
+    },
+    "section68_source_only": true,
+    "q0_fixture_delta": 0,
+    "literal_parent_chain_edges": 8,
+    "git_trace_per_source_command_count": 768,
+    "section72_source_only": true,
+    "git_trace_per_source_predicate_count": 3645,
+    "history_archive_readonly_static": true,
+    "combined_archive_crc_pass": true,
+    "c1_archive_crc_pass": true,
+    "combined_manifest_rows_verified": 13,
+    "c1_manifest_rows_verified": 13,
+    "section73_source_only": true,
+    "history_trace_schema": "R3_C2_HISTORY_TRACE_V2",
+    "git_trace_schema": "R3_C2_GIT_TRACE_V2",
+    "section73_source_counterexample_matrix": "AUDIT.md; source reasoning and text/order checks only",
+    "section74_source_only": true,
+    "section74_source_counterexample_matrix": "AUDIT.md; source reasoning and text/order checks only",
+    "section75_source_only": true,
+    "section75_source_counterexample_matrix": "AUDIT.md; source reasoning and exact identifier/line-delta checks only"
+  },
+  "qualification": {
+    "original_direct_count": 20,
+    "original_inventory_count": 8,
+    "original_session_count": 9,
+    "unaffected_replay": 0,
+    "q0_actual": "NOT_RUN",
+    "q0_plan": {
+      "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
+      "blob": "baf87aaf583a74012c7d06156d4f695362603a7f",
+      "mode": "100644",
+      "sha256": "b223ad92d39b97ba7accd9eb0e4b21fc559e159c5d5b3d41a4a55372a75717ed",
+      "bytes": 24559
+    },
+    "q0_fixture_count": 67,
+    "decoder_regression_count": 24,
+    "actual_decoder_accepted": 0,
+    "pure_parser": 14,
+    "wrapper_readonly": 10,
+    "native_parser": 40,
+    "native_invocations": 2,
+    "scientific_B_invocations": 1,
+    "original_proposed_unexecuted": 56,
+    "focused_additional": 11,
+    "projection_cases": 7,
+    "full_registration_cases": 2,
+    "section65_additional": 4,
+    "session_pair_cases": 2,
+    "section68_fixture_delta": 0,
+    "section72_fixture_delta": 0,
+    "section73_fixture_delta": 0,
+    "section74_fixture_delta": 0,
+    "section75_fixture_delta": 0
+  },
+  "limits": {
+    "prior": {
+      "max_iter": 100,
+      "history_max": 101,
+      "max_cpu_time": 30,
+      "admitted_max": 20000,
+      "wall_guard_s": 60,
+      "inventory_rows": 16,
+      "inventory_cols": 64,
+      "raw_reserve_bytes": 55836672,
+      "worker_bytes": 46137344,
+      "raw_bytes": 67108864,
+      "archive_bytes": 536870912,
+      "terminal_bytes": 262144,
+      "session_bytes": 2097152,
+      "mat_bytes": 1048576,
+      "native_log_bytes": 2097152,
+      "routine_json_bytes": 65536
+    },
+    "native_prospective_reserve": 59310080,
+    "worker": 46137344,
+    "raw": 67108864,
+    "archive": 536870912,
+    "physical": 268435456,
+    "worker_json_attempts": 97,
+    "overflow_json": 3,
+    "typed_mat_attempts": 11,
+    "native_log_attempts": 3,
+    "q0": {
+      "routine_json_max": 140,
+      "routine_json_bytes": 65536,
+      "mat_retained_max": 10,
+      "mat_attempts": 12,
+      "mat_bytes": 1048576,
+      "mat_temporary_extra_bytes": 1048576,
+      "log_retained_max": 3,
+      "log_attempts": 4,
+      "log_bytes": 2097152,
+      "source_proof_each": 1048576,
+      "history_proof_each": 131072,
+      "session_each": 2097152,
+      "terminal_bytes": 262144,
+      "stage_bytes": 25165824,
+      "raw_bytes": 67108864,
+      "stage_zip_bytes": 29360128,
+      "outer_zip_bytes": 3145728,
+      "bundle_bytes": 37748736,
+      "transport_zip_bytes": 41943040,
+      "archive_absolute_bytes": 536870912,
+      "physical_bytes": 234881024,
+      "free_disk_min": 2000000000,
+      "available_ram_min": 2147483648,
+      "json_attempts_exact": 139,
+      "overflow_json_exact": 1,
+      "expected_rejected_attempts": 18,
+      "preterminal_retained_exact": 137,
+      "pre_manifest_retained_exact": 138,
+      "stage_final_retained_exact": 139,
+      "stage_retained_max": 156,
+      "manifest_reserved_bytes": 262144,
+      "external_return_reserve": 3145728,
+      "inventory_entries_max": 512,
+      "inventory_digest_input_max": 524288,
+      "git_source_trace_count": 2,
+      "git_source_trace_each": 1048576,
+      "git_source_command_count_each": 768,
+      "git_source_check_cap_each": 5000,
+      "preconsumption_stage_bytes": 7340032,
+      "git_source_predicate_count_each": 3645,
+      "history_trace_count": 2,
+      "history_trace_each": 1048576,
+      "history_trace_predicate_cap_each": 1200,
+      "history_trace_value_cap": 8192,
+      "history_zip_member_cap": 2097152,
+      "history_zip_decompressed_cap": 8388608
+    },
+    "q0_resource_reconciliation": {
+      "json_attempts": 139,
+      "mat_attempts": 12,
+      "log_attempts": 4,
+      "rejected": 18,
+      "overflow": 1,
+      "successful_json": 124,
+      "successful_mat": 10,
+      "successful_log": 3,
+      "pre_manifest_retained": 138,
+      "archive_manifest": 1,
+      "stage_final": 139,
+      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction. Section73: no additional positive or negative trace files requested; schema V2 replaces existing trace receipts, bounded disposition embedded in existing terminal/result/error context only. Successful 139 JSON/12 MAT/4 log=155 attempts,18 rejected,1 overflow,137 preterminal/138 premanifest/139 final unchanged. Six literal parent edges,766 commands/3637 checks per complete source trace. History trace caps 1MiB/1200 rows/8KiB value unchanged; schema validations only append a predicate row on failure. Existing caps on terminals/error/publication preserved, overflow fail closed. Native reserve 56.5625MiB unchanged; no host sizing proof. Section74: no added receipt names or actual fixtures. Producer/returned identity fields and provenance_error in existing negative terminal context only; at most 2 Q0 names per phase, 8 native pre/2 post; at most four incremental native admission identity tags and bounded 128 cause nodes/200 chars per identity tag. Seven ancestry edges,767 commands/3641 checks per complete source proof. 139 JSON/12 MAT/4 log,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final and all byte caps unchanged. Native reserve56.5625MiB unchanged. Existing serialization/aggregate guards fail closed; no host feasibility claim. Section75: exactly three ordinary diagnostic identifier substitutions; no receipt/fixture/schema or cap delta. Eight literal ancestry edges,768 commands/3645 checks per complete source proof; launcher range116..119. 139 JSON/12 MAT/4 log,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final; all existing caps/native reserve56.5625MiB unchanged."
+    },
+    "native_git_trace": {
+      "initial_repo": 65536,
+      "final_repo": 65536,
+      "source_each": 1048576,
+      "inherited_source": 1048576,
+      "release_lookup_each": 65536,
+      "bootstrap": 4096,
+      "post_reserve_delta": 1048576,
+      "final_gate_reserve_delta": 65536
+    },
+    "native_history_trace": {
+      "pre": 1048576,
+      "post": 1048576,
+      "post_reserve_delta": 1048576,
+      "predicate_max": 1200
+    }
+  },
+  "history": {
+    "prior": {
+      "r1_zip_bytes": 1604636,
+      "r1_zip_sha256": "49e59ec02e7d4011d6b12ece6ecc8a2463bdaad6f58f6a9f5b033bf370939689",
+      "regular_members": 173,
+      "aggregate_sha256": "8feddb18f7cf4f834cfea42dbb0358425c59e76d991a8220896fc302f5a96da7",
+      "r1_pins": [
+        {
+          "path": "LAUNCHER_RETURN.json",
+          "bytes": 10260,
+          "sha256": "a7557dcd3cea22bb4bab149335b9ced18274380aa50e9ac264cbad842250db35"
+        },
+        {
+          "path": "stage/terminal.json",
+          "bytes": 21639,
+          "sha256": "da0f9adc3008989846a8b4fb7b9a3921a51b0d4f3295c02073e2a3f31b1740e2"
+        },
+        {
+          "path": "stage/runtime_error.json",
+          "bytes": 1720,
+          "sha256": "a683c01578c17784738756a0a63f0cc3a440da92777fe1fc37c043407bc3da49"
+        },
+        {
+          "path": "stage/fixture_native_0_inventory_raw.json",
+          "bytes": 977,
+          "sha256": "2d9785dccc4f9b3f381a596c7a446f4be948daa06a792cb80baa53f46f8d0b1d"
+        },
+        {
+          "path": "stage/fixture_native_0_inventory_normalized.json",
+          "bytes": 412,
+          "sha256": "52fe1dcf2840b9279d3d999e219cf27a2785864ec4d8b2deea22ad189b84d57a"
+        },
+        {
+          "path": "stage/fixture_native_0_build_failure.json",
+          "bytes": 695,
+          "sha256": "10ead1ca2afd411bdbbdfaf234d9fb59c1ac4f7280bf3f4830c2fe4392cc0ae0"
+        },
+        {
+          "path": "stage/fixture_inventory_compatibility.json",
+          "bytes": 3061,
+          "sha256": "7f632b6ae427bf6a3ebdaf6b5ed8fcb7a6fef7013521c590bd2ad9a5f7d5a326"
+        },
+        {
+          "path": "stage/fixture_session_compatibility.json",
+          "bytes": 141,
+          "sha256": "dbfaf1e2d8c94067263ce58ce4c6e8ceae9fe47e3a74be5f6cca088d05909b16"
+        },
+        {
+          "path": "stage/fixture_direct_inherited.json",
+          "bytes": 433,
+          "sha256": "cb442f3b36558ccebb5006e3850c6bec3a310af80dd6a7441d36bd662361ad44"
+        },
+        {
+          "path": "stage/consumption.json",
+          "bytes": 269,
+          "sha256": "ffbe6b67ebceb35eb30353df1d76b4a648ee99931fcc1fc6041955f2417fbd28"
+        },
+        {
+          "path": "stage/source_pre.json",
+          "bytes": 76968,
+          "sha256": "11021674179291f2e126f6dc4d0bc47cba42537a17151e866cf103ea7e0657b1"
+        },
+        {
+          "path": "stage/markers_post.json",
+          "bytes": 3338,
+          "sha256": "b2bb27512ab544d0899b57b93d0d7ac5b0215e189d728218cb4aa000f14be064"
+        },
+        {
+          "path": "stage/session_gate.json",
+          "bytes": 82,
+          "sha256": "7ad701f93f596ff9126f047d2b6160fb9652cf95bb98faead23a055fda798a22"
+        },
+        {
+          "path": "stage/identity_gate.json",
+          "bytes": 74,
+          "sha256": "34a6e9c4090cbd71f8e007c6fddd76332fa5ffd0913e27f189f1b316a11b79c0"
+        },
+        {
+          "path": "POST_PUBLICATION_COMPLETION.json",
+          "bytes": 776,
+          "sha256": "4b58280d7f566f5a3c8bdf540368b00da95064bd7de90d9235474c45ce21980e"
+        },
+        {
+          "path": "stage/fixture_native_0_build_intent.json",
+          "bytes": 50,
+          "sha256": "8c6b2a295fa2d6271868203391ee19e7f005ddc5a5b855c17e7d133cecb44260"
+        }
+      ],
+      "original_r1_token": "CLOSED_CONSUMED",
+      "prior_pin_counts": [
+        15,
+        11,
+        12,
+        13,
+        12,
+        13,
+        16
+      ],
+      "consumed_markers": 13,
+      "excluded_pids": [
+        23672,
+        9880,
+        13616,
+        4520,
+        21964,
+        22908,
+        6392,
+        19732,
+        7660,
+        2180,
+        12236,
+        11868,
+        10600,
+        2756,
+        13636,
+        17340,
+        23048
+      ]
+    },
+    "R2_zip": {
+      "bytes": 1620334,
+      "sha256": "3a3b7ab955dd735471bba3b4b53983ecf5f732046d99b21966b8494778a104ad",
+      "regular_members": 167,
+      "aggregate": "57c77a8b41c2f091bef8f696f4ae4b86297faf546a49fc1a1a9cd9291ef113dd",
+      "pre_post_pairs": 11,
+      "stage_members": 72,
+      "outer_members": 4,
+      "pins": [
+        {
+          "path": "LAUNCHER_RETURN.json",
+          "bytes": 12148,
+          "sha256": "06e8207ba8f504f874f905f4f751a06967f17ccc91fa42d4b2be60e51aed0368"
+        },
+        {
+          "path": "stage/terminal.json",
+          "bytes": 22266,
+          "sha256": "5de3cd5e29ba74315c72314e0c59864ad23047fe80d6f0129c7205b10effcf7c"
+        },
+        {
+          "path": "stage/runtime_error.json",
+          "bytes": 4080,
+          "sha256": "4ce00b30f3cca486655ef8ba620beb1535574f16bc94910c703e0fc3b770530e"
+        },
+        {
+          "path": "stage/fixture_direct_inherited.json",
+          "bytes": 433,
+          "sha256": "cb442f3b36558ccebb5006e3850c6bec3a310af80dd6a7441d36bd662361ad44"
+        },
+        {
+          "path": "stage/fixture_r1_inherited.json",
+          "bytes": 743,
+          "sha256": "50d1b142d798a012f5fd98d0220dca8dd0db44e62c324674f81b37a95193c70e"
+        },
+        {
+          "path": "stage/consumption.json",
+          "bytes": 270,
+          "sha256": "d35832b0e2d26066e75856d0277634843b03b85be1d453a4c1d73489a647ffbb"
+        },
+        {
+          "path": "stage/source_pre.json",
+          "bytes": 80532,
+          "sha256": "7cb6e3cbfdd2fc834e445e550201f87994b489c445e54215a752ba665b345678"
+        },
+        {
+          "path": "stage/markers_post.json",
+          "bytes": 3622,
+          "sha256": "bf4c649df41031439e3cfb216ca51891c9573857119d5a7aa2c1272cffdf4d5f"
+        },
+        {
+          "path": "stage/session_gate.json",
+          "bytes": 82,
+          "sha256": "7ad701f93f596ff9126f047d2b6160fb9652cf95bb98faead23a055fda798a22"
+        },
+        {
+          "path": "stage/identity_gate.json",
+          "bytes": 74,
+          "sha256": "f5529270e39b28fb8de134d29d0140b10614ef048aa9e77d051d2c9898c0efbd"
+        },
+        {
+          "path": "POST_PUBLICATION_COMPLETION.json",
+          "bytes": 775,
+          "sha256": "809c3dce71bf79f2283a61e8c8b55a127bbcdca2a17e411e15ce163b80e4ac40"
+        },
+        {
+          "path": "stage/worker_intent.json",
+          "bytes": 81,
+          "sha256": "f611d7ed180de918d01ec4860def7205462ddd927c6d1fd91beb89a6d394c19d"
+        },
+        {
+          "path": "stage/preflight.json",
+          "bytes": 16155,
+          "sha256": "1a32406cc1fe5f5c3513c174fbd69e1b99f05f4e4b520f74f9e4bbe83bd581c5"
+        },
+        {
+          "path": "stage/size_plan.json",
+          "bytes": 461,
+          "sha256": "3d2ffe64c79e4a7f87aaafa0bfb1befb020b2c59a30d01a3723fe7ad973a5f47"
+        },
+        {
+          "path": "stage/runtime.log",
+          "bytes": 1832,
+          "sha256": "5b067eef4724480d90e921f4a8b3c201a0787316e2e1939709e0e119028b8dd8"
+        }
+      ]
+    },
+    "consumed_markers": 14,
+    "excluded_pids": [
+      23672,
+      9880,
+      13616,
+      4520,
+      21964,
+      22908,
+      6392,
+      19732,
+      7660,
+      2180,
+      12236,
+      11868,
+      10600,
+      2756,
+      13636,
+      17340,
+      23048,
+      9740,
+      16112,
+      7780
+    ],
+    "retired_q0": {
+      "status": "RETIRED_UNCONSUMED",
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
+      "head": "b690407436a6d24928c5b69154df4a78d57620d1",
+      "pid": 16112,
+      "marker_created": false,
+      "accepted_fixtures": 0,
+      "negative_pins": [
+        {
+          "path": "LAUNCHER_RETURN.json",
+          "bytes": 16994,
+          "sha256": "5d1aa85b22a6ca322c48863e241b070bfc7b17771a5db712e9a7726f953e6885"
+        },
+        {
+          "path": "Q0_RETURN.json",
+          "bytes": 978,
+          "sha256": "342157da1fc7e957d9dec9d6f9c0b5e5a9984935722c82b16e246926e84e6850"
+        },
+        {
+          "path": "Q0_RESULT.json",
+          "bytes": 3315,
+          "sha256": "d563451aa65c0135ce6ad8495a53cddfc1d12eab4b4bd9344faa86da19f3307f"
+        },
+        {
+          "path": "launcher_preflight.json",
+          "bytes": 15203,
+          "sha256": "4f5ef4fb029068e5c91a3edcff7e536e8165869b0c6d1617fc71259522f5c67f"
+        },
+        {
+          "path": "launcher_entry_intent.json",
+          "bytes": 15518,
+          "sha256": "39d4d86ae18b5558d9b3f4e5265f91b079927dc19da5bb860447f00800f194a7"
+        },
+        {
+          "path": "stage/runtime_error.json",
+          "bytes": 1047,
+          "sha256": "bf2d52ce8156ba09478568930b72c797dbf1121a98897bbf591a13f6da599b81"
+        },
+        {
+          "path": "stage/terminal.json",
+          "bytes": 2071,
+          "sha256": "416d962ff143695d9d8436d283088e9b26ceaef1c1966350c8d2d1a9b1a050ac"
+        },
+        {
+          "path": "stage/session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "stage/session_restored.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_return.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "stage.zip",
+          "bytes": 33736,
+          "sha256": "4468f417210b12dbb46aaad85d1193e1830a655b6c46cb4de8bfbf945f15c1b5"
+        },
+        {
+          "path": "outer.zip",
+          "bytes": 1010,
+          "sha256": "53f23cd9d61616268d6bb09116c3f59d34d0194f048a5f5a9479a8f7879b9f93"
+        }
+      ],
+      "combined_upload": {
+        "bytes": 267043,
+        "sha256": "a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358",
+        "regular_members": 43,
+        "directory_entries": 6,
+        "manifest_rows": 13,
+        "role": "COMBINED_UPLOAD",
+        "sa_independent_identity": true
+      },
+      "generated_transport": {
+        "bytes": 48132,
+        "sha256": "a8a4fa2737a4166e0d086d719dae5cffe6a32a344a7f153551e99342b194509f",
+        "independent_bytes_available": false,
+        "role": "GENERATED_TRANSPORT"
+      },
+      "host_role": "REESTABLISH_IN_PRODUCTION_PREFLIGHT"
+    },
+    "retired_c1": {
+      "status": "RETIRED_UNCONSUMED",
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
+      "head": "081b151b09b8a3d42114dcbdb08bfeddebfbb76a",
+      "pid": 7780,
+      "marker_created": false,
+      "accepted_fixtures": 0,
+      "negative_pins": [
+        {
+          "path": "LAUNCHER_RETURN.json",
+          "bytes": 63004,
+          "sha256": "e54c93adae44644f538b020872b8fb63f64c7faea88aa06347c59f71c5229ca7"
+        },
+        {
+          "path": "Q0_RETURN.json",
+          "bytes": 986,
+          "sha256": "7858faae696e1174d9e02a1293d3086a6cb0492a22395367af9e2ed40976f307"
+        },
+        {
+          "path": "Q0_RESULT.json",
+          "bytes": 3335,
+          "sha256": "6974359b3bc0a7c460ccf4e4b0c7e617f0b5765aa6390564d2204d576e8cbe39"
+        },
+        {
+          "path": "launcher_preflight.json",
+          "bytes": 61193,
+          "sha256": "d6ec150d8d5fe3d40ca37d1df4ce9354bb6b80481a03f80e3b3c39ab6ddf0308"
+        },
+        {
+          "path": "launcher_entry_intent.json",
+          "bytes": 61510,
+          "sha256": "cf9b61f023f1d0d35b985b5e9f1e6d4f411ccd8532b70d5972a37c54de2345f9"
+        },
+        {
+          "path": "stage/runtime_error.json",
+          "bytes": 927,
+          "sha256": "20bb13feffda4a24d29eaa385af1582c22379eed34e1ab1b7b7ed50898066380"
+        },
+        {
+          "path": "stage/terminal.json",
+          "bytes": 2081,
+          "sha256": "5e73c4e9e4b5d07db1ae020ca2ee78b53700041de712b74ab272042038b59142"
+        },
+        {
+          "path": "stage/session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "stage/session_restored.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_return.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443",
+          "provenance": "RECEIPT_DERIVED_HOST_VERIFICATION_REQUIRED"
+        },
+        {
+          "path": "stage.zip",
+          "bytes": 33680,
+          "sha256": "23ede7c31d3b67cbd8c2dbf065bd6085d5c888f17e0e2d9d742e0f293da42400"
+        },
+        {
+          "path": "outer.zip",
+          "bytes": 1023,
+          "sha256": "4d67f1139525ab4d711b75658735875b270f2c8487c4cc3b7d687a97f0c7e141"
+        }
+      ],
+      "generated_transport": {
+        "bytes": 53521,
+        "sha256": "8c1ddef876cad99eb2aad1fa2283e788e942d42bcd81c477cb190dee888c95f9",
+        "role": "GENERATED_TRANSPORT",
+        "regular_members": 9,
+        "manifest_rows": 13,
+        "independent_bytes_available": true
+      },
+      "actual_release": "c57abdf12184548e04e3632cbc1ac542bbb97585",
+      "historical_launcher_checks": 115
+    },
+    "role_policy": "EXACT_BYTES_SHA_ROLE_OR_HOLD; COMBINED_NEVER_SUBSTITUTES_GENERATED_IDENTITY"
+  },
+  "gates": {
+    "G3": "HOLD",
+    "G4": "NOT_RUN",
+    "T005": "HELD"
+  },
+  "correction_parent": "0355b0fbe66411a3e336d976f7038124620acd85",
+  "source_review": 6190827347,
+  "reviewed_manifest_sha256": "fadcee2721adb344566fb14e2e69ed17d722705e6699bae51b7626012c9a2c7d",
+  "reviewed_manifest_bytes": 58906,
+  "corrected_paths": [
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json"
+  ],
+  "actual_q0_c1_review_comment": 7412680880,
+  "section73_source_review_url": "https://github.com/nguyenbui5701/Wheeled_Manipulator/pull/12#pullrequestreview-6190250282",
+  "failure_evidence": {
+    "schema_history": "R3_C2_HISTORY_TRACE_V2",
+    "schema_git": "R3_C2_GIT_TRACE_V2",
+    "last_completed_separate": true,
+    "failed_predicate_only_observed": true,
+    "failed_trace_link": "unique name-specific producer claim extracted before disk observation; matching SHA256/bytes and primary error; returned PASS links independently checked",
+    "dispositions": [
+      "PASS",
+      "FAILED",
+      "UNVERIFIED_PASS",
+      "PARTIAL_NOT_RECORDED",
+      "PARTIAL_UNATTRIBUTED",
+      "PUBLICATION_FAILURE",
+      "VALIDATION_FAILURE"
+    ],
+    "positive_file_delta": 0,
+    "extra_fixture_delta": 0,
+    "actual": "NOT_RUN",
+    "producer_identity_tags": [
+      "R3:TraceIdentity",
+      "R3:TracePassIdentity"
+    ],
+    "producer_cause_nodes_max": 128,
+    "producer_identity_tag_chars_max": 200,
+    "intermediate_native_admission_provenance": "retain four returned readback-verified links before subsequent gates; attach PASS identity causes on admission failure; unbound observed PASS is UNVERIFIED_PASS",
+    "receipt_name_delta": 0,
+    "reserved_producer_identity_tags": [
+      "R3:TraceIdentity",
+      "R3:TracePassIdentity"
+    ],
+    "ordinary_identity_diagnostic_ids": [
+      "R3:TraceReadbackIdentity",
+      "R3:TraceReadbackMutation",
+      "R3:ObservedTraceIdentity"
+    ],
+    "identifier_namespace_closure": "Section75: only producer constructors use reserved tags; ordinary readback/observed validation never parsed as provenance; name-specific TraceValidation and primary/secondary unchanged"
+  },
+  "section74_source_review_url": "https://github.com/nguyenbui5701/Wheeled_Manipulator/pull/12#pullrequestreview-6190554132",
+  "section75_source_review_url": "https://github.com/nguyenbui5701/Wheeled_Manipulator/pull/12#pullrequestreview-6190827347"
+}
