@@ -1,26 +1,27 @@
 function final=n0_fast_nlp_native_v1_r3_q0_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Q0 is a distinct one-use pure MATLAB infrastructure stage. No CasADi calls.
-token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO'; sourceMain='88b00d3fd5d77f2d3db7477652a6d2dfedd54fa7';
+token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO'; sourceMain='fba9d87d867d5193d7dbf8f9896b6401fd32232d';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'R3:Held','Separate exact Q0 release required');
-root='D:\dktn\Results\T004'; assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(repo),repo)&&strcmp(fileparts(attempt),root)&&strcmpi(canon(attempt),attempt)&&startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_Q0_']));
+root='D:\dktn\Results\T004'; assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(repo),repo)&&strcmp(fileparts(attempt),root)&&strcmpi(canon(attempt),attempt)&&startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_']));
 assert(strcmpi([mfilename('fullpath') '.m'],fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_q0_entry.m')));
 sf=functions(sessionFn); assert(strcmp(sf.function,'n0_fast_nlp_native_v1_r1_session')&&strcmpi(sf.file,fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r1_session.m')));
 initial=sessionFn('capture'); stage=fullfile(attempt,'stage'); outer=fullfile(attempt,'outer'); bundle=fullfile(attempt,'bundle');
 assert(java.io.File(stage).mkdir()&&java.io.File(outer).mkdir()&&java.io.File(bundle).mkdir());
-marker=fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_' head '.marker']);
+marker=fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_' head '.marker']);
 rec=struct('status','STOP_NOT_INVOKED','head',head,'main',releaseMain,'manifest_sha256',manifestSHA,'token',token,'pid',feature('getpid'),'attempt',attempt,'repo',repo,'matlab',version,'os',system_dependent('getos'),'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','retry_count',0,'consumed',false,'actual_casadi_calls',0,'actual_graph_calls',0,'actual_optimizer_calls',0,'actual_trajectories',0,'truth_access',0,'candidate_application',0,'utc_start',utc());
 pub=[]; ch=[]; historyFn=[]; gate=[]; pre=[]; hist=[]; suite=[]; identityOK=false; cleanupOK=false; completed=false;
 try
  assert(ispc&&strcmp(computer('arch'),'win64')&&strcmp(version('-release'),'2023b')&&contains(version,'23.2.0.2515942')&&usejava('jvm'));
- assert(~any(rec.pid==[23672 9880 13616 4520 21964 22908 6392 19732 7660 2180 12236 11868 10600 2756 13636 17340 23048 9740])&&fresh(initial));
+ assert(~any(rec.pid==[23672 9880 13616 4520 21964 22908 6392 19732 7660 2180 12236 11868 10600 2756 13636 17340 23048 9740 16112])&&fresh(initial));
  [~,mem]=memory; rec.ram=mem.PhysicalMemory.Available; rec.disk=double(java.io.File(root).getUsableSpace()); assert(rec.ram>=2*2^30&&rec.disk>=2e9);
  addpath(fullfile(repo,'Source','experiments','T004','fast'),'-begin'); addpath(fullfile(repo,'Source','controllers','nmpc','fast'),'-begin'); rehash;
  assert(strcmpi(which('n0_fast_pub'),fullfile(repo,'Source','experiments','T004','fast','n0_fast_pub.m'))&&strcmpi(which('n0_fast_nlp_native_v1_r3_q0_suite'),fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_q0_suite.m')));
  pub=@n0_fast_pub; historyFn=@n0_fast_nlp_native_v1_r3_history; gate=@n0_fast_nlp_native_v1_r3_q0_gate;
  ch=n0_fast_nlp_native_v1_r3_channel(pub,stage); emit=ch.emit;
  rec.session_initial=ch.sized('session_initial.json',initial,2^21);
- hist=historyFn(pub,root); pre=gate('source',pub,repo,head,releaseMain,manifestSHA,token,hist);
- rec.history_pre=ch.sized('history_pre.json',hist,2^17); rec.source_pre=ch.sized('source_pre.json',pre,2^20);
+ hist=historyFn(pub,root); rec.history_pre=ch.sized('history_pre.json',hist,2^17);
+ [pre,rec.git_pre]=gate('source',pub,repo,head,releaseMain,manifestSHA,token,hist,ch.sized,'git_source_pre.json');
+ rec.source_pre=ch.sized('source_pre.json',pre,2^20);
  markers(hist,marker,false);
  raw=pub('hash',fullfile(root,'FAST_Q5B_NLP_NATIVE_V1_R1_7f7bd408-a471-4ed7-a725-212ae9e98cf0','stage','fixture_native_0_inventory_raw.json'));
  assert(raw.bytes==977&&strcmp(raw.sha256,'2d9785dccc4f9b3f381a596c7a446f4be948daa06a792cb80baa53f46f8d0b1d'));
@@ -30,9 +31,9 @@ try
  for j=1:10, wlinks{j}=emit(sprintf('wrapper_%02d.json',j),wr{j}); unresolved=unresolved+wr{j}.unresolved_selectors; end
  rec.wrapper_audit=emit('wrapper_readonly.json',struct('rows',{wlinks},'count',10,'actual_api_called',false,'actual_return_types_verified',false,'unresolved_selectors',unresolved,'host_binding','UNVERIFIED_NATIVE_RUNTIME'));
 
- rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',12,'mat_retained_max',10,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'history_proof_max',2,'history_cap',2^17,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));
+ rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',12,'mat_retained_max',10,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'git_trace_max',2,'git_trace_cap',2^20,'history_proof_max',2,'history_cap',2^17,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));
  rec.attestation=input('Fresh independent session, no competing heavy task, unused R3-Q0 authorization? Type T004_UNUSED_CONFIRMED: ','s'); assert(strcmp(rec.attestation,'T004_UNUSED_CONFIRMED'));
- assert(fresh(sessionFn('capture'))&&bytes(stage)<=6*2^20); markers(hist,marker,false);
+ assert(fresh(sessionFn('capture'))&&bytes(stage)<=7*2^20&&isequaln(pub('hash',rec.git_pre.path),rec.git_pre)); markers(hist,marker,false);
  assert(java.io.File(marker).createNewFile(),'R3:Consumed','Exclusive marker failed'); rec.consumed=true; rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0);
  rec.status='STARTED'; emit('STARTED.json',rec);
  suite=n0_fast_nlp_native_v1_r3_q0_suite(pub,ch,raw); rec.suite=suite.receipt;
@@ -52,7 +53,8 @@ catch E
 end
 if ~isempty(pre)&&~isempty(hist)
  try
-  h2=historyFn(pub,root); p2=gate('source',pub,repo,head,releaseMain,manifestSHA,token,h2);
+  h2=historyFn(pub,root); [p2,rec.git_post]=gate('source',pub,repo,head,releaseMain,manifestSHA,token,h2,ch.sized,'git_source_post.json');
+  assert(strcmp(rec.git_pre.sha256,rec.git_post.sha256));
   assert(isequaln(h2,hist)&&isequaln(pre,p2)); markers(h2,marker,rec.consumed);
   rec.history_post=ch.sized('history_post.json',h2,2^17); rec.source_post=ch.sized('source_post.json',p2,2^20);
   assert(strcmp(rec.history_pre.sha256,rec.history_post.sha256)&&strcmp(rec.source_pre.sha256,rec.source_post.sha256));
@@ -72,7 +74,7 @@ try
  if strcmp(rec.status,'Q0_RECORDED_PENDING_SA'), rec.resources=ch.summary(); end
  term=ch.sized('terminal.json',rec,2^18); assert(bytes(stage)<=24*2^20-2^18);
  if strcmp(rec.status,'Q0_RECORDED_PENDING_SA')
-  z=ch.summary(); assert(z.json_attempts==135&&z.mat_attempts==12&&z.log_attempts==4&&z.overflow_count==1&&z.retained_count==134&&z.json_attempts==rec.resources.json_attempts+1&&z.retained_count==rec.resources.retained_count+1,'R3:Q0Counts','Exact Q0 resource inventory mismatch');
+  z=ch.summary(); assert(z.json_attempts==137&&z.mat_attempts==12&&z.log_attempts==4&&z.overflow_count==1&&z.retained_count==136&&z.json_attempts==rec.resources.json_attempts+1&&z.retained_count==rec.resources.retained_count+1,'R3:Q0Counts','Exact Q0 resource inventory mismatch');
   assert(isequal(sort(z.retained_names(:)),sort([rec.resources.retained_names(:);{'terminal.json'}])));
  end
  % Frozen archive writes one manifest after exact prospective reservation.

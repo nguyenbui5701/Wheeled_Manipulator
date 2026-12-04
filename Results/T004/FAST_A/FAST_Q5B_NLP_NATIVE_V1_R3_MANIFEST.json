@@ -1,13 +1,13 @@
 {
-  "schema": "NLP_NATIVE_V1_R3_SECTION65_SOURCE_ONLY_V3",
+  "schema": "NLP_NATIVE_V1_R3_SECTION68_Q0_C1_SOURCE_ONLY_V4",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "88b00d3fd5d77f2d3db7477652a6d2dfedd54fa7",
-  "source_go_comment": 7410207456,
+  "source_main": "fba9d87d867d5193d7dbf8f9896b6401fd32232d",
+  "source_go_comment": 7411490641,
   "actual_review": 6186864726,
   "backend": "N0_FAST_A_AD_IPOPT_NATIVE_V1",
   "runtime": "PROPOSED_HELD",
   "proposed_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO",
-  "q0_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
+  "q0_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
   "active_runtime_tokens": 0,
   "requires_explicit_owner_runtime": true,
   "actual_MATLAB": "NOT_RUN",
@@ -932,10 +932,10 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
-      "blob": "65cf82748bbb30e420a7cd60aa4e0c6358d84520",
+      "blob": "309dcb588c86f8314a47fe72f1fc5d188ba875d4",
       "mode": "100644",
-      "sha256": "d29388123563ab810768cefafd1110710e0cc78683ab6836b23461727bc012c9",
-      "bytes": 5078
+      "sha256": "4ffc598ad9ba351e8175eb043a7e7562b0cd7d57753a7cbe4659d96a3e98249b",
+      "bytes": 8211
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
@@ -974,45 +974,45 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
-      "blob": "37043608d50c57f12ede3fb0d8164445cb2188eb",
+      "blob": "18d6d2a2a77ecc63671105a59794a6519169e8b4",
       "mode": "100644",
-      "sha256": "18953476bb7e563d57a64ca1a22de63b464bbc38ad6aba6b38a8e7c181750292",
-      "bytes": 25543
+      "sha256": "6456a3d835bc77e3395d93f45093b97e271aaab44eac66df4a8ffa651deaebd2",
+      "bytes": 32589
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
-      "blob": "fa881f98f5b185b98dad3ec0077ef1c8c2c32ae5",
+      "blob": "e339bb13d12235a07c2978dae4b2492041405314",
       "mode": "100644",
-      "sha256": "b7457ce600506a1d5665006ca9dbc8543169f9f5165cb1c49ac8e73c61853a65",
-      "bytes": 14041
+      "sha256": "fe83e7c5c3f3364a2aa43d8107e31a3a995828004f050166b8a35b9f5f9f3934",
+      "bytes": 14298
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
-      "blob": "c6f09e0936740f630092c530f636c4b0e32cf550",
+      "blob": "40a078578dc82c64a0b625bb12b28221f0ffe55d",
       "mode": "100644",
-      "sha256": "22fef9bbdeac672096e15ed60d01a10fd38bcba63f6826c060d98a3b0178b933",
-      "bytes": 66072
+      "sha256": "b8f793ca46d85d1c3e04b57020b8f571a67045eee08af383a5d07c062b82ebf6",
+      "bytes": 62620
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "d497ecdbb6fe0144f1836465425629837082b395",
+      "blob": "8f4e2a9ecf3cf9eb4643f982bd0b4449d0dccc7b",
       "mode": "100644",
-      "sha256": "f824f3fe217fd746538c87e3c7f8c415e275dfdec88ea35e07805b2c77fee1b2",
-      "bytes": 18030
+      "sha256": "499cd04cfa02a6034adbe9743cbccfe7478ff26f3c5f1c0c1f26850a7b6a6468",
+      "bytes": 19390
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
-      "blob": "f6f046b7de60ff33b3f85b9eeb9571591d783883",
+      "blob": "4b33060befc353c982ae80bcc7522d7809f4ea34",
       "mode": "100644",
-      "sha256": "d15685753955f6eaf80041edeada0abbefe56e508bac6fff4d23ce6fbd1ba487",
-      "bytes": 67805
+      "sha256": "7b36bc51d2dd510949cdecd3fc4a4814eb2fd7d6aee5281387906d125e06ac0e",
+      "bytes": 71815
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
-      "blob": "956fb4eef0fe748937678903c6dff7a6e9673b11",
+      "blob": "f08971ed5448d37e24d563a4a2a94fb59c14ffd1",
       "mode": "100644",
-      "sha256": "f1e1452ec9da084f604a1f048c59fe88d8e072fda94a9661abb22ef9e31fed26",
-      "bytes": 2027
+      "sha256": "0056637b23c44ada7254b8cd62e2dd744da24c538e14cedd378a47b3eae1cd90",
+      "bytes": 2306
     }
   ],
   "allowlist": [
@@ -1071,7 +1071,11 @@
       "same_raw_account_log": true,
       "no_extra_projected_call": true,
       "counts": true
-    }
+    },
+    "section68_source_only": true,
+    "q0_fixture_delta": 0,
+    "literal_parent_chain_edges": 4,
+    "git_trace_per_source_command_count": 764
   },
   "qualification": {
     "original_direct_count": 20,
@@ -1081,10 +1085,10 @@
     "q0_actual": "NOT_RUN",
     "q0_plan": {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "d497ecdbb6fe0144f1836465425629837082b395",
+      "blob": "8f4e2a9ecf3cf9eb4643f982bd0b4449d0dccc7b",
       "mode": "100644",
-      "sha256": "f824f3fe217fd746538c87e3c7f8c415e275dfdec88ea35e07805b2c77fee1b2",
-      "bytes": 18030
+      "sha256": "499cd04cfa02a6034adbe9743cbccfe7478ff26f3c5f1c0c1f26850a7b6a6468",
+      "bytes": 19390
     },
     "q0_fixture_count": 67,
     "decoder_regression_count": 24,
@@ -1099,7 +1103,8 @@
     "projection_cases": 7,
     "full_registration_cases": 2,
     "section65_additional": 4,
-    "session_pair_cases": 2
+    "session_pair_cases": 2,
+    "section68_fixture_delta": 0
   },
   "limits": {
     "prior": {
@@ -1120,7 +1125,7 @@
       "native_log_bytes": 2097152,
       "routine_json_bytes": 65536
     },
-    "native_prospective_reserve": 57147392,
+    "native_prospective_reserve": 58261504,
     "worker": 46137344,
     "raw": 67108864,
     "archive": 536870912,
@@ -1153,31 +1158,46 @@
       "physical_bytes": 234881024,
       "free_disk_min": 2000000000,
       "available_ram_min": 2147483648,
-      "json_attempts_exact": 135,
+      "json_attempts_exact": 137,
       "overflow_json_exact": 1,
       "expected_rejected_attempts": 18,
-      "preterminal_retained_exact": 133,
-      "pre_manifest_retained_exact": 134,
-      "stage_final_retained_exact": 135,
+      "preterminal_retained_exact": 135,
+      "pre_manifest_retained_exact": 136,
+      "stage_final_retained_exact": 137,
       "stage_retained_max": 156,
       "manifest_reserved_bytes": 262144,
       "external_return_reserve": 3145728,
       "inventory_entries_max": 512,
-      "inventory_digest_input_max": 524288
+      "inventory_digest_input_max": 524288,
+      "git_source_trace_count": 2,
+      "git_source_trace_each": 1048576,
+      "git_source_command_count_each": 764,
+      "git_source_check_cap_each": 5000,
+      "preconsumption_stage_bytes": 7340032
     },
     "q0_resource_reconciliation": {
-      "json_attempts": 135,
+      "json_attempts": 137,
       "mat_attempts": 12,
       "log_attempts": 4,
       "rejected": 18,
       "overflow": 1,
-      "successful_json": 120,
+      "successful_json": 122,
       "successful_mat": 10,
       "successful_log": 3,
-      "pre_manifest_retained": 134,
+      "pre_manifest_retained": 136,
       "archive_manifest": 1,
-      "stage_final": 135,
-      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks."
+      "stage_final": 137,
+      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged."
+    },
+    "native_git_trace": {
+      "initial_repo": 65536,
+      "final_repo": 65536,
+      "source_each": 1048576,
+      "inherited_source": 1048576,
+      "release_lookup_each": 65536,
+      "bootstrap": 4096,
+      "post_reserve_delta": 1048576,
+      "final_gate_reserve_delta": 65536
     }
   },
   "history": {
@@ -1404,28 +1424,108 @@
       13636,
       17340,
       23048,
-      9740
-    ]
+      9740,
+      16112
+    ],
+    "retired_q0": {
+      "status": "RETIRED_UNCONSUMED",
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
+      "head": "b690407436a6d24928c5b69154df4a78d57620d1",
+      "pid": 16112,
+      "marker_created": false,
+      "accepted_fixtures": 0,
+      "negative_pins": [
+        {
+          "path": "LAUNCHER_RETURN.json",
+          "bytes": 16994,
+          "sha256": "5d1aa85b22a6ca322c48863e241b070bfc7b17771a5db712e9a7726f953e6885"
+        },
+        {
+          "path": "Q0_RETURN.json",
+          "bytes": 978,
+          "sha256": "342157da1fc7e957d9dec9d6f9c0b5e5a9984935722c82b16e246926e84e6850"
+        },
+        {
+          "path": "Q0_RESULT.json",
+          "bytes": 3315,
+          "sha256": "d563451aa65c0135ce6ad8495a53cddfc1d12eab4b4bd9344faa86da19f3307f"
+        },
+        {
+          "path": "launcher_preflight.json",
+          "bytes": 15203,
+          "sha256": "4f5ef4fb029068e5c91a3edcff7e536e8165869b0c6d1617fc71259522f5c67f"
+        },
+        {
+          "path": "launcher_entry_intent.json",
+          "bytes": 15518,
+          "sha256": "39d4d86ae18b5558d9b3f4e5265f91b079927dc19da5bb860447f00800f194a7"
+        },
+        {
+          "path": "stage/runtime_error.json",
+          "bytes": 1047,
+          "sha256": "bf2d52ce8156ba09478568930b72c797dbf1121a98897bbf591a13f6da599b81"
+        },
+        {
+          "path": "stage/terminal.json",
+          "bytes": 2071,
+          "sha256": "416d962ff143695d9d8436d283088e9b26ceaef1c1966350c8d2d1a9b1a050ac"
+        },
+        {
+          "path": "stage/session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "stage/session_restored.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_return.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "stage.zip",
+          "bytes": 33736,
+          "sha256": "4468f417210b12dbb46aaad85d1193e1830a655b6c46cb4de8bfbf945f15c1b5"
+        },
+        {
+          "path": "outer.zip",
+          "bytes": 1010,
+          "sha256": "53f23cd9d61616268d6bb09116c3f59d34d0194f048a5f5a9479a8f7879b9f93"
+        }
+      ],
+      "combined_upload": {
+        "bytes": 267043,
+        "sha256": "a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358"
+      },
+      "generated_transport": {
+        "bytes": 48132,
+        "sha256": "a8a4fa2737a4166e0d086d719dae5cffe6a32a344a7f153551e99342b194509f",
+        "independent_bytes_available": false
+      }
+    }
   },
   "gates": {
     "G3": "HOLD",
     "G4": "NOT_RUN",
     "T005": "HELD"
   },
-  "correction_parent": "f500612bc90d567fc8cd9ac90c602db432c18f21",
-  "source_review": 6188168218,
-  "reviewed_manifest_sha256": "214fcf8ac8d983d1bab2fc08422f8fe414e9c24b251686e20825c2664ee1b4c1",
-  "reviewed_manifest_bytes": 46919,
+  "correction_parent": "b690407436a6d24928c5b69154df4a78d57620d1",
+  "source_review": 6188890822,
+  "reviewed_manifest_sha256": "781c7a5ae0af3a858a12ec297b914e4eb238561503d45d3d15c3a8f75f1727f2",
+  "reviewed_manifest_bytes": 47333,
   "corrected_paths": [
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",

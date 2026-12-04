@@ -50,5 +50,36 @@ transport=struct('bytes',1620334,'sha256','3a3b7ab955dd735471bba3b4b53983ecf5f73
 if transport.host_present
  a=pub('hash',[d '.zip']); assert(a.bytes==transport.bytes&&strcmp(a.sha256,transport.sha256)); transport.host_identity=a;
 end
-v=struct('head',t.head,'pins',{ids},'proof_pre',{pre},'proof_post',{post},'source_pre',pre{2},'marker',marker,'markers',{marks},'marker_names',{nn},'status',t.status,'transport',transport);
+
+% Section68: the stopped Q0 was never consumed, and is not a fixture PASS.
+qdir=fullfile(root,'FAST_Q5B_NLP_NATIVE_V1_R3_Q0_db9bb672-bb11-4e3a-b721-53a8c4d09695');
+qp={...
+'LAUNCHER_RETURN.json',16994,'5d1aa85b22a6ca322c48863e241b070bfc7b17771a5db712e9a7726f953e6885';
+'Q0_RETURN.json',978,'342157da1fc7e957d9dec9d6f9c0b5e5a9984935722c82b16e246926e84e6850';
+'Q0_RESULT.json',3315,'d563451aa65c0135ce6ad8495a53cddfc1d12eab4b4bd9344faa86da19f3307f';
+'launcher_preflight.json',15203,'4f5ef4fb029068e5c91a3edcff7e536e8165869b0c6d1617fc71259522f5c67f';
+'launcher_entry_intent.json',15518,'39d4d86ae18b5558d9b3f4e5265f91b079927dc19da5bb860447f00800f194a7';
+'stage/runtime_error.json',1047,'bf2d52ce8156ba09478568930b72c797dbf1121a98897bbf591a13f6da599b81';
+'stage/terminal.json',2071,'416d962ff143695d9d8436d283088e9b26ceaef1c1966350c8d2d1a9b1a050ac';
+'stage/session_initial.json',116680,'8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443';
+'stage/session_restored.json',116680,'8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443';
+'launcher_session_initial.json',116680,'8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443';
+'launcher_session_return.json',116680,'8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443';
+'stage.zip',33736,'4468f417210b12dbb46aaad85d1193e1830a655b6c46cb4de8bfbf945f15c1b5';
+'outer.zip',1010,'53f23cd9d61616268d6bb09116c3f59d34d0194f048a5f5a9479a8f7879b9f93'};
+qids=cell(13,1);
+for k=1:13
+ a=pub('hash',fullfile(qdir,strrep(qp{k,1},'/','\'))); assert(a.bytes==qp{k,2}&&strcmp(a.sha256,qp{k,3}),'R3:RetiredQ0Pin','Retired Q0 pin %d mismatch',k); qids{k}=a;
+end
+qr=pub('readjson',qids{2}.path); ql=pub('readjson',qids{1}.path); qt=pub('readjson',qids{3}.path);
+assert(strcmp(qr.status,'STOP_NOT_INVOKED')&&~qr.consumed&&qr.retry_count==0&&qr.pid==16112&&qr.cleanup_pass&&~qr.identity_pass&&qr.postpublication_checks_completed&&strcmp(qr.head,'b690407436a6d24928c5b69154df4a78d57620d1')&&strcmp(qr.token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO')&&strcmp(qr.manifest_sha256,'781c7a5ae0af3a858a12ec297b914e4eb238561503d45d3d15c3a8f75f1727f2'));
+assert(ql.entry_called&&ql.entry_returned&&strcmp(ql.status,qr.status)&&qt.pid==16112&&~qt.consumed&&qt.actual_casadi_calls==0&&qt.actual_graph_calls==0&&qt.actual_optimizer_calls==0);
+oldMarker=fullfile(root,'FAST_A','CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_b690407436a6d24928c5b69154df4a78d57620d1.marker'); assert(~isfile(oldMarker)&&~isfolder(oldMarker));
+qtransport=struct('bytes',48132,'sha256','a8a4fa2737a4166e0d086d719dae5cffe6a32a344a7f153551e99342b194509f','host_present',isfile([qdir '.zip']),'host_identity',[]);
+if qtransport.host_present
+ a=pub('hash',[qdir '.zip']); assert(a.bytes==qtransport.bytes&&strcmp(a.sha256,qtransport.sha256)); qtransport.host_identity=a;
+end
+retired=struct('status','RETIRED_UNCONSUMED','pid',16112,'token',qr.token,'head',qr.head,'pins',{qids},'old_marker',oldMarker,'generated_transport',qtransport,'combined_upload_bytes',267043,'combined_upload_sha256','a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358','accepted_fixtures',0);
+
+v=struct('retired_q0',retired,'head',t.head,'pins',{ids},'proof_pre',{pre},'proof_post',{post},'source_pre',pre{2},'marker',marker,'markers',{marks},'marker_names',{nn},'status',t.status,'transport',transport);
 end
