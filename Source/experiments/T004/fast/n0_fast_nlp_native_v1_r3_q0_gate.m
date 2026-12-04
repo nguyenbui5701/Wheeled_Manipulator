@@ -64,10 +64,10 @@ switch action
   for k={'head','base','main','token','repo','attempt','manifest_sha256','pid','matlab','os','initial_source','initial_session','git_checks'}
    f=k{1}; assert(isequaln(launchPre.(f),lr.(f))&&isequaln(launchIntent.(f),lr.(f)));
   end
-  lc=rows(lr.git_checks); assert(ismember(numel(lc),[115 118])&&all(cellfun(@(x)x.pass&&x.rc==x.expected_rc,lc)),'R3:LauncherGitTrace','Launcher Git trace incomplete');
-  li=cellfun(@(x)x.id,lc,'UniformOutput',false); assert(numel(unique(li))==numel(li)&&all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','parent_6','parent_7','detached','clean','origin','autocrlf','remote_refs','fetch','release'},li)));
-  chain={head,'64e0e128cd7e146b05de41792f5927cfc88bc239','c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
-  for j=1:7
+  lc=rows(lr.git_checks); assert(ismember(numel(lc),[116 119])&&all(cellfun(@(x)x.pass&&x.rc==x.expected_rc,lc)),'R3:LauncherGitTrace','Launcher Git trace incomplete');
+  li=cellfun(@(x)x.id,lc,'UniformOutput',false); assert(numel(unique(li))==numel(li)&&all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','parent_6','parent_7','parent_8','detached','clean','origin','autocrlf','remote_refs','fetch','release'},li)));
+  chain={head,'0355b0fbe66411a3e336d976f7038124620acd85','64e0e128cd7e146b05de41792f5927cfc88bc239','c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
+  for j=1:8
    ix=find(strcmp(li,sprintf('parent_%d',j))); assert(isscalar(ix)&&strcmp(lc{ix}.parsed,[chain{j} ' ' chain{j+1}]));
   end
   session=linked(pub,rr.session_initial,fullfile(folder,'stage','session_initial.json'));
@@ -168,7 +168,7 @@ try
  t.scope('source:L9');
  sm=pub('readjson',mid.path);
  t.scope('source:L10');
- t.check('manifest_contract',strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'64e0e128cd7e146b05de41792f5927cfc88bc239')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD')&&strcmp(sm.q0_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO')&&strcmp(sm.proposed_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO')&&sm.active_runtime_tokens==0);
+ t.check('manifest_contract',strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'0355b0fbe66411a3e336d976f7038124620acd85')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD')&&strcmp(sm.q0_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO')&&strcmp(sm.proposed_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO')&&sm.active_runtime_tokens==0);
  t.scope('source:L11');
  p=rows(sm.preserved); a=rows(sm.added); rr=rows(pub('readjson',old.source_pre.path));
  t.scope('source:L12');
@@ -235,9 +235,9 @@ t.check('literal_identities',all(cellfun(@(x)~isempty(regexp(x,'^[0-9a-f]{40}$',
 t.scope('repo:L54');
 v=t.run('head','rev-parse HEAD',0); t.check('head_exact',strcmp(v,head));
 t.scope('repo:L55');
-chain={head,'64e0e128cd7e146b05de41792f5927cfc88bc239','c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6',base};
+chain={head,'0355b0fbe66411a3e336d976f7038124620acd85','64e0e128cd7e146b05de41792f5927cfc88bc239','c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6',base};
 t.scope('repo:L56');
-for k=1:7
+for k=1:8
  t.scope('repo:L57');
  key=sprintf('parent_%d',k); v=t.run(key,['rev-list --parents -n 1 ' chain{k}],0);
  t.scope('repo:L58');
@@ -331,14 +331,14 @@ function assertTrace(x,head)
 assert(strcmp(x.schema,'R3_C2_GIT_TRACE_V2')&&x.pass&&isempty(x.error_id)&&isempty(x.failed_predicate)&&isempty(x.failed_operation)&&~isempty(x.last_completed_predicate));
 c=rows(x.commands); k=rows(x.checks); assert(~isempty(c)&&~isempty(k)&&numel(c)<1000&&numel(k)<5000);
 assert(all(cellfun(@(r)r.rc==r.expected_rc&&r.output_bytes<=2^20,c))&&all(cellfun(@(r)r.pass,k)));
-ids=cellfun(@(r)r.id,c,'UniformOutput',false); assert(all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','parent_6','parent_7','clean','detached','autocrlf','origin','remote_refs','release','tracked_paths'},ids)));
-assert(numel(c)==767&&numel(unique(ids))==767&&numel(k)==3641); % 15 repo/list commands + 193*3 + 173 base-tree
-chain={head,'64e0e128cd7e146b05de41792f5927cfc88bc239','c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
+ids=cellfun(@(r)r.id,c,'UniformOutput',false); assert(all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','parent_6','parent_7','parent_8','clean','detached','autocrlf','origin','remote_refs','release','tracked_paths'},ids)));
+assert(numel(c)==768&&numel(unique(ids))==768&&numel(k)==3645); % 16 repo/list commands + 193*3 + 173 base-tree
+chain={head,'0355b0fbe66411a3e336d976f7038124620acd85','64e0e128cd7e146b05de41792f5927cfc88bc239','c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
 assert(strcmp(c{1}.id,'head')&&strcmp(c{1}.parsed,head));
-for j=1:7
+for j=1:8
  a=c{j+1}; assert(strcmp(a.id,sprintf('parent_%d',j))&&strcmp(a.command,['rev-list --parents -n 1 ' chain{j}])&&strcmp(a.parsed,[chain{j} ' ' chain{j+1}]));
 end
-ci=cellfun(@(r)r.id,k,'UniformOutput',false); assert(all(ismember({'head_exact','parent_1_exact','parent_2_exact','parent_3_exact','parent_4_exact','parent_5_exact','parent_6_exact','parent_7_exact','clean_exact','detached_exact','autocrlf_exact','origin_exact','release_token_exact','manifest_sha256','manifest_contract','manifest_counts','tracked_paths_exact'},ci)));
+ci=cellfun(@(r)r.id,k,'UniformOutput',false); assert(all(ismember({'head_exact','parent_1_exact','parent_2_exact','parent_3_exact','parent_4_exact','parent_5_exact','parent_6_exact','parent_7_exact','parent_8_exact','clean_exact','detached_exact','autocrlf_exact','origin_exact','release_token_exact','manifest_sha256','manifest_contract','manifest_counts','tracked_paths_exact'},ci)));
 end
 function assertHistoryTrace(x)
 assert(strcmp(x.schema,'R3_C2_HISTORY_TRACE_V2')&&x.pass&&isempty(x.first_error_id)&&isempty(x.failed_predicate)&&isempty(x.failed_operation)&&~isempty(x.last_completed_predicate));
@@ -347,8 +347,8 @@ ids=cellfun(@(v)v.id,a,'UniformOutput',false);
 assert(all(ismember({'Q0_sibling_role','Q0_C1_sibling_role','Q0_marker_absence','Q0_C1_marker_absence','marker_unique','Q0_C1_launcher_session_return','Q0_generated_receipt_pin','Q0_C1_generated_receipt_pin'},ids)));
 end
 function x=readTrace(pub,id)
-assert(isstruct(id)&&isscalar(id)&&ischar(id.path)&&id.bytes<=2^20&&isequaln(pub('hash',id.path),id),'R3:TraceIdentity','Trace identity mismatch');
-x=pub('readjson',id.path); assert(isequaln(pub('hash',id.path),id),'R3:TraceIdentity','Trace mutated during read');
+assert(isstruct(id)&&isscalar(id)&&ischar(id.path)&&id.bytes<=2^20&&isequaln(pub('hash',id.path),id),'R3:TraceReadbackIdentity','Trace identity mismatch');
+x=pub('readjson',id.path); assert(isequaln(pub('hash',id.path),id),'R3:TraceReadbackMutation','Trace mutated during read');
 end
 function v=traceDisposition(pub,stage,names,E,known)
 % Producer provenance is extracted before consulting any on-disk artifact.
@@ -385,7 +385,7 @@ for k=1:numel(names)
     continue % Not reached/no trace evidence; do not invent a result.
    end
   else
-   id=pub('hash',path); assert(strcmpi(id.path,path)&&id.bytes<=cap,'R3:TraceIdentity','Observed trace identity invalid');
+   id=pub('hash',path); assert(strcmpi(id.path,path)&&id.bytes<=cap,'R3:ObservedTraceIdentity','Observed trace identity invalid');
    row.identity=id;
    if producerBound
     assert(strcmp(id.sha256,pin.identity.sha256)&&id.bytes==pin.identity.bytes,'R3:ProducerTraceMismatch','Verified producer trace changed');

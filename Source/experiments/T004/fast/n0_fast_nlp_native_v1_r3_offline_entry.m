@@ -1,7 +1,7 @@
 function final=n0_fast_nlp_native_v1_r3_offline_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Section63 R3 native infrastructure correction; accepted Q0 mandatory.
 base='27bcc301306c739b820d8e043ab08e3ad59980da';
-sourceMain='e894d0bc9117a7521c977d4ad41cdc9c2dfc0db8';
+sourceMain='afe39ed43e86bcd4cad1daec61de3ae509fa500e';
 token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'FWI:Held','Separate exact source release required');
 root='D:\dktn\Results\T004'; cas='D:\dktn\Dependencies\casadi-3.7.2-windows64-matlab2018b'; zipPath=[cas '.zip'];
