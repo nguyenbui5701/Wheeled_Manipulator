@@ -1,7 +1,7 @@
 function final=n0_fast_nlp_native_v1_r3_offline_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Section63 R3 native infrastructure correction; accepted Q0 mandatory.
 base='27bcc301306c739b820d8e043ab08e3ad59980da';
-sourceMain='9b1b7ff8b5b8c3180d93034ec92c4707a00bc259';
+sourceMain='88b00d3fd5d77f2d3db7477652a6d2dfedd54fa7';
 token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'FWI:Held','Separate exact source release required');
 root='D:\dktn\Results\T004'; cas='D:\dktn\Dependencies\casadi-3.7.2-windows64-matlab2018b'; zipPath=[cas '.zip'];
@@ -192,7 +192,7 @@ function verifyRepo(repo,head,mainHead,base,token,manifestSHA)
 assert(strcmp(git(repo,'rev-parse HEAD'),head)&&isempty(git(repo,'status --porcelain --untracked-files=all')));
 [rc,v]=system(sprintf('git -C "%s" symbolic-ref -q HEAD',repo)); assert(rc==1&&isempty(strtrim(v)));
 assert(strcmp(git(repo,'remote get-url origin'),'https://github.com/nguyenbui5701/Wheeled_Manipulator.git')&&strcmp(git(repo,'config --local --get core.autocrlf'),'false'));
-assert(strcmp(git(repo,'rev-parse --verify "HEAD^"'),'6224c2873bf12e767a100e30796ea814fa6ab3f6')&&strcmp(git(repo,'rev-parse --verify "HEAD^^"'),base));
+assert(strcmp(git(repo,'rev-parse --verify "HEAD^"'),'f500612bc90d567fc8cd9ac90c602db432c18f21')&&strcmp(git(repo,'rev-parse --verify "HEAD^^^"'),base));
 refs=splitlines(string(git(repo,'ls-remote origin refs/heads/main refs/heads/task/t004-nominal-nmpc refs/heads/task/t004-fast-q5b-fwi-v1 refs/heads/task/t004-fast-q5b-fwi-v2 refs/heads/task/t004-fast-q5b-fwi-v21 refs/heads/task/t004-fast-q5b-fwi-v22 refs/heads/task/t004-fast-q5b-nlp-native-v1 refs/heads/task/t004-fast-q5b-nlp-native-v1-r1 refs/heads/task/t004-fast-q5b-nlp-native-v1-r2 refs/heads/task/t004-fast-q5b-nlp-native-v1-r3')));
 assert(any(refs==string(sprintf('%s\trefs/heads/main',mainHead)))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-nominal-nmpc','2de6f453504660ed0ab4f13ad771290fa78f4569')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-fwi-v1','2f433af1c27670340bc18c3e19a8b1286a313a0f')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-fwi-v2','4910c09184d8502c0d641275c5a62405f5ed19bc')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-fwi-v21','9550d2e49f9746aca70da19856c391badefd9662')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-fwi-v22','d4e6edb0d57ab5ae86c50a4ad46766dc2d7a5029')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-nlp-native-v1','02aa5e3f1235d204858b68b633f5f34003186bbe')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-nlp-native-v1-r1','a123d292ff5e8d608ede298bb871219ccfe8b215')))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-nlp-native-v1-r2',base)))&&any(refs==string(sprintf('%s\trefs/heads/task/t004-fast-q5b-nlp-native-v1-r3',head))));
 task=git(repo,['show ' mainHead ':Task/T004.md']);
@@ -201,7 +201,7 @@ end
 function rows=sourceProof(pub,repo,head,mainHead,base,token,manifestSHA,vt)
 verifyRepo(repo,head,mainHead,base,token,manifestSHA);
 mp='Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json'; mf=pub('hash',fullfile(repo,strrep(mp,'/','\'))); assert(strcmp(mf.sha256,manifestSHA));
-sm=pub('readjson',mf.path); assert(strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'6224c2873bf12e767a100e30796ea814fa6ab3f6')&&strcmp(sm.proposed_token,token)&&strcmp(sm.runtime,'PROPOSED_HELD')&&sm.final_tree_count==193&&strcmp(sm.self_excluded,mp));
+sm=pub('readjson',mf.path); assert(strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'f500612bc90d567fc8cd9ac90c602db432c18f21')&&strcmp(sm.proposed_token,token)&&strcmp(sm.runtime,'PROPOSED_HELD')&&sm.final_tree_count==193&&strcmp(sm.self_excluded,mp));
 p=rowsOf(sm.preserved,173,{'path','blob','mode'}); a=rowsOf(sm.added,19,{'path','blob','mode','sha256','bytes'}); rr=pub('readjson',vt.source_pre.path); if isstruct(rr), rr=num2cell(rr); end
 assert(iscell(rr)&&numel(rr)==173);
 paths=cellstr(splitlines(string(git(repo,'ls-files'))));
@@ -658,7 +658,7 @@ h=pub('readjson',q.direct_receipt.path); assert(h.pass&&h.count==20&&h.actual_re
 ih=pub('readjson',q.inherited.path);
 assert(ih.pass&&ih.actual_replayed==0&&ih.inventory_count==8&&ih.session_count==9&&ih.inventory.bytes==3061&&strcmp(ih.inventory.sha256,'7f632b6ae427bf6a3ebdaf6b5ed8fcb7a6fef7013521c590bd2ad9a5f7d5a326')&&ih.session.bytes==141&&strcmp(ih.session.sha256,'dbfaf1e2d8c94067263ce58ce4c6e8ceae9fe47e3a74be5f6cca088d05909b16'));
 verifyLinks(pub,{q.inherited,q.decoder,ih.inventory,ih.session,q.q0});
-iq=pub('readjson',q.q0.path); assert(iq.pass&&iq.count==24&&iq.total_count==63&&iq.actual_replayed==0&&isequaln(iq.decoder,q.decoder)&&iq.identity_inventory.files>0&&iq.identity_inventory.bytes<=224*2^20); verifyLinks(pub,{iq.source,iq.archive,iq.marker,iq.decoder,iq.suite,iq.parser,iq.wrapper_audit,iq.launcher_return});
+iq=pub('readjson',q.q0.path); assert(iq.pass&&iq.count==24&&iq.total_count==67&&iq.actual_replayed==0&&isequaln(iq.decoder,q.decoder)&&iq.identity_inventory.files>0&&iq.identity_inventory.bytes<=224*2^20); verifyLinks(pub,{iq.source,iq.archive,iq.marker,iq.decoder,iq.suite,iq.parser,iq.wrapper_audit,iq.launcher_return});
 dc=pub('readjson',q.decoder.path); assert(strcmp(dc.schema,'R3_DECODER_V1')&&dc.count==24&&dc.source.bytes==977&&strcmp(dc.source.sha256,'2d9785dccc4f9b3f381a596c7a446f4be948daa06a792cb80baa53f46f8d0b1d')); verifyLinks(pub,{dc.source});
 for prefix={'fixture_native_0','fixture_native_1','solver_B'}
  nm=prefix{1}; iv=pub('readjson',fullfile(stage,[nm '_inventory_normalized.json'])); assert(iv.valid&&iv.supported&&isempty(iv.extra)&&isempty(iv.missing)&&isempty(iv.duplicates));

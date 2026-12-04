@@ -48,10 +48,10 @@ wall_s=toc(wall); cpu_s=cputime-cpu;
 [w,wi]=lastwarn;
 % Only copying stored return data below, no oracle call.
 h=owners{5};
-result=struct('return',ret,'stats',stats,'projection',projection,'ledger',ledger.snapshot(),'diagnostic_prefix',prefix,'exception',exception,'confirmed',confirmed,'wall_s',wall_s,'cpu_s',cpu_s,'hessian_attempts',h.hess_attempts,'hessian_success',h.hess_success,'hessian_s',h.hess_s,'warning',w,'warning_id',wi,'projection_s',projection_s,'lam_p_requested',false,'native_stats_memory',1);
+result=struct('return',ret,'stats',stats,'projection',projection,'ledger',ledger.snapshot(),'ledger_phase','POST_CALL_PRE_RECONCILE','diagnostic_prefix',prefix,'exception',exception,'confirmed',confirmed,'wall_s',wall_s,'cpu_s',cpu_s,'hessian_attempts',h.hess_attempts,'hessian_success',h.hess_success,'hessian_s',h.hess_s,'warning',w,'warning_id',wi,'projection_s',projection_s,'lam_p_requested',false,'native_stats_memory',1);
 % Keep independent publication outcomes even if an earlier writer fails.
 result.raw=[]; result.account_receipt=[]; result.transcript=[]; result.account=[];
-[values,errors,first]=channel.collect({@()raw([prefix '_return.mat'],result),@()publishAccount(ledger,stats,emit,prefix),@()logwrite([prefix '_native.log'],transcript)});
+[values,errors,first]=channel.collect({@()raw([prefix '_return.mat'],result),@()publishAccount(ledger,stats,result.ledger,emit,prefix),@()logwrite([prefix '_native.log'],transcript)});
 result.raw=values{1}; result.transcript=values{3};
 if isempty(errors{2}), a=values{2}; ok=a.ok; result.account=a.account; result.account_receipt=a.receipt; end
 publication=struct('raw_error',{errors{1}},'account_error',{errors{2}},'transcript_error',{errors{3}});
@@ -71,7 +71,7 @@ if ~isempty(first)
  rethrow(first)
 end
 result.log_text=transcript;
-try, result.diagnostic_classification=n0_fast_nlp_native_v1_r3_schema('diagnostic',transcript,w,wi,ledger.snapshot(),prefix);
+try, result.diagnostic_classification=n0_fast_nlp_native_v1_r3_schema('diagnostic',transcript,w,wi,result.account.ledger,prefix);
  result.diagnostic_receipt=n0_fast_nlp_native_v1_r3_schema('publish',emit,[prefix '_diagnostics.json'],struct('diagnostic',result.diagnostic_classification,'projection',projection.gate,'raw',result.raw,'account',result.account_receipt,'log',result.transcript)); catch E
  n0_fast_nlp_native_v1_r3_first(emit,[prefix '_diagnostics_failure.json'],E,struct('ledger',ledger.snapshot(),'original_exception',exception,'raw',result.raw,'account',result.account_receipt,'transcript',result.transcript));
  if ledger.fatal, error('NATIVE:FirstFatal','%s',ledger.reason); end
@@ -122,12 +122,11 @@ v=struct('id',E.identifier,'message',E.message,'report',getReport(E,'extended','
 end
 end
 function restoreDiary(on), if on, diary on; end; end
-function a=publishAccount(ledger,stats,emit,prefix)
-[ok,account]=n0_fast_nlp_native_v1_reconcile(ledger,stats);
-assert((n0_fast_nlp_native_v1_r3_schema('stats',stats)&&n0_fast_nlp_native_v1_r3_schema('ledger',ledger.snapshot()))||~ok);
-id=n0_fast_nlp_native_v1_r3_schema('publish',emit,[prefix '_account.json'],account);
- v=n0_fast_pub('readjson',id.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',v,stats,account.ledger));
- a=struct('ok',ok,'account',account,'receipt',id);
+function a=publishAccount(ledger,stats,pre,emit,prefix)
+a=n0_fast_nlp_native_v1_r3_schema('reconcile',ledger,stats,pre);
+assert((n0_fast_nlp_native_v1_r3_schema('stats',stats)&&n0_fast_nlp_native_v1_r3_schema('ledger',a.account.ledger))||~a.ok);
+a.receipt=n0_fast_nlp_native_v1_r3_schema('publish',emit,[prefix '_account.json'],a.account);
+v=n0_fast_pub('readjson',a.receipt.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',v,stats,pre));
 end
 function v=statsSummary(s)
 % Bounded metadata when the full typed MAT or account receipt failed.

@@ -3,7 +3,7 @@
   "status": "PROPOSED_HELD",
   "actual": "NOT_RUN",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "9b1b7ff8b5b8c3180d93034ec92c4707a00bc259",
+  "source_main": "88b00d3fd5d77f2d3db7477652a6d2dfedd54fa7",
   "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
   "classification": "INFRASTRUCTURE_ONLY",
   "source_raw": {
@@ -200,7 +200,7 @@
     ]
   },
   "other": {
-    "count": 39,
+    "count": 43,
     "cases": [
       {
         "id": "Q0_I01",
@@ -374,32 +374,52 @@
       },
       {
         "id": "Q0_P01",
-        "input": "Synthetic expected first fatal NATIVE:FixtureTrial; all five native calls 1, wall/cpu .001; complete native and forwarded stats identical incl success=false,status SYNTHETIC_SCHEMA_FIXTURE, iter_count=1, iterations.obj=[2;1]; both read true, equal true",
-        "expected": "Independent projection=true; full account eligible=false, matching counters; raw MAT and diagnostic JSON links exact; not solver acceptance"
+        "input": "Synthetic expected first fatal NATIVE:FixtureTrial; all five native calls 1, wall/cpu .001; complete native and forwarded stats identical incl success=false,status SYNTHETIC_SCHEMA_FIXTURE, iter_count=1, iterations.obj=[2;1]; both read true, equal true; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Independent projection=true; full account eligible=false, matching counters; raw MAT and diagnostic JSON links exact; not solver acceptance; exact stable accounting/fatal fields and chronological timepoint admission. Subchecks reject backwards elapsed=1, a consistent mutated oracle2 T/A/success=2, and altered first.oracle=2."
       },
       {
         "id": "Q0_P02",
-        "input": "P01 with forwarded.t_wall_nlp_f=.002, equal=false; native counters still match",
-        "expected": "Projection=false; first fatal unchanged, full account and diagnostic evidence"
+        "input": "P01 with forwarded.t_wall_nlp_f=.002, equal=false; native counters still match; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false; first fatal unchanged, full account and diagnostic evidence; exact stable accounting/fatal fields and chronological timepoint admission."
       },
       {
         "id": "Q0_P03",
-        "input": "P01 with forwarded read=false, forwarded struct(), equal=false, secondary Q0:Forwarded / Synthetic forwarded read failure",
-        "expected": "Projection=false despite matching native counts; first fatal unchanged; full secondary evidence"
+        "input": "P01 with forwarded read=false, forwarded struct(), equal=false, secondary Q0:Forwarded / Synthetic forwarded read failure; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false despite matching native counts; first fatal unchanged; full secondary evidence; exact stable accounting/fatal fields and chronological timepoint admission."
       },
       {
         "id": "Q0_P04",
-        "input": "P01 with native read=false, native struct(), equal=false, secondary Q0:Native / Synthetic native read failure; forwarded valid",
-        "expected": "Projection=false; stats_known/counts_match=false; independent forwarded read retained"
+        "input": "P01 with native read=false, native struct(), equal=false, secondary Q0:Native / Synthetic native read failure; forwarded valid; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false; stats_known/counts_match=false; independent forwarded read retained; exact stable accounting/fatal fields and chronological timepoint admission."
       },
       {
         "id": "Q0_P05",
-        "input": "P01 with forwarded missing t_proc_nlp_f, equal=false",
-        "expected": "Projection=false; native counters still match; missing forwarded schema gate"
+        "input": "P01 with forwarded missing t_proc_nlp_f, equal=false; full frozen snapshot schema T/A/R/success/failed/fatal/reason/first/started/elapsed_s/reconciled/eligible, pre elapsed 1.25 s, later reconcile snapshot 1.75 s, first latch preserved.",
+        "expected": "Projection=false; native counters still match; missing forwarded schema gate; exact stable accounting/fatal fields and chronological timepoint admission."
+      },
+      {
+        "id": "Q0_P06",
+        "input": "Full started nonfatal ledger; T=A=success=ones(1,5), R=failed=zeros, first=[], eligible/reconciled true; pre=1.25s, frozen reconcile snapshot=1.75s; matching complete stats and forwarded; same synthetic log.",
+        "expected": "Account eligible true, phase UNCHANGED, projection true, no latch. Subchecks reject backwards elapsed=1, consistent oracle2 counter mutation, and fabricated first fatal transition."
+      },
+      {
+        "id": "Q0_P07",
+        "input": "P06 but native and forwarded n_call_nlp_f=2, ledger T(1)=1; synthetic adapter records frozen reconcile latch and later snapshot=2s.",
+        "expected": "Independent projection equality true, counts_match=false, account eligible=false, transition RECONCILE_HOLD, exactly1 latch ACCOUNTING_OR_NATIVE_STATUS_HOLD oracle0 with exact pre counters; mandatory projection admission false, evidence readback valid."
+      },
+      {
+        "id": "Q0_E01",
+        "input": "Two complete synthetic R1 capture structs: identical stable path/CWD/handles/warnings/diary, verified absence and zero inmem; nine resolution rows; second first which_raw='Not on MATLAB path' instead of empty char, exact corresponding size.",
+        "expected": "Semantic equality true via frozen R1 predicate on JSON-decoded captures, both fresh; raw representations distinct."
+      },
+      {
+        "id": "Q0_E02",
+        "input": "E01 with second cwd=SYNTHETIC_CHANGED_CWD.",
+        "expected": "Semantic equality false, both fresh. No historical R1 replay."
       }
     ]
   },
-  "total": 63,
+  "total": 67,
   "pure_parser_count": 14,
   "wrapper_identity_count": 10,
   "actual_casadi_calls": 0,
@@ -410,8 +430,8 @@
   "limits": {
     "routine_json_max": 140,
     "routine_json_bytes": 65536,
-    "mat_retained_max": 8,
-    "mat_attempts": 10,
+    "mat_retained_max": 10,
+    "mat_attempts": 12,
     "mat_bytes": 1048576,
     "mat_temporary_extra_bytes": 1048576,
     "log_retained_max": 3,
@@ -431,12 +451,12 @@
     "physical_bytes": 234881024,
     "free_disk_min": 2000000000,
     "available_ram_min": 2147483648,
-    "json_attempts_exact": 127,
+    "json_attempts_exact": 135,
     "overflow_json_exact": 1,
     "expected_rejected_attempts": 18,
-    "preterminal_retained_exact": 123,
-    "pre_manifest_retained_exact": 124,
-    "stage_final_retained_exact": 125,
+    "preterminal_retained_exact": 133,
+    "pre_manifest_retained_exact": 134,
+    "stage_final_retained_exact": 135,
     "stage_retained_max": 156,
     "manifest_reserved_bytes": 262144,
     "external_return_reserve": 3145728,
@@ -449,7 +469,7 @@
     "14 exact parser source identity rows; 10 exact wrapper identity rows with per-selector match counts/signatures or explicit unresolved disposition; no API/MEX",
     "exclusive marker",
     "24 decoder cases, exact frozen full receipt fields + typed input reconstruction",
-    "39 other infrastructure fixtures incl R01-R02/P01-P05; full production registration/account/diagnostic writer/reader/validator, bit exact typed MAT and negative evidence",
+    "43 other infrastructure fixtures incl R01-R02/P01-P07/E01-E02; full production typed payloads, pre/post reconciliation phase/clock and frozen R1 semantic session pair.",
     "restore session; exact source/history postproof",
     "nested stage/outer ZIP, bundle and pre-entry launcher evidence; CRC/SHA readback",
     "external Q0_RETURN.json and LAUNCHER_RETURN.json; SA actual review"
@@ -469,22 +489,24 @@
     "inventory": "Compact complete aggregate includes all raw/verify files, sidecars, archives, launcher evidence and marker, exact folder inventory and SHA256; pre/post rehash no fixture predicate replay"
   },
   "failure": "Fail closed; first/secondary evidence; no automatic retry.",
-  "correction_parent": "6224c2873bf12e767a100e30796ea814fa6ab3f6",
-  "correction": "SECTION64_SOURCE_ONLY",
+  "correction_parent": "f500612bc90d567fc8cd9ac90c602db432c18f21",
+  "correction": "SECTION65_FOCUSED_INTEGRATION_SOURCE_ONLY",
   "original_proposed_unexecuted": 56,
-  "focused_added": 7,
+  "focused_added": 11,
   "resource_reconciliation": {
-    "json_attempts": 127,
-    "mat_attempts": 10,
+    "json_attempts": 135,
+    "mat_attempts": 12,
     "log_attempts": 4,
     "rejected": 18,
     "overflow": 1,
-    "successful_json": 112,
-    "successful_mat": 8,
+    "successful_json": 120,
+    "successful_mat": 10,
     "successful_log": 3,
-    "pre_manifest_retained": 124,
+    "pre_manifest_retained": 134,
     "archive_manifest": 1,
-    "stage_final": 125,
-    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM."
-  }
+    "stage_final": 135,
+    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks."
+  },
+  "section64_proposed_unexecuted": 63,
+  "section65_additional": 4
 }

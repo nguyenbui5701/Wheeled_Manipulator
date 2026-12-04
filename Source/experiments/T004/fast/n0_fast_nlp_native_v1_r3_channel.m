@@ -5,7 +5,7 @@ function ch=n0_fast_nlp_native_v1_r3_channel(pub,stage)
 io=@n0_fast_nlp_native_v1_r3_io; % captured for post-restore stage receipts
 jsonAttempts=0; matAttempts=0; logAttempts=0;
 q0=contains(fileparts(stage),'FAST_Q5B_NLP_NATIVE_V1_R3_Q0_'); events={}; overflowNames={};
-jsonLimit=97; matLimit=11; logLimit=3; if q0, jsonLimit=140; matLimit=10; logLimit=4; end
+jsonLimit=97; matLimit=11; logLimit=3; if q0, jsonLimit=140; matLimit=12; logLimit=4; end
 fault=struct('present',false,'id','','message','','first',[]);
 ch=struct('emit',@emit,'raw',@raw,'log',@logwrite,'fault',@snapshot,'collect',@collect,'stage',stage,'sized',@sized,'frozen',@frozen,'summary',@summary);
  function id=emit(name,obj)

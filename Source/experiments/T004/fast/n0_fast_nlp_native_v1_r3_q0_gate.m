@@ -5,7 +5,7 @@ switch action
  case 'source'
   repo=varargin{1}; head=varargin{2}; main=varargin{3}; ms=varargin{4}; token=varargin{5}; old=varargin{6};
   base='27bcc301306c739b820d8e043ab08e3ad59980da';
-  assert(strcmp(git(repo,'rev-parse HEAD'),head)&&strcmp(git(repo,'rev-parse HEAD^'),'6224c2873bf12e767a100e30796ea814fa6ab3f6')&&strcmp(git(repo,'rev-parse HEAD^^'),base)&&isempty(git(repo,'status --porcelain --untracked-files=all')));
+  assert(strcmp(git(repo,'rev-parse HEAD'),head)&&strcmp(git(repo,'rev-parse HEAD^'),'f500612bc90d567fc8cd9ac90c602db432c18f21')&&strcmp(git(repo,'rev-parse HEAD^^^'),base)&&isempty(git(repo,'status --porcelain --untracked-files=all')));
   [rc,msg]=system(sprintf('git -C "%s" symbolic-ref -q HEAD',repo)); assert(rc==1&&isempty(strtrim(msg)));
   assert(strcmp(git(repo,'config --local --get core.autocrlf'),'false')&&strcmp(git(repo,'remote get-url origin'),'https://github.com/nguyenbui5701/Wheeled_Manipulator.git'));
   refs=splitlines(string(git(repo,'ls-remote origin refs/heads/main refs/heads/task/t004-fast-q5b-nlp-native-v1-r2 refs/heads/task/t004-fast-q5b-nlp-native-v1-r3')));
@@ -13,7 +13,7 @@ switch action
   task=git(repo,['show ' main ':Task/T004.md']);
   assert(contains(task,['GO ONLY ' token])&&contains(task,['OWNER_APPROVED_RUNTIME ' token])&&contains(task,head)&&contains(task,ms),'R3:Held','Exact release missing');
   mp='Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json'; mid=pub('hash',fullfile(repo,strrep(mp,'/','\'))); assert(strcmp(mid.sha256,ms));
-  sm=pub('readjson',mid.path); assert(strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'6224c2873bf12e767a100e30796ea814fa6ab3f6')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD'));
+  sm=pub('readjson',mid.path); assert(strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'f500612bc90d567fc8cd9ac90c602db432c18f21')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD'));
   p=rows(sm.preserved); a=rows(sm.added); rr=rows(pub('readjson',old.source_pre.path));
   assert(numel(p)==173&&numel(rr)==173&&sm.final_tree_count==173+numel(a)+1);
   paths=cellstr(splitlines(string(git(repo,'ls-files'))));
@@ -39,6 +39,8 @@ switch action
   paths={[e 'n0_fast_pub.m'],[e 'n0_fast_nlp_native_v1_r1_session.m'],[c 'n0_fast_nlp_native_v1_r2_inventory.m'],[e n 'typed.m'],[e n 'decoder.m'],[e n 'io.m'],[e n 'first.m'],[e n 'schema.m'],[e n 'channel.m'],[e n 'history.m'],[e n 'q0_gate.m'],[e n 'q0_suite.m'],[e n 'q0_verify.m'],[e n 'q0_entry.m']};
   arity=[-2 -2 2 2 -2 -6 4 -2 2 2 -3 3 3 7]; v=cell(14,1);
   for k=1:14, v{k}=struct('path',paths{k},'arity',arity(k)); end
+ case 'session_pair'
+  v=sessionPair(varargin{1},varargin{2},@n0_fast_nlp_native_v1_r1_session);
  case 'wrapper_rows'
   v=wrapperRows(pub,varargin{1});
  case 'admit'
@@ -67,7 +69,7 @@ switch action
   assert(isequaln(rr.marker,q.marker));
   assert(strcmpi(rr.suite.path,fullfile(folder,'stage','Q0_SUITE.json')));
   s=n0_fast_nlp_native_v1_r3_q0_verify(pub,rr.suite,source);
-  assert(s.total_count==63&&strcmp(rr.repo,repo)&&strcmp(lr.repo,repo)&&strcmp(rr.attempt,folder)&&strcmp(lr.attempt,folder)&&rr.consumed&&rr.retry_count==0&&strcmp(rr.token,q.token)&&strcmp(lr.token,q.token)&&strcmp(lr.main,rr.main));
+  assert(s.total_count==67&&strcmp(rr.repo,repo)&&strcmp(lr.repo,repo)&&strcmp(rr.attempt,folder)&&strcmp(lr.attempt,folder)&&rr.consumed&&rr.retry_count==0&&strcmp(rr.token,q.token)&&strcmp(lr.token,q.token)&&strcmp(lr.main,rr.main));
   assert(strcmp(lr.base,'27bcc301306c739b820d8e043ab08e3ad59980da')&&strcmp(rr.main,lr.main)&&~isempty(regexp(rr.main,'^[0-9a-f]{40}$','once')));
   [rc,~]=system(sprintf('git -C "%s" merge-base --is-ancestor %s %s',repo,rr.main,main)); assert(rc==0);
   qtask=git(repo,['show ' rr.main ':Task/T004.md']); assert(contains(qtask,['GO ONLY ' q.token])&&contains(qtask,['OWNER_APPROVED_RUNTIME ' q.token])&&contains(qtask,head)&&contains(qtask,ms));
@@ -81,7 +83,9 @@ switch action
   end
   session=linked(pub,rr.session_initial,fullfile(folder,'stage','session_initial.json'));
   after=linked(pub,rr.session_restored,fullfile(folder,'stage','session_restored.json'));
-  assert(freshSession(initial)&&freshSession(restored)&&freshSession(session)&&freshSession(after)&&isequaln(initial,session)&&isequaln(initial,restored)&&isequaln(initial,after),'R3:Q0SessionProof','Q0 session mismatch');
+  sessionFn=@n0_fast_nlp_native_v1_r1_session;
+  sh=functions(sessionFn); assert(strcmpi(sh.file,fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r1_session.m')));
+  assert(sessionPair(initial,session,sessionFn)&&sessionPair(initial,restored,sessionFn)&&sessionPair(initial,after,sessionFn),'R3:Q0SessionProof','Q0 semantic session mismatch');
   p1=linked(pub,rr.source_pre,fullfile(folder,'stage','source_pre.json')); p2=linked(pub,rr.source_post,fullfile(folder,'stage','source_post.json'));
   h1=linked(pub,rr.history_pre,fullfile(folder,'stage','history_pre.json')); h2=linked(pub,rr.history_post,fullfile(folder,'stage','history_post.json'));
   nowSource=n0_fast_nlp_native_v1_r3_q0_gate('source',pub,repo,head,main,ms,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO',history);
@@ -132,7 +136,7 @@ switch action
   end
   d=dir(fullfile(folder,'bundle','*')); d=d(~ismember({d.name},{'.','..'})); assert(~any([d.isdir])&&isequal(sort({d.name}'),sort([expectedNames;{'archive_manifest.json'}])));
   inv=inventory(pub,folder,arc,mark);
-  v=struct('accepted',true,'decoder_count',24,'total_count',63,'replay',0,'pid',pid,'result',result,'return_receipt',ret,'launcher_return',lid,'archive',arc,'marker',mark,'decoder',s.decoder,'suite',rr.suite,'parser',rr.parser,'wrapper_audit',rr.wrapper_audit,'unresolved_selectors',unresolved,'identity_inventory',inv);
+  v=struct('accepted',true,'decoder_count',24,'total_count',67,'replay',0,'pid',pid,'result',result,'return_receipt',ret,'launcher_return',lid,'archive',arc,'marker',mark,'decoder',s.decoder,'suite',rr.suite,'parser',rr.parser,'wrapper_audit',rr.wrapper_audit,'unresolved_selectors',unresolved,'identity_inventory',inv);
  case 'recheck'
   v=varargin{1}; assert(isequaln(inventory(pub,fileparts(v.result.path),v.archive,v.marker),v.identity_inventory),'R3:Q0Mutation','Complete Q0 immutable inventory changed');
  otherwise, error('R3:Q0Gate','Unknown action');
@@ -187,9 +191,9 @@ for k=1:10
 end
 end
 function resources(pub,stage,pre,fin)
-assert(fin.json_attempts==127&&fin.mat_attempts==10&&fin.log_attempts==4&&fin.overflow_count==1&&fin.retained_count==124&&fin.temporary_count==0&&fin.stage_cap==24*2^20&&fin.manifest_reserved_bytes==2^18);
-assert(pre.json_attempts==126&&pre.retained_count==123&&pre.mat_attempts==10&&pre.log_attempts==4&&pre.overflow_count==1&&pre.temporary_count==0);
-ev=rows(fin.events); pev=rows(pre.events); assert(numel(ev)==141&&numel(pev)==140&&isequaln(ev(1:140),pev));
+assert(fin.json_attempts==135&&fin.mat_attempts==12&&fin.log_attempts==4&&fin.overflow_count==1&&fin.retained_count==134&&fin.temporary_count==0&&fin.stage_cap==24*2^20&&fin.manifest_reserved_bytes==2^18);
+assert(pre.json_attempts==134&&pre.retained_count==133&&pre.mat_attempts==12&&pre.log_attempts==4&&pre.overflow_count==1&&pre.temporary_count==0);
+ev=rows(fin.events); pev=rows(pre.events); assert(numel(ev)==151&&numel(pev)==150&&isequaln(ev(1:150),pev));
 assert(strcmp(ev{end}.name,'terminal.json')&&strcmp(ev{end}.kind,'json')&&strcmp(ev{end}.status,'WRITTEN'));
 names={}; rejected={}; kinds=cell(numel(ev),1); overflow=0;
 for k=1:numel(ev)
@@ -200,13 +204,13 @@ for k=1:numel(ev)
   if strcmp(a.kind,'log')&&strcmp(a.error,'NATIVE:TranscriptBound'), names{end+1}=[a.name '_overflow.json']; overflow=overflow+1; end
  end
 end
-assert(sum(ismember(kinds,{'json','frozen'}))==127&&sum(strcmp(kinds,'mat'))==10&&sum(strcmp(kinds,'log'))==4&&overflow==1&&numel(rejected)==18&&numel(names)==124&&numel(unique(names))==124);
+assert(sum(ismember(kinds,{'json','frozen'}))==135&&sum(strcmp(kinds,'mat'))==12&&sum(strcmp(kinds,'log'))==4&&overflow==1&&numel(rejected)==18&&numel(names)==134&&numel(unique(names))==134);
 bad=cell(18,1); k=0;
 for j=1:6, k=k+1; bad{k}=sprintf('Q0_J%02d_pub_bad.json',j); k=k+1; bad{k}=sprintf('Q0_J%02d_bad.json',j); end
 bad(13:18)={'Q0_J07_overflow.json';'Q0_M02_overflow.mat';'Q0_L02.log';'Q0_F01_existing.json';'Q0_F02_fatal.json';'Q0_F03_raw.mat'};
 assert(isequal(sort(rejected(:)),sort(bad)));
 assert(isequal(sort(names(:)),sort(cellstr(string(fin.retained_names(:)))))&&isequal(sort(setdiff(names,{'terminal.json'})'),sort(cellstr(string(pre.retained_names(:))))));
-d=dir(fullfile(stage,'*')); d=d(~ismember({d.name},{'.','..'})); assert(~any([d.isdir])&&numel(d)==125&&isequal(sort({d.name}'),sort([names(:);{'archive_manifest.json'}]))&&~any(endsWith({d.name},{'.partial','.work.mat','.partial.zip'})));
+d=dir(fullfile(stage,'*')); d=d(~ismember({d.name},{'.','..'})); assert(~any([d.isdir])&&numel(d)==135&&isequal(sort({d.name}'),sort([names(:);{'archive_manifest.json'}]))&&~any(endsWith({d.name},{'.partial','.work.mat','.partial.zip'})));
 mf=pub('hash',fullfile(stage,'archive_manifest.json')); tr=pub('hash',fullfile(stage,'terminal.json'));
 assert(mf.bytes<=2^18&&sum([d.bytes])<=24*2^20&&sum([d.bytes])-mf.bytes==fin.retained_bytes&&fin.retained_bytes-tr.bytes==pre.retained_bytes);
 end
@@ -247,4 +251,11 @@ end
 side=pub('hash',[arc.path '.sha256']); assert(strcmp(strtrim(fileread(side.path)),arc.sha256)); ids(end-2:end)={arc;side;marker}; total=total+arc.bytes+side.bytes;
 assert(total<=224*2^20&&files<=500);
 raw=unicode2native(jsonencode(ids),'UTF-8'); assert(numel(raw)<=2^19); v=struct('files',files+3,'directories',numel(d)-files,'bytes',total,'sha256',digest(raw));
+end
+
+function ok=sessionPair(a,b,sessionFn)
+% Frozen R1 semantic equality deliberately excludes raw which() spelling.
+% Fresh zero-residency remains mandatory for BOTH captures; linked raw
+% receipt hashes remain exact and unchanged.
+ok=freshSession(a)&&freshSession(b)&&sessionFn('equal',a,b);
 end

@@ -73,24 +73,42 @@ end
 % Full production account+diagnostic payloads linked to bit-exact MAT.
 % All use synthetic already-latched reason, never a native solver or callback.
 log=logwrite('Q0_projection.log',sprintf('SYNTHETIC_SCHEMA_FIXTURE\nError in NATIVE:FixtureTrial\n'));
-for k=1:5
+for k=1:7
  id=sprintf('Q0_P%02d',k); spec=n0_fast_nlp_native_v1_r3_q0_verify('recipe',id,[]);
  p=spec.payload; p.projection.gate=n0_fast_nlp_native_v1_r3_schema('projection',p.stats,p.projection);
- % Reconcile via frozen production helper, using only a synthetic snapshot.
- snap=p.ledger; L=struct('snapshot',@()snap,'fatal',true);
- [ok,a]=n0_fast_nlp_native_v1_reconcile(L,p.stats); assert(~ok&&strcmp(a.ledger.reason,'NATIVE:FixtureTrial'));
+ % Deterministic synthetic adapter supplies full snapshots to the SAME
+ % production reconcile helper. It records the sole allowed latch.
+ [a,latches]=fixtureAccount(p);
+ assert(a.ok==spec.account.eligible&&latches==double(k==7));
+ a=a.account;
  aId=n0_fast_nlp_native_v1_r3_schema('publish',emit,[id '_account.json'],a);
  av=pub('readjson',aId.path); assert(n0_fast_nlp_native_v1_r3_schema('account_readback',av,p.stats,p.ledger));
  rawId=raw([id '_return.mat'],p);
- observed=n0_fast_nlp_native_v1_r3_schema('diagnostic',fileread(log.path),p.warning,p.warning_id,p.ledger,p.diagnostic_prefix); assert(isequaln(observed,spec.diagnostic));
+ observed=n0_fast_nlp_native_v1_r3_schema('diagnostic',fileread(log.path),p.warning,p.warning_id,a.ledger,p.diagnostic_prefix); assert(isequaln(observed,spec.diagnostic));
  d=struct('diagnostic',observed,'projection',p.projection.gate,'raw',rawId,'account',aId,'log',log);
  dId=n0_fast_nlp_native_v1_r3_schema('publish',emit,[id '_diagnostics.json'],d);
  actual=n0_fast_nlp_native_v1_r3_schema('projection_readback',pub,rawId,aId,log,dId);
- assert(actual==spec.expected&&p.projection.gate.pass==spec.expected&&strcmp(p.ledger.reason,'NATIVE:FixtureTrial'));
- record(id,struct('raw',rawId,'account',aId,'diagnostic',dId,'log',log,'expected',spec.expected,'actual',actual));
+ assert(actual==spec.expected&&p.projection.gate.pass==spec.projection_expected);
+ % Mutations are subchecks of affected fixtures, no additional writer.
+ mutations=[];
+ if k==1||k==6
+  bad=av; bad.ledger.elapsed_s=1; backwards=~n0_fast_nlp_native_v1_r3_schema('account_readback',bad,p.stats,p.ledger);
+  bad=av; bad.ledger.T(2)=2; bad.ledger.A(2)=2; bad.ledger.success(2)=2; stable=~n0_fast_nlp_native_v1_r3_schema('account_readback',bad,p.stats,p.ledger);
+  bad=av; if k==1, bad.ledger.first.oracle=2; else, bad.ledger.fatal=true; bad.ledger.reason='Q0:MutatedFatal'; bad.ledger.eligible=false; bad.ledger.first=struct('reason',bad.ledger.reason,'oracle',0,'T',bad.ledger.T,'A',bad.ledger.A,'R',bad.ledger.R,'success',bad.ledger.success,'failed',bad.ledger.failed); end
+  fatal=~n0_fast_nlp_native_v1_r3_schema('account_readback',bad,p.stats,p.ledger);
+  mutations=struct('backwards_rejected',backwards,'stable_rejected',stable,'fatal_rejected',fatal); assert(backwards&&stable&&fatal);
+ end
+ record(id,struct('raw',rawId,'account',aId,'diagnostic',dId,'log',log,'expected',spec.expected,'actual',actual,'reconcile_latches',latches,'mutations',mutations));
 end
-assert(numel(ids)==39&&numel(unique(ids))==39);
-out=struct('schema','R3_Q0_SUITE_V1','classification','INFRASTRUCTURE_ONLY','decoder',decoder,'decoder_count',24,'other_ids',{ids},'other_links',{links},'other_count',39,'total_count',63,'actual_casadi_calls',0,'actual_graph_calls',0,'actual_optimizer_calls',0,'checks_recorded',true);
+% Two evidence-only session pairs; no session capture/API or R1 replay.
+for k=1:2
+ id=sprintf('Q0_E%02d',k); spec=n0_fast_nlp_native_v1_r3_q0_verify('recipe',id,[]);
+ actual=n0_fast_nlp_native_v1_r3_q0_gate('session_pair',pub,jsondecode(jsonencode(spec.a)),jsondecode(jsonencode(spec.b)));
+ assert(actual==spec.expected);
+ record(id,struct('a',spec.a,'b',spec.b,'actual',actual,'expected',spec.expected));
+end
+assert(numel(ids)==43&&numel(unique(ids))==43);
+out=struct('schema','R3_Q0_SUITE_V1','classification','INFRASTRUCTURE_ONLY','decoder',decoder,'decoder_count',24,'other_ids',{ids},'other_links',{links},'other_count',43,'total_count',67,'actual_casadi_calls',0,'actual_graph_calls',0,'actual_optimizer_calls',0,'checks_recorded',true);
 out.receipt=emit('Q0_SUITE.json',out);
 n0_fast_nlp_native_v1_r3_q0_verify(pub,out.receipt,source);
  function record(id,row)
@@ -102,4 +120,19 @@ n0_fast_nlp_native_v1_r3_q0_verify(pub,out.receipt,source);
 end
 function id=reject(fn)
 id=''; try, fn(); catch E, id=E.identifier; end
+end
+
+function [a,latches]=fixtureAccount(p)
+% Synthetic deterministic clock samples ONLY for infrastructure fixtures.
+% Frozen reconcile invokes snapshot and, if needed, latch. No live guard,
+% oracle, native solver or historical fixture is executed.
+v=p.ledger; v.elapsed_s=1.75; latches=0;
+L=struct('snapshot',@snapshot,'fatal',v.fatal,'latch',@latch);
+a=n0_fast_nlp_native_v1_r3_schema('reconcile',L,p.stats,p.ledger);
+ function x=snapshot(), x=v; end
+ function latch(reason,oracle)
+  assert(~v.fatal&&latches==0&&strcmp(reason,'ACCOUNTING_OR_NATIVE_STATUS_HOLD')&&oracle==0);
+  latches=latches+1; v.fatal=true; v.reason=reason; v.eligible=false; v.elapsed_s=2;
+  v.first=struct('reason',reason,'oracle',oracle,'T',v.T,'A',v.A,'R',v.R,'success',v.success,'failed',v.failed);
+ end
 end

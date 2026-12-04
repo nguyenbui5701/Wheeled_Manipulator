@@ -1,8 +1,8 @@
 {
-  "schema": "NLP_NATIVE_V1_R3_SECTION64_SOURCE_ONLY_V2",
+  "schema": "NLP_NATIVE_V1_R3_SECTION65_SOURCE_ONLY_V3",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "9b1b7ff8b5b8c3180d93034ec92c4707a00bc259",
-  "source_go_comment": 7409264533,
+  "source_main": "88b00d3fd5d77f2d3db7477652a6d2dfedd54fa7",
+  "source_go_comment": 7410207456,
   "actual_review": 6186864726,
   "backend": "N0_FAST_A_AD_IPOPT_NATIVE_V1",
   "runtime": "PROPOSED_HELD",
@@ -911,10 +911,10 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m",
-      "blob": "353862785a4736c2aa52bd8b65a49e241aea0277",
+      "blob": "5e96708cd2de665a2af394a1ecbfa297e4fd6e8b",
       "mode": "100644",
-      "sha256": "74150fff958c69b6f34f05247a1cd1ae2e577309d89901bc305023878f5325ec",
-      "bytes": 10400
+      "sha256": "d1da76c59885402c3faa24df4cdb3978d9acee0a84a278e3a85e6c8a6b6e0f93",
+      "bytes": 13409
     },
     {
       "path": "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m",
@@ -925,10 +925,10 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m",
-      "blob": "09721b64731a228b0512c80ee31dcf1eaf816b96",
+      "blob": "906dc0dee831219287cac9cb1d6bd6f7f2d3028c",
       "mode": "100644",
-      "sha256": "a02a204b45bc46a8096a8baa1696b8c9618608336aee91fcc3af3f8c3ed78a06",
-      "bytes": 10751
+      "sha256": "d0446de42ef68145aee9357ab9c0b60b0606372c8304e071466c7d192b989c7b",
+      "bytes": 10773
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
@@ -939,16 +939,16 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
-      "blob": "f6109e54a82368e8338dac0c17d0f0a2a19fd973",
+      "blob": "8793f7cecab69b52c93ca11bf9650d7f1530c690",
       "mode": "100644",
-      "sha256": "ca66ea24d7a7cd54d7496e5bdfc373c3b70f701e17297b7ed91f1841bd916787",
+      "sha256": "f02e0448815c8681abdd570924a7ef9b6269574e468d0d8e7852fd958bd28809",
       "bytes": 4201
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m",
-      "blob": "249b1c6f399094261e34dad17bcb3da8bff1b066",
+      "blob": "313cebda645b26033d6289a9fefae39fb5d81170",
       "mode": "100644",
-      "sha256": "781da79b05f2d00749e37d936b6dfabba107c57062e611187f05303d0ac9b6cc",
+      "sha256": "04541c6ee0d0e0e2cdfe680145641a385843f90dfc3356120195bc7212204a5c",
       "bytes": 5939
     },
     {
@@ -960,59 +960,59 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m",
-      "blob": "8749b8f0fd8a0782215ee14f5816947046001733",
+      "blob": "4dea6d2f586497ce2b314342a0e36edfdcdc602f",
       "mode": "100644",
-      "sha256": "e2b02245bece3d06a2f3709ec1b893685ee2657e2de6d4195013d358daa959fd",
-      "bytes": 10367
+      "sha256": "f342716cb3cc1387a5c7d179992006da3daabd731d9fe33444d6b1a906b27190",
+      "bytes": 12483
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m",
-      "blob": "a9823392148256910f7cbf34623c5d7b1aa7bf83",
+      "blob": "55c76f72b1cd908f6f4cba5bcc3ec9789b9cb4b7",
       "mode": "100644",
-      "sha256": "d7507e39421d9dff1232c886572705f007e936ee127d07ee1ae6a95bcd78b725",
-      "bytes": 13429
+      "sha256": "5d617315ed445845201e7d1362946127062adf6558c6bbb1c2d466b6a8c90f4a",
+      "bytes": 15715
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
-      "blob": "c3544e94948593dd24eaae836e8dfd18db79cb01",
+      "blob": "37043608d50c57f12ede3fb0d8164445cb2188eb",
       "mode": "100644",
-      "sha256": "f5bd53b8c8779949353a3a1b72ac0cf99f02f92e1c046bc77aa1a9d22f808933",
-      "bytes": 25004
+      "sha256": "18953476bb7e563d57a64ca1a22de63b464bbc38ad6aba6b38a8e7c181750292",
+      "bytes": 25543
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
-      "blob": "af34cf93361f2f686fffb52225121fd36b20c046",
+      "blob": "fa881f98f5b185b98dad3ec0077ef1c8c2c32ae5",
       "mode": "100644",
-      "sha256": "f4ac74edf0a5ad959ad089547dc342fbbcf46ae2e3097847821e9b377a5d2374",
-      "bytes": 14040
+      "sha256": "b7457ce600506a1d5665006ca9dbc8543169f9f5165cb1c49ac8e73c61853a65",
+      "bytes": 14041
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
-      "blob": "96d2a7a96888ccd8c5ba516cff61c6866625f42b",
+      "blob": "c6f09e0936740f630092c530f636c4b0e32cf550",
       "mode": "100644",
-      "sha256": "b9f80853f5098888a6509a36ebbff440127102aa4febe377f31d407a43769b82",
-      "bytes": 66071
+      "sha256": "22fef9bbdeac672096e15ed60d01a10fd38bcba63f6826c060d98a3b0178b933",
+      "bytes": 66072
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "b8cb3f3275f00764665b4fbe6660a6f58f7aeeb3",
+      "blob": "d497ecdbb6fe0144f1836465425629837082b395",
       "mode": "100644",
-      "sha256": "1706e77c71d19464436f01c90ca7e9bbb5035c7213d178d2d0a7cfa391eb91a5",
-      "bytes": 14750
+      "sha256": "f824f3fe217fd746538c87e3c7f8c415e275dfdec88ea35e07805b2c77fee1b2",
+      "bytes": 18030
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
-      "blob": "1e90c719b435c1a5a6d5d22b481eb83ee213b087",
+      "blob": "f6f046b7de60ff33b3f85b9eeb9571591d783883",
       "mode": "100644",
-      "sha256": "3175733540562777ce3dbb3a7fed5fb71dc1bec3c1af01c0dad1a15f8dd099d4",
-      "bytes": 62023
+      "sha256": "d15685753955f6eaf80041edeada0abbefe56e508bac6fff4d23ce6fbd1ba487",
+      "bytes": 67805
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
-      "blob": "955818fa0c498ad1639c6199cb1902d123d01206",
+      "blob": "956fb4eef0fe748937678903c6dff7a6e9673b11",
       "mode": "100644",
-      "sha256": "7195663d57255fb6fa7a4c19a9ed80ec01b5e60b73b69877101847659fc864d3",
-      "bytes": 3226
+      "sha256": "f1e1452ec9da084f604a1f048c59fe88d8e072fda94a9661abb22ef9e31fed26",
+      "bytes": 2027
     }
   ],
   "allowlist": [
@@ -1041,7 +1041,7 @@
     "preserved_parent_blobs": 173,
     "added_payloads": 19,
     "decoder_24_exact_plan": true,
-    "q0_fixture_count": 63,
+    "q0_fixture_count": 67,
     "q0_no_casadi_call_pattern": true,
     "one_projected_call": true,
     "post_proof_13": true,
@@ -1057,7 +1057,21 @@
     "final_three_projection_gate": true,
     "reviewed_ancestry_required": true,
     "compact_complete_q0_inventory": true,
-    "stage_resource_journal": true
+    "stage_resource_journal": true,
+    "section65_focused_integration": true,
+    "section64_63_unexecuted": true,
+    "section65_4_added": true,
+    "source_counterexamples": {
+      "old_full_equality_rejects": true,
+      "stable_later_accepts": true,
+      "consistent_counter_mutation_rejects": true,
+      "backwards_rejects": true,
+      "session_source_uses_frozen": true,
+      "production_shared_reconcile": true,
+      "same_raw_account_log": true,
+      "no_extra_projected_call": true,
+      "counts": true
+    }
   },
   "qualification": {
     "original_direct_count": 20,
@@ -1067,12 +1081,12 @@
     "q0_actual": "NOT_RUN",
     "q0_plan": {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "b8cb3f3275f00764665b4fbe6660a6f58f7aeeb3",
+      "blob": "d497ecdbb6fe0144f1836465425629837082b395",
       "mode": "100644",
-      "sha256": "1706e77c71d19464436f01c90ca7e9bbb5035c7213d178d2d0a7cfa391eb91a5",
-      "bytes": 14750
+      "sha256": "f824f3fe217fd746538c87e3c7f8c415e275dfdec88ea35e07805b2c77fee1b2",
+      "bytes": 18030
     },
-    "q0_fixture_count": 63,
+    "q0_fixture_count": 67,
     "decoder_regression_count": 24,
     "actual_decoder_accepted": 0,
     "pure_parser": 14,
@@ -1081,9 +1095,11 @@
     "native_invocations": 2,
     "scientific_B_invocations": 1,
     "original_proposed_unexecuted": 56,
-    "focused_additional": 7,
-    "projection_cases": 5,
-    "full_registration_cases": 2
+    "focused_additional": 11,
+    "projection_cases": 7,
+    "full_registration_cases": 2,
+    "section65_additional": 4,
+    "session_pair_cases": 2
   },
   "limits": {
     "prior": {
@@ -1116,8 +1132,8 @@
     "q0": {
       "routine_json_max": 140,
       "routine_json_bytes": 65536,
-      "mat_retained_max": 8,
-      "mat_attempts": 10,
+      "mat_retained_max": 10,
+      "mat_attempts": 12,
       "mat_bytes": 1048576,
       "mat_temporary_extra_bytes": 1048576,
       "log_retained_max": 3,
@@ -1137,12 +1153,12 @@
       "physical_bytes": 234881024,
       "free_disk_min": 2000000000,
       "available_ram_min": 2147483648,
-      "json_attempts_exact": 127,
+      "json_attempts_exact": 135,
       "overflow_json_exact": 1,
       "expected_rejected_attempts": 18,
-      "preterminal_retained_exact": 123,
-      "pre_manifest_retained_exact": 124,
-      "stage_final_retained_exact": 125,
+      "preterminal_retained_exact": 133,
+      "pre_manifest_retained_exact": 134,
+      "stage_final_retained_exact": 135,
       "stage_retained_max": 156,
       "manifest_reserved_bytes": 262144,
       "external_return_reserve": 3145728,
@@ -1150,18 +1166,18 @@
       "inventory_digest_input_max": 524288
     },
     "q0_resource_reconciliation": {
-      "json_attempts": 127,
-      "mat_attempts": 10,
+      "json_attempts": 135,
+      "mat_attempts": 12,
       "log_attempts": 4,
       "rejected": 18,
       "overflow": 1,
-      "successful_json": 112,
-      "successful_mat": 8,
+      "successful_json": 120,
+      "successful_mat": 10,
       "successful_log": 3,
-      "pre_manifest_retained": 124,
+      "pre_manifest_retained": 134,
       "archive_manifest": 1,
-      "stage_final": 125,
-      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM."
+      "stage_final": 135,
+      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks."
     }
   },
   "history": {
@@ -1396,28 +1412,23 @@
     "G4": "NOT_RUN",
     "T005": "HELD"
   },
-  "correction_parent": "6224c2873bf12e767a100e30796ea814fa6ab3f6",
-  "source_review": 6187624914,
-  "reviewed_manifest_sha256": "467e6ceefc7331f72cc325cb9940fa789167ca577e333a72cc8680898df46c0b",
-  "reviewed_manifest_bytes": 43844,
+  "correction_parent": "f500612bc90d567fc8cd9ac90c602db432c18f21",
+  "source_review": 6188168218,
+  "reviewed_manifest_sha256": "214fcf8ac8d983d1bab2fc08422f8fe414e9c24b251686e20825c2664ee1b4c1",
+  "reviewed_manifest_bytes": 46919,
   "corrected_paths": [
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_typed.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_decoder.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_io.m",
-    "Source/controllers/nmpc/fast/n0_fast_nlp_native_v1_r3_build.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_schema.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_invoke.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_run.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_suite.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
-    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_verify.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
+    "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_qualify.m",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
+    "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json"
   ]
 }

@@ -10,9 +10,9 @@ proof.direct=true; proof.direct_receipt=emit('fixture_direct_inherited.json',str
 assert(history.inventory_count==8&&history.session_count==9);
 proof.inherited=emit('fixture_r1_inherited.json',struct('inventory',history.inventory,'session',history.session,'inventory_count',8,'session_count',9,'actual_replayed',0,'pass',true));
 % Q0 was separately accepted on this exact source. No decoder replay.
-assert(history.q0.accepted&&history.q0.decoder_count==24&&history.q0.total_count==63&&history.q0.replay==0);
+assert(history.q0.accepted&&history.q0.decoder_count==24&&history.q0.total_count==67&&history.q0.replay==0);
 proof.decoder=history.q0.decoder;
-proof.q0=emit('fixture_q0_inherited.json',struct('source',history.q0.result,'archive',history.q0.archive,'marker',history.q0.marker,'decoder',history.q0.decoder,'count',24,'total_count',63,'suite',history.q0.suite,'parser',history.q0.parser,'wrapper_audit',history.q0.wrapper_audit,'launcher_return',history.q0.launcher_return,'identity_inventory',history.q0.identity_inventory,'actual_replayed',0,'pass',true));
+proof.q0=emit('fixture_q0_inherited.json',struct('source',history.q0.result,'archive',history.q0.archive,'marker',history.q0.marker,'decoder',history.q0.decoder,'count',24,'total_count',67,'suite',history.q0.suite,'parser',history.q0.parser,'wrapper_audit',history.q0.wrapper_audit,'launcher_return',history.q0.launcher_return,'identity_inventory',history.q0.identity_inventory,'actual_replayed',0,'pass',true));
 z=MX.sym('z',2,1); p=MX.sym('p',1,1); sig=MX.sym('sig'); lam=MX.sym('lam');
 J=(z(1)-p)^2+(z(2)-2)^2; c=z(1)+z(2)-1;
 F=Function('fixture_ad',{z,p},{J,c,gradient(J,z),jacobian(c,z)});

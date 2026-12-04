@@ -26,6 +26,13 @@ switch action
   assert(isequaln(n0_fast_pub('hash',out.path),out)&&isequaln(n0_fast_pub('readjson',out.path),jsondecode(jsonencode(value))),'R3:PayloadReadback','Full payload readback mismatch');
  case 'projection'
   out=projectionGate(varargin{1},varargin{2},@n0_fast_nlp_native_v1_r3_typed);
+ case 'reconcile'
+  ledger=varargin{1}; stats=varargin{2}; pre=varargin{3};
+  [ok,a]=n0_fast_nlp_native_v1_reconcile(ledger,stats);
+  a.ledger_phase='POST_RECONCILE';
+  if ~pre.fatal&&a.ledger.fatal, a.transition='RECONCILE_HOLD'; else, a.transition='UNCHANGED'; end
+  assert(accountReadback(jsondecode(jsonencode(a)),stats,pre),'R3:AccountingPhase','Reconcile snapshot contract mismatch');
+  out=struct('ok',ok,'account',a);
  case 'account_readback'
   out=accountReadback(varargin{1},varargin{2},varargin{3});
  case 'diagnostic'
@@ -39,11 +46,11 @@ switch action
   v=load(raw.path,'payload'); p=v.payload; gate=projectionGate(p.stats,p.projection,typed);
   d=pub('readjson',id.path); a=pub('readjson',account.path);
   assert(isequaln(gate,p.projection.gate)&&isequaln(d.projection,jsondecode(jsonencode(gate)))&&isequaln(d.raw,raw)&&isequaln(d.account,account)&&isequaln(d.log,log),'R3:StatsProjectionEvidence','Projection raw/receipt mismatch');
-  assert(accountReadback(a,p.stats,p.ledger),'R3:AccountReadback','Raw statistics/account/ledger mismatch');
-  dExpected=diagnostics(fileread(log.path),p.warning,p.warning_id,p.ledger,p.diagnostic_prefix);
+  assert(strcmp(p.ledger_phase,'POST_CALL_PRE_RECONCILE')&&accountReadback(a,p.stats,p.ledger),'R3:AccountReadback','Raw statistics/account/ledger phase mismatch');
+  dExpected=diagnostics(fileread(log.path),p.warning,p.warning_id,a.ledger,p.diagnostic_prefix);
   assert(isequaln(d.diagnostic,jsondecode(jsonencode(dExpected))),'R3:DiagnosticReadback','Diagnostic payload/log mismatch');
   if ~isfield(p,'classification'), [~,nm]=fileparts(id.path); assert(strcmp(nm,[p.diagnostic_prefix '_diagnostics'])); end
-  out=gate.pass&&a.stats_known&&a.counts_match&&all(a.fields_present(:));
+  out=gate.pass&&a.stats_known&&a.counts_match&&all(a.fields_present(:))&&strcmp(a.transition,'UNCHANGED');
   if strcmp(action,'verify_projection'), assert(out,'R3:StatsProjectionAdmission','Mandatory independent statistics proof failed'); end
  case 'return'
   ret=varargin{1}; nx=varargin{2}; ng=varargin{3};
@@ -121,7 +128,7 @@ function out=accountReadback(a,stats,v)
    end
   end
   extra=fieldnames(stats); extra=extra(startsWith(extra,'n_call_nlp_')&~ismember(extra,strcat('n_call_',names)));
-  out=isequal(a.fields_present,present)&&isequal(a.native_calls(:),calls(:))&&isequal(a.native_wall_s(:),wall(:))&&isequal(a.native_cpu_s(:),cpu(:))&&a.stats_known==known&&a.counts_match==(known&&isequal(calls(:),v.T(:)))&&a.eligible==(known&&isempty(extra)&&v.eligible&&isequal(calls(:),v.T(:)))&&isequal(sort(cellstr(string(a.unexpected_paths(:)))),sort(cellstr(string(extra(:)))))&&isequaln(a.ledger,jsondecode(jsonencode(v)));
+  out=isequal(a.fields_present,present)&&isequal(a.native_calls(:),calls(:))&&isequal(a.native_wall_s(:),wall(:))&&isequal(a.native_cpu_s(:),cpu(:))&&a.stats_known==known&&a.counts_match==(known&&isequal(calls(:),v.T(:)))&&a.eligible==(known&&isempty(extra)&&v.eligible&&isequal(calls(:),v.T(:)))&&isequal(sort(cellstr(string(a.unexpected_paths(:)))),sort(cellstr(string(extra(:)))))&&phaseMatch(v,a.ledger,a.eligible,a.ledger_phase,a.transition);
 end
 function out=statsValid(s)
 out=isstruct(s)&&isscalar(s);
@@ -146,4 +153,47 @@ if strcmp(prefix,'fixture_native_1')&&L.fatal&&strcmp(L.reason,'NATIVE:FixtureTr
  known=hit&contains(lines,["NATIVE:FixtureTrial","Controlled failure at first noninitial trial","Native request refused: LATCHED","NATIVE:Refused"]);
 end
 d=struct('controlled_fault',strcmp(prefix,'fixture_native_1')&&L.fatal&&strcmp(L.reason,'NATIVE:FixtureTrial'),'diagnostic_lines',sum(hit),'known_fault_lines',sum(known),'unclassified_lines',sum(hit&~known),'unclassified_warning_lines',sum(contains(lower(lines),'warning')&~known),'requires_sa_warning_disposition',any(contains(lower(lines),'warning')&~known),'warning',w,'warning_id',wi,'policy_changed',false);
+end
+
+function ok=phaseMatch(pre,post,eligible,phase,transition)
+% JSON accounts preserve actual clock samples. Compare every non-time
+% field after the frozen JSON representation, except the sole documented
+% reconcile-induced negative transition. No clock/reset/guard changes.
+ok=false;
+if ~strcmp(phase,'POST_RECONCILE')||~snapshotValid(pre)||~snapshotValid(post), return; end
+if post.elapsed_s<pre.elapsed_s, return; end
+expected=pre;
+if ~eligible&&~pre.fatal
+ if ~strcmp(transition,'RECONCILE_HOLD'), return; end
+ expected.fatal=true; expected.reason='ACCOUNTING_OR_NATIVE_STATUS_HOLD'; expected.eligible=false;
+ expected.first=struct('reason',expected.reason,'oracle',0,'T',pre.T,'A',pre.A,'R',pre.R,'success',pre.success,'failed',pre.failed);
+else
+ if ~strcmp(transition,'UNCHANGED'), return; end
+end
+% No elapsed sample is discarded or overwritten in evidence. Only the
+% comparison excludes this explicitly independently sampled clock field.
+ok=isequaln(rmfield(post,'elapsed_s'),rmfield(jsondecode(jsonencode(expected)),'elapsed_s'));
+end
+function ok=snapshotValid(v)
+ok=false; fields={'T','A','R','success','failed','fatal','reason','first','started','elapsed_s','reconciled','eligible'};
+if ~isstruct(v)||~isscalar(v)||~isequal(sort(fieldnames(v)),sort(fields(:))), return; end
+for k=1:5
+ x=v.(fields{k}); if ~isa(x,'double')||~isreal(x)||~isvector(x)||numel(x)~=5||any(~isfinite(x(:))|x(:)<0|x(:)~=fix(x(:))), return; end
+end
+for f={'fatal','started','reconciled','eligible'}
+ x=v.(f{1}); if ~islogical(x)||~isscalar(x), return; end
+end
+if ~isa(v.elapsed_s,'double')||~isreal(v.elapsed_s)||~isscalar(v.elapsed_s)||~isfinite(v.elapsed_s)||v.elapsed_s<0||(~v.started&&v.elapsed_s~=0), return; end
+if ~ischar(v.reason)||(~isrow(v.reason)&&~isempty(v.reason)), return; end
+if v.fatal
+ f=v.first; keys={'reason','oracle','T','A','R','success','failed'};
+ if isempty(v.reason)||~isstruct(f)||~isscalar(f)||~isequal(sort(fieldnames(f)),sort(keys(:)))||~strcmp(f.reason,v.reason)||~validCount(f.oracle)||f.oracle>5, return; end
+ for k=1:5
+  x=f.(fields{k}); y=v.(fields{k}); if ~isa(x,'double')||~isreal(x)||~isvector(x)||numel(x)~=5||any(~isfinite(x(:))|x(:)<0|x(:)~=fix(x(:))|x(:)>y(:)), return; end
+ end
+else
+ if ~isempty(v.reason)||~isempty(v.first), return; end
+end
+reconciled=all(v.T(:)==v.A(:)+v.R(:))&&all(v.A(:)==v.success(:)+v.failed(:))&&sum(v.A)<=20000;
+ok=v.reconciled==reconciled&&v.eligible==(reconciled&&sum(v.T)<=20000&&sum(v.R)==0&&~v.fatal&&v.started);
 end

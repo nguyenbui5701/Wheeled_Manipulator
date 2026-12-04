@@ -1,6 +1,6 @@
 function final=n0_fast_nlp_native_v1_r3_q0_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Q0 is a distinct one-use pure MATLAB infrastructure stage. No CasADi calls.
-token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO'; sourceMain='9b1b7ff8b5b8c3180d93034ec92c4707a00bc259';
+token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO'; sourceMain='88b00d3fd5d77f2d3db7477652a6d2dfedd54fa7';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'R3:Held','Separate exact Q0 release required');
 root='D:\dktn\Results\T004'; assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(repo),repo)&&strcmp(fileparts(attempt),root)&&strcmpi(canon(attempt),attempt)&&startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_Q0_']));
 assert(strcmpi([mfilename('fullpath') '.m'],fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_q0_entry.m')));
@@ -30,7 +30,7 @@ try
  for j=1:10, wlinks{j}=emit(sprintf('wrapper_%02d.json',j),wr{j}); unresolved=unresolved+wr{j}.unresolved_selectors; end
  rec.wrapper_audit=emit('wrapper_readonly.json',struct('rows',{wlinks},'count',10,'actual_api_called',false,'actual_return_types_verified',false,'unresolved_selectors',unresolved,'host_binding','UNVERIFIED_NATIVE_RUNTIME'));
 
- rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',10,'mat_retained_max',8,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'history_proof_max',2,'history_cap',2^17,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));
+ rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',12,'mat_retained_max',10,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'history_proof_max',2,'history_cap',2^17,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));
  rec.attestation=input('Fresh independent session, no competing heavy task, unused R3-Q0 authorization? Type T004_UNUSED_CONFIRMED: ','s'); assert(strcmp(rec.attestation,'T004_UNUSED_CONFIRMED'));
  assert(fresh(sessionFn('capture'))&&bytes(stage)<=6*2^20); markers(hist,marker,false);
  assert(java.io.File(marker).createNewFile(),'R3:Consumed','Exclusive marker failed'); rec.consumed=true; rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0);
@@ -72,7 +72,7 @@ try
  if strcmp(rec.status,'Q0_RECORDED_PENDING_SA'), rec.resources=ch.summary(); end
  term=ch.sized('terminal.json',rec,2^18); assert(bytes(stage)<=24*2^20-2^18);
  if strcmp(rec.status,'Q0_RECORDED_PENDING_SA')
-  z=ch.summary(); assert(z.json_attempts==127&&z.mat_attempts==10&&z.log_attempts==4&&z.overflow_count==1&&z.retained_count==124&&z.json_attempts==rec.resources.json_attempts+1&&z.retained_count==rec.resources.retained_count+1,'R3:Q0Counts','Exact Q0 resource inventory mismatch');
+  z=ch.summary(); assert(z.json_attempts==135&&z.mat_attempts==12&&z.log_attempts==4&&z.overflow_count==1&&z.retained_count==134&&z.json_attempts==rec.resources.json_attempts+1&&z.retained_count==rec.resources.retained_count+1,'R3:Q0Counts','Exact Q0 resource inventory mismatch');
   assert(isequal(sort(z.retained_names(:)),sort([rec.resources.retained_names(:);{'terminal.json'}])));
  end
  % Frozen archive writes one manifest after exact prospective reservation.
