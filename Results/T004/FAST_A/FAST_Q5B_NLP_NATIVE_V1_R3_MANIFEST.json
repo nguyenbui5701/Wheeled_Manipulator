@@ -1,13 +1,13 @@
 {
-  "schema": "NLP_NATIVE_V1_R3_SECTION68_Q0_C1_SOURCE_ONLY_V4",
+  "schema": "NLP_NATIVE_V1_R3_SECTION72_Q0_C2_SOURCE_ONLY_V5",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "fba9d87d867d5193d7dbf8f9896b6401fd32232d",
-  "source_go_comment": 7411490641,
+  "source_main": "0b262d193dedfdc60418e091da570dab7ce5d47f",
+  "source_go_comment": 7412861809,
   "actual_review": 6186864726,
   "backend": "N0_FAST_A_AD_IPOPT_NATIVE_V1",
   "runtime": "PROPOSED_HELD",
   "proposed_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO",
-  "q0_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
+  "q0_token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO",
   "active_runtime_tokens": 0,
   "requires_explicit_owner_runtime": true,
   "actual_MATLAB": "NOT_RUN",
@@ -932,10 +932,10 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
-      "blob": "309dcb588c86f8314a47fe72f1fc5d188ba875d4",
+      "blob": "bbd38aec017d0e3e49d35b77c08c1381398046be",
       "mode": "100644",
-      "sha256": "4ffc598ad9ba351e8175eb043a7e7562b0cd7d57753a7cbe4659d96a3e98249b",
-      "bytes": 8211
+      "sha256": "ff1607cfa7bd809b32ba98a8801a76a7ba82aafec2aa3da806ae2e71b5b8f120",
+      "bytes": 26973
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
@@ -974,45 +974,45 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
-      "blob": "18d6d2a2a77ecc63671105a59794a6519169e8b4",
+      "blob": "26b54b654f330117b0906293af1eb4faa6783dc2",
       "mode": "100644",
-      "sha256": "6456a3d835bc77e3395d93f45093b97e271aaab44eac66df4a8ffa651deaebd2",
-      "bytes": 32589
+      "sha256": "71c32fdd204c0be3517d08ed600e33a9ec88131dc3597bb5f38668c0598a8f93",
+      "bytes": 34539
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
-      "blob": "e339bb13d12235a07c2978dae4b2492041405314",
+      "blob": "3c7a831758abe6b238e05b4a71eec9fc78a12d5a",
       "mode": "100644",
-      "sha256": "fe83e7c5c3f3364a2aa43d8107e31a3a995828004f050166b8a35b9f5f9f3934",
-      "bytes": 14298
+      "sha256": "44398d78c9d59861d34ec516d77e9c92831db00e2a1af48071f2db7891e68dfa",
+      "bytes": 15187
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
-      "blob": "40a078578dc82c64a0b625bb12b28221f0ffe55d",
+      "blob": "9b392658850da05a9f9c83d47255a5e53e6974d1",
       "mode": "100644",
-      "sha256": "b8f793ca46d85d1c3e04b57020b8f571a67045eee08af383a5d07c062b82ebf6",
-      "bytes": 62620
+      "sha256": "c7589553a077cdb42713850bb42a83868f645ae3f9055ba8bab39771fb90c3a1",
+      "bytes": 63287
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "8f4e2a9ecf3cf9eb4643f982bd0b4449d0dccc7b",
+      "blob": "a0594fc2107016e7428545b7fa4df359ed947e11",
       "mode": "100644",
-      "sha256": "499cd04cfa02a6034adbe9743cbccfe7478ff26f3c5f1c0c1f26850a7b6a6468",
-      "bytes": 19390
+      "sha256": "2c4ce6a3153b3600c56292f75c677b2ed6684c4cf80cedf5095e088b66bf508e",
+      "bytes": 21219
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
-      "blob": "4b33060befc353c982ae80bcc7522d7809f4ea34",
+      "blob": "0d3cdd97c5038fad383135060dce72f7a0fae05c",
       "mode": "100644",
-      "sha256": "7b36bc51d2dd510949cdecd3fc4a4814eb2fd7d6aee5281387906d125e06ac0e",
-      "bytes": 71815
+      "sha256": "9bae3a8924d8eba0f1af0f2747dcd7766f3b6ddb44838835612daf7c1e296d12",
+      "bytes": 75506
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
-      "blob": "f08971ed5448d37e24d563a4a2a94fb59c14ffd1",
+      "blob": "c575508c3b370a72810214d7c779b8399e1e5474",
       "mode": "100644",
-      "sha256": "0056637b23c44ada7254b8cd62e2dd744da24c538e14cedd378a47b3eae1cd90",
-      "bytes": 2306
+      "sha256": "929e592fee171e69b15dae30717a2d8d628cf3f8a96fbe6bd7bd5c5b9b3e8e3c",
+      "bytes": 1467
     }
   ],
   "allowlist": [
@@ -1074,8 +1074,15 @@
     },
     "section68_source_only": true,
     "q0_fixture_delta": 0,
-    "literal_parent_chain_edges": 4,
-    "git_trace_per_source_command_count": 764
+    "literal_parent_chain_edges": 5,
+    "git_trace_per_source_command_count": 765,
+    "section72_source_only": true,
+    "git_trace_per_source_predicate_count": 3633,
+    "history_archive_readonly_static": true,
+    "combined_archive_crc_pass": true,
+    "c1_archive_crc_pass": true,
+    "combined_manifest_rows_verified": 13,
+    "c1_manifest_rows_verified": 13
   },
   "qualification": {
     "original_direct_count": 20,
@@ -1085,10 +1092,10 @@
     "q0_actual": "NOT_RUN",
     "q0_plan": {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "8f4e2a9ecf3cf9eb4643f982bd0b4449d0dccc7b",
+      "blob": "a0594fc2107016e7428545b7fa4df359ed947e11",
       "mode": "100644",
-      "sha256": "499cd04cfa02a6034adbe9743cbccfe7478ff26f3c5f1c0c1f26850a7b6a6468",
-      "bytes": 19390
+      "sha256": "2c4ce6a3153b3600c56292f75c677b2ed6684c4cf80cedf5095e088b66bf508e",
+      "bytes": 21219
     },
     "q0_fixture_count": 67,
     "decoder_regression_count": 24,
@@ -1104,7 +1111,8 @@
     "full_registration_cases": 2,
     "section65_additional": 4,
     "session_pair_cases": 2,
-    "section68_fixture_delta": 0
+    "section68_fixture_delta": 0,
+    "section72_fixture_delta": 0
   },
   "limits": {
     "prior": {
@@ -1125,7 +1133,7 @@
       "native_log_bytes": 2097152,
       "routine_json_bytes": 65536
     },
-    "native_prospective_reserve": 58261504,
+    "native_prospective_reserve": 59310080,
     "worker": 46137344,
     "raw": 67108864,
     "archive": 536870912,
@@ -1158,12 +1166,12 @@
       "physical_bytes": 234881024,
       "free_disk_min": 2000000000,
       "available_ram_min": 2147483648,
-      "json_attempts_exact": 137,
+      "json_attempts_exact": 139,
       "overflow_json_exact": 1,
       "expected_rejected_attempts": 18,
-      "preterminal_retained_exact": 135,
-      "pre_manifest_retained_exact": 136,
-      "stage_final_retained_exact": 137,
+      "preterminal_retained_exact": 137,
+      "pre_manifest_retained_exact": 138,
+      "stage_final_retained_exact": 139,
       "stage_retained_max": 156,
       "manifest_reserved_bytes": 262144,
       "external_return_reserve": 3145728,
@@ -1171,23 +1179,30 @@
       "inventory_digest_input_max": 524288,
       "git_source_trace_count": 2,
       "git_source_trace_each": 1048576,
-      "git_source_command_count_each": 764,
+      "git_source_command_count_each": 765,
       "git_source_check_cap_each": 5000,
-      "preconsumption_stage_bytes": 7340032
+      "preconsumption_stage_bytes": 7340032,
+      "git_source_predicate_count_each": 3633,
+      "history_trace_count": 2,
+      "history_trace_each": 1048576,
+      "history_trace_predicate_cap_each": 1200,
+      "history_trace_value_cap": 8192,
+      "history_zip_member_cap": 2097152,
+      "history_zip_decompressed_cap": 8388608
     },
     "q0_resource_reconciliation": {
-      "json_attempts": 137,
+      "json_attempts": 139,
       "mat_attempts": 12,
       "log_attempts": 4,
       "rejected": 18,
       "overflow": 1,
-      "successful_json": 122,
+      "successful_json": 124,
       "successful_mat": 10,
       "successful_log": 3,
-      "pre_manifest_retained": 136,
+      "pre_manifest_retained": 138,
       "archive_manifest": 1,
-      "stage_final": 137,
-      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged."
+      "stage_final": 139,
+      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction."
     },
     "native_git_trace": {
       "initial_repo": 65536,
@@ -1198,6 +1213,12 @@
       "bootstrap": 4096,
       "post_reserve_delta": 1048576,
       "final_gate_reserve_delta": 65536
+    },
+    "native_history_trace": {
+      "pre": 1048576,
+      "post": 1048576,
+      "post_reserve_delta": 1048576,
+      "predicate_max": 1200
     }
   },
   "history": {
@@ -1425,7 +1446,8 @@
       17340,
       23048,
       9740,
-      16112
+      16112,
+      7780
     ],
     "retired_q0": {
       "status": "RETIRED_UNCONSUMED",
@@ -1503,24 +1525,118 @@
       ],
       "combined_upload": {
         "bytes": 267043,
-        "sha256": "a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358"
+        "sha256": "a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358",
+        "regular_members": 43,
+        "directory_entries": 6,
+        "manifest_rows": 13,
+        "role": "COMBINED_UPLOAD",
+        "sa_independent_identity": true
       },
       "generated_transport": {
         "bytes": 48132,
         "sha256": "a8a4fa2737a4166e0d086d719dae5cffe6a32a344a7f153551e99342b194509f",
-        "independent_bytes_available": false
-      }
-    }
+        "independent_bytes_available": false,
+        "role": "GENERATED_TRANSPORT"
+      },
+      "host_role": "REESTABLISH_IN_PRODUCTION_PREFLIGHT"
+    },
+    "retired_c1": {
+      "status": "RETIRED_UNCONSUMED",
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
+      "head": "081b151b09b8a3d42114dcbdb08bfeddebfbb76a",
+      "pid": 7780,
+      "marker_created": false,
+      "accepted_fixtures": 0,
+      "negative_pins": [
+        {
+          "path": "LAUNCHER_RETURN.json",
+          "bytes": 63004,
+          "sha256": "e54c93adae44644f538b020872b8fb63f64c7faea88aa06347c59f71c5229ca7"
+        },
+        {
+          "path": "Q0_RETURN.json",
+          "bytes": 986,
+          "sha256": "7858faae696e1174d9e02a1293d3086a6cb0492a22395367af9e2ed40976f307"
+        },
+        {
+          "path": "Q0_RESULT.json",
+          "bytes": 3335,
+          "sha256": "6974359b3bc0a7c460ccf4e4b0c7e617f0b5765aa6390564d2204d576e8cbe39"
+        },
+        {
+          "path": "launcher_preflight.json",
+          "bytes": 61193,
+          "sha256": "d6ec150d8d5fe3d40ca37d1df4ce9354bb6b80481a03f80e3b3c39ab6ddf0308"
+        },
+        {
+          "path": "launcher_entry_intent.json",
+          "bytes": 61510,
+          "sha256": "cf9b61f023f1d0d35b985b5e9f1e6d4f411ccd8532b70d5972a37c54de2345f9"
+        },
+        {
+          "path": "stage/runtime_error.json",
+          "bytes": 927,
+          "sha256": "20bb13feffda4a24d29eaa385af1582c22379eed34e1ab1b7b7ed50898066380"
+        },
+        {
+          "path": "stage/terminal.json",
+          "bytes": 2081,
+          "sha256": "5e73c4e9e4b5d07db1ae020ca2ee78b53700041de712b74ab272042038b59142"
+        },
+        {
+          "path": "stage/session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "stage/session_restored.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_initial.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443"
+        },
+        {
+          "path": "launcher_session_return.json",
+          "bytes": 116680,
+          "sha256": "8da4f763c6b1ef2a087c00314e4aeab72c5597c75ecfc35d5d821b58abbb8443",
+          "provenance": "RECEIPT_DERIVED_HOST_VERIFICATION_REQUIRED"
+        },
+        {
+          "path": "stage.zip",
+          "bytes": 33680,
+          "sha256": "23ede7c31d3b67cbd8c2dbf065bd6085d5c888f17e0e2d9d742e0f293da42400"
+        },
+        {
+          "path": "outer.zip",
+          "bytes": 1023,
+          "sha256": "4d67f1139525ab4d711b75658735875b270f2c8487c4cc3b7d687a97f0c7e141"
+        }
+      ],
+      "generated_transport": {
+        "bytes": 53521,
+        "sha256": "8c1ddef876cad99eb2aad1fa2283e788e942d42bcd81c477cb190dee888c95f9",
+        "role": "GENERATED_TRANSPORT",
+        "regular_members": 9,
+        "manifest_rows": 13,
+        "independent_bytes_available": true
+      },
+      "actual_release": "c57abdf12184548e04e3632cbc1ac542bbb97585",
+      "historical_launcher_checks": 115
+    },
+    "role_policy": "EXACT_BYTES_SHA_ROLE_OR_HOLD; COMBINED_NEVER_SUBSTITUTES_GENERATED_IDENTITY"
   },
   "gates": {
     "G3": "HOLD",
     "G4": "NOT_RUN",
     "T005": "HELD"
   },
-  "correction_parent": "b690407436a6d24928c5b69154df4a78d57620d1",
-  "source_review": 6188890822,
-  "reviewed_manifest_sha256": "781c7a5ae0af3a858a12ec297b914e4eb238561503d45d3d15c3a8f75f1727f2",
-  "reviewed_manifest_bytes": 47333,
+  "correction_parent": "081b151b09b8a3d42114dcbdb08bfeddebfbb76a",
+  "source_review": 6189481819,
+  "reviewed_manifest_sha256": "e68cfd5496ae29b514b1263a195c2a1708c9345bd91fb43bf238084c179b6bde",
+  "reviewed_manifest_bytes": 51224,
   "corrected_paths": [
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
@@ -1530,5 +1646,6 @@
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json"
-  ]
+  ],
+  "actual_q0_c1_review_comment": 7412680880
 }

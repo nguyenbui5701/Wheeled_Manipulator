@@ -3,8 +3,8 @@
   "status": "PROPOSED_HELD",
   "actual": "NOT_RUN",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "fba9d87d867d5193d7dbf8f9896b6401fd32232d",
-  "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
+  "source_main": "0b262d193dedfdc60418e091da570dab7ce5d47f",
+  "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO",
   "classification": "INFRASTRUCTURE_ONLY",
   "source_raw": {
     "bytes": 977,
@@ -451,12 +451,12 @@
     "physical_bytes": 234881024,
     "free_disk_min": 2000000000,
     "available_ram_min": 2147483648,
-    "json_attempts_exact": 137,
+    "json_attempts_exact": 139,
     "overflow_json_exact": 1,
     "expected_rejected_attempts": 18,
-    "preterminal_retained_exact": 135,
-    "pre_manifest_retained_exact": 136,
-    "stage_final_retained_exact": 137,
+    "preterminal_retained_exact": 137,
+    "pre_manifest_retained_exact": 138,
+    "stage_final_retained_exact": 139,
     "stage_retained_max": 156,
     "manifest_reserved_bytes": 262144,
     "external_return_reserve": 3145728,
@@ -464,18 +464,25 @@
     "inventory_digest_input_max": 524288,
     "git_source_trace_count": 2,
     "git_source_trace_each": 1048576,
-    "git_source_command_count_each": 764,
+    "git_source_command_count_each": 765,
     "git_source_check_cap_each": 5000,
-    "preconsumption_stage_bytes": 7340032
+    "preconsumption_stage_bytes": 7340032,
+    "git_source_predicate_count_each": 3633,
+    "history_trace_count": 2,
+    "history_trace_each": 1048576,
+    "history_trace_predicate_cap_each": 1200,
+    "history_trace_value_cap": 8192,
+    "history_zip_member_cap": 2097152,
+    "history_zip_decompressed_cap": 8388608
   },
   "phases": [
-    "Exact detached source/host/session/history/markers; mandatory Windows MATLAB production source preflight and durable Git command/predicate trace before marker",
+    "Exact detached source/host/session/history/markers; classify old Q0 sibling by exact role, C1 generated only, bounded named history trace and mandatory Windows production Git/source gate before marker",
     "pure parser + read-only pinned wrapper signatures",
     "14 exact parser source identity rows; 10 exact wrapper identity rows with per-selector match counts/signatures or explicit unresolved disposition; no API/MEX",
     "exclusive marker",
     "24 decoder cases, exact frozen full receipt fields + typed input reconstruction",
     "43 other infrastructure fixtures incl R01-R02/P01-P07/E01-E02; full production typed payloads, pre/post reconciliation phase/clock and frozen R1 semantic session pair.",
-    "Restore session; exact source/history postproof and linked identical source pre/post Git traces",
+    "Restore session; exact source/history postproof and linked identical history and Git traces",
     "nested stage/outer ZIP, bundle and pre-entry launcher evidence; CRC/SHA readback",
     "external Q0_RETURN.json and LAUNCHER_RETURN.json; SA actual review"
   ],
@@ -492,26 +499,26 @@
     "replay": 0,
     "unresolved_wrapper_disposition": "If any selector unresolved, additional explicit SA decision R3_Q0_WRAPPER_DISPOSITION <wrapper_readonly_sha256> HOST_ONLY_UNCERTAINTIES_ACCEPTED; seven primary pins unchanged. No API compatibility inference.",
     "inventory": "Compact complete aggregate includes all raw/verify files, sidecars, archives, launcher evidence and marker, exact folder inventory and SHA256; pre/post rehash no fixture predicate replay",
-    "git_proof": "Corrected HEAD/new C1 token and distinct Q0_C1 attempt/marker; exact two accepted Git source traces and launcher command checks; no fixture replay"
+    "git_proof": "C2 exact HEAD/token and distinct attempt/marker; five literal parent edges; exact linked history and Git traces, active release only, no replay"
   },
   "failure": "Fail closed; first/secondary evidence; no automatic retry.",
-  "correction_parent": "b690407436a6d24928c5b69154df4a78d57620d1",
-  "correction": "SECTION68_WINDOWS_GIT_PREFLIGHT_SOURCE_ONLY",
+  "correction_parent": "081b151b09b8a3d42114dcbdb08bfeddebfbb76a",
+  "correction": "SECTION72_ROLE_AWARE_HISTORICAL_ARCHIVE_SOURCE_ONLY",
   "original_proposed_unexecuted": 56,
   "focused_added": 11,
   "resource_reconciliation": {
-    "json_attempts": 137,
+    "json_attempts": 139,
     "mat_attempts": 12,
     "log_attempts": 4,
     "rejected": 18,
     "overflow": 1,
-    "successful_json": 122,
+    "successful_json": 124,
     "successful_mat": 10,
     "successful_log": 3,
-    "pre_manifest_retained": 136,
+    "pre_manifest_retained": 138,
     "archive_manifest": 1,
-    "stage_final": 137,
-    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged."
+    "stage_final": 139,
+    "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction."
   },
   "section64_proposed_unexecuted": 63,
   "section65_additional": 4,
@@ -522,5 +529,42 @@
     "consumed": false,
     "accepted_fixtures": 0
   },
-  "section68_fixture_delta": 0
+  "section68_fixture_delta": 0,
+  "retired_tokens": [
+    {
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_GO",
+      "status": "RETIRED_UNCONSUMED",
+      "pid": 16112,
+      "consumed": false,
+      "accepted_fixtures": 0
+    },
+    {
+      "token": "SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C1_GO",
+      "status": "RETIRED_UNCONSUMED",
+      "pid": 7780,
+      "consumed": false,
+      "accepted_fixtures": 0
+    }
+  ],
+  "section72_fixture_delta": 0,
+  "historical_archive_roles": {
+    "old_q0_generated": {
+      "bytes": 48132,
+      "sha256": "a8a4fa2737a4166e0d086d719dae5cffe6a32a344a7f153551e99342b194509f"
+    },
+    "old_q0_combined": {
+      "bytes": 267043,
+      "sha256": "a51f04132e0cf3e2110ac75370c591c2c27d006cb5daff60a4e06e7a56934358",
+      "regular": 43,
+      "directories": 6,
+      "manifest_rows": 13
+    },
+    "c1_generated": {
+      "bytes": 53521,
+      "sha256": "8c1ddef876cad99eb2aad1fa2283e788e942d42bcd81c477cb190dee888c95f9",
+      "regular": 9,
+      "manifest_rows": 13
+    },
+    "unknown": "HOLD_BEFORE_MARKER"
+  }
 }
