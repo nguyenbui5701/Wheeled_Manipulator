@@ -1,7 +1,7 @@
 function final=n0_fast_nlp_native_v1_r3_offline_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Section63 R3 native infrastructure correction; accepted Q0 mandatory.
 base='27bcc301306c739b820d8e043ab08e3ad59980da';
-sourceMain='0b262d193dedfdc60418e091da570dab7ce5d47f';
+sourceMain='7d1b5eac97067e3fa469825b95981628cfc6bf86';
 token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'FWI:Held','Separate exact source release required');
 root='D:\dktn\Results\T004'; cas='D:\dktn\Dependencies\casadi-3.7.2-windows64-matlab2018b'; zipPath=[cas '.zip'];
@@ -9,7 +9,7 @@ assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(
 assert(strcmpi([mfilename('fullpath') '.m'],fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_offline_entry.m')));
 assert(isa(sessionFn,'function_handle'));
 sh=functions(sessionFn); assert(strcmp(sh.function,'n0_fast_nlp_native_v1_r1_session')&&strcmpi(sh.file,fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r1_session.m')));
-initial=sessionFn('capture'); pub=[]; historyFn=[]; q0Gate=[]; schemaFn=[]; typedFn=[]; vq=[]; consumed=false; admitted=false; postOK=false; cleanupOK=false; pre=[]; diag=[];
+initial=sessionFn('capture'); pub=[]; historyFn=[]; q0Gate=[]; schemaFn=[]; typedFn=[]; vq=[]; consumed=false; admitted=false; postOK=false; cleanupOK=false; pre=[]; diag=[]; phase='host_preflight';
 assert(isfolder(attempt)&&strcmp(fileparts(attempt),root)&&startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_'])&&~startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_Q0_'])&&strcmpi(canon(attempt),attempt));
 stage=fullfile(attempt,'stage'); outer=fullfile(attempt,'outer'); assert(java.io.File(stage).mkdir()&&java.io.File(outer).mkdir());
 marker=fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_' head '.marker']);
@@ -26,7 +26,7 @@ try
  [~,mem]=memory; rec.ram=mem.PhysicalMemory.Available; rec.disk=double(java.io.File(root).getUsableSpace()); assert(rec.ram>=2*2^30&&rec.disk>=2e9);
  pf=fullfile(repo,'Source','experiments','T004','fast','n0_fast_pub.m');
  % Bootstrap the frozen publisher only after the literal path/blob check.
- cmd=sprintf('git -C "%s" hash-object --no-filters -- "%s" 2>&1',repo,pf);
+ phase='publisher_bootstrap'; cmd=sprintf('git -C "%s" hash-object --no-filters -- "%s" 2>&1',repo,pf);
  assert(isempty(regexp(repo,'["%&|<>^!\r\n]','once')),'R3:GitPath','Unsafe repository path');
  [rc,v]=system(cmd); v=strtrim(v); ok=rc==0&&strcmp(v,'a960204195397c89c4d4c03e2d15e8af66e29238');
  parsed=''; if ~isempty(regexp(v,'^[0-9a-f]{40}$','once')), parsed=v; end
@@ -42,16 +42,16 @@ try
  historyFn=@n0_fast_nlp_native_v1_r3_history; q0Gate=@n0_fast_nlp_native_v1_r3_q0_gate; schemaFn=@n0_fast_nlp_native_v1_r3_schema; typedFn=@n0_fast_nlp_native_v1_r3_typed;
  assert(strcmpi(which('n0_fast_nlp_native_v1_r3_history'),fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_history.m'))&&strcmpi(which('n0_fast_nlp_native_v1_r3_q0_gate'),fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_q0_gate.m')));
  writer=@(name,x,cap)emit(pub,stage,name,x,cap);
- [~,rec.git_initial]=q0Gate('repo',pub,repo,head,releaseMain,base,token,manifestSHA,writer,'git_native_initial.json');
+ phase='git_initial'; [~,rec.git_initial]=q0Gate('repo',pub,repo,head,releaseMain,base,token,manifestSHA,writer,'git_native_initial.json');
  rec.initial_session=emit(pub,stage,'session_initial.json',initial,2^21);
  diary(log); diary on;
- [inp,old]=inputs(pub,root);
+ phase='historical_inputs'; [inp,old]=inputs(pub,root);
  assert(strcmp(old.head,'2de6f453504660ed0ab4f13ad771290fa78f4569')&&strcmp(old.status,'CASE_HOLD')&&old.pid==2180&&old.consumed&&old.integrity&&isequaln(old.source_pre,old.source_post)&&isequaln(old.history_pre,old.history_post));
  assert(strcmp(old.token,'SA_T004_FAST_Q5B_GO')&&strcmp(old.main,'10abe6281a44fadd8dee0b1d0ceb317ac8baf057'));
- fa=fa1Proof(pub,root); v1=v1Proof(pub,root); v2=v2Proof(pub,root); v21=v21Proof(pub,root); v22=v22Proof(pub,root); vn=nativeProof(pub,root); vr=r1Proof(pub,root,vn); [vt,rec.history_trace_pre]=historyFn(pub,root,writer,'history_trace_pre.json'); vq=q0Gate('admit',pub,repo,root,head,releaseMain,manifestSHA,vr.raw,vt,writer);
+ fa=fa1Proof(pub,root); v1=v1Proof(pub,root); v2=v2Proof(pub,root); v21=v21Proof(pub,root); v22=v22Proof(pub,root); vn=nativeProof(pub,root); vr=r1Proof(pub,root,vn); phase='history_pre'; [vt,rec.history_trace_pre]=historyFn(pub,root,writer,'history_trace_pre.json'); phase='q0_admission'; vq=q0Gate('admit',pub,repo,root,head,releaseMain,manifestSHA,vr.raw,vt,writer);
  assert(vq.pid~=rec.pid);
- [sourcePre,rec.git_source_pre]=q0Gate('source',pub,repo,head,releaseMain,manifestSHA,token,vt,writer,'git_native_source_pre.json');
- pre=struct('inputs',{inp},'source',{sourcePre},'dependency',{dependencyProof(pub,cas,zipPath,old)},'fa1',{fa},'v1',{v1},'v2',{v2},'v21',{v21},'v22',{v22},'native_v1',{vn},'native_r1',{vr},'native_r2',{vt},'q0',{vq},'markers',{markers(pub,root,old,fa,v1,v2,v21,v22,vn,vr,vt,vq,marker,false)});
+ phase='git_source_pre'; [sourcePre,rec.git_source_pre]=q0Gate('source',pub,repo,head,releaseMain,manifestSHA,token,vt,writer,'git_native_source_pre.json');
+ phase='native_preproof_and_parser'; pre=struct('inputs',{inp},'source',{sourcePre},'dependency',{dependencyProof(pub,cas,zipPath,old)},'fa1',{fa},'v1',{v1},'v2',{v2},'v21',{v21},'v22',{v22},'native_v1',{vn},'native_r1',{vr},'native_r2',{vt},'q0',{vq},'markers',{markers(pub,root,old,fa,v1,v2,v21,v22,vn,vr,vt,vq,marker,false)});
  rec.proof_pre=proofReceipts(pub,stage,pre,'pre');
  assert(numel(rec.proof_pre)==13&&rec.proof_pre{7}.bytes<=2^17&&rec.proof_pre{8}.bytes<=2^17&&rec.proof_pre{9}.bytes<=2^17&&rec.proof_pre{10}.bytes<=2^17&&rec.proof_pre{11}.bytes<=2^17&&rec.proof_pre{12}.bytes<=2^17&&rec.proof_pre{13}.bytes<=2^17);
  data=makeCases(pub,inp);
@@ -94,28 +94,28 @@ try
  % Verify all compact preflight links and exact parser inventory before consumption.
  assert(numel(rec.parser_receipts)==40);
  verifyLinks(pub,rec.proof_pre); verifyLinks(pub,rec.parser_receipts); verifyLinks(pub,vq.git_admission_traces); verifyLinks(pub,{rec.git_initial,rec.git_source_pre,rec.history_trace_pre}); verifyLinks(pub,{rec.initial_session,rec.admission_session,rec.fixed_cases,rec.native_api,rec.size_plan,rec.preflight});
- [~,rec.git_admission]=q0Gate('repo',pub,repo,head,releaseMain,base,token,manifestSHA,writer,'git_native_admission.json');
+ phase='git_admission'; [~,rec.git_admission]=q0Gate('repo',pub,repo,head,releaseMain,base,token,manifestSHA,writer,'git_native_admission.json');
  assert(isequaln(pub('hash',rec.git_admission.path),rec.git_admission));
- admitted=true; assert(java.io.File(marker).createNewFile(),'FWI:Consumed','Exclusive marker failed'); consumed=true; rec.consumed=true;
+ phase='native_marker'; admitted=true; assert(java.io.File(marker).createNewFile(),'FWI:Consumed','Exclusive marker failed'); consumed=true; rec.consumed=true;
  rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0&&strcmp(rec.marker.sha256,old.marker_identity.sha256));
  emit(pub,stage,'consumption.json',rec.marker,4096);
  emit(pub,stage,'worker_intent.json',struct('utc',utc(),'backend','N0_FAST_A_AD_IPOPT_NATIVE_V1'),4096);
  workerHistory=vr; workerHistory.q0=vq;
- diag=n0_fast_nlp_native_v1_r3_offline_run(pub,stage,data,token,workerHistory); rec.worker_returned=true;
+ phase='native_worker'; diag=n0_fast_nlp_native_v1_r3_offline_run(pub,stage,data,token,workerHistory); rec.worker_returned=true;
  rec.status=diag.status;
 catch E
  if consumed, rec.status='NATIVE_STOP_PARTIAL'; else, rec.status='STOP_NOT_INVOKED'; end
- disp(getReport(E,'extended','hyperlinks','off')); rec.error_id=E.identifier;
+ disp(getReport(E,'extended','hyperlinks','off')); rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase=phase;
  rec.error=safeError(pub,stage,'runtime_error.json',E);
  try
-  f=fullfile(stage,'history_trace_pre.json'); if ~isempty(pub)&&isfile(f), rec.history_trace_failure=pub('hash',f); end
- catch W, rec.history_trace_secondary_id=W.identifier; end
+  if ~isempty(pub)&&~isempty(q0Gate), known=struct2cell(rec); if isstruct(vq)&&isscalar(vq)&&isfield(vq,'git_admission_traces'), known=[known(:);vq.git_admission_traces(:)]; end; rec.trace_disposition_pre=q0Gate('trace_disposition',pub,stage,{'git_native_initial.json','history_trace_pre.json','git_q0_release.json','git_q0_ancestor.json','git_q0_historical_release.json','git_q0_inherited_source.json','git_native_source_pre.json','git_native_admission.json'},E,known); end
+ catch W, rec.trace_inspection_secondary_id=W.identifier; end
 end
 % All graph and cache objects are confined to the worker.
 try
  if ~isempty(pub), rec.before_restore=emit(pub,stage,'session_before_restore.json',sessionFn('capture'),2^21); end
 catch E
- cleanupOK=false; rec.status='NATIVE_OWNERSHIP_HOLD'; rec.capture_error_id=E.identifier; rec.capture_error=safeError(pub,stage,'capture_error.json',E);
+ cleanupOK=false; rec.status='NATIVE_OWNERSHIP_HOLD'; rec.capture_error_id=E.identifier; if ~isfield(rec,'error_id'), rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase='session_before_restore'; end; rec.capture_error=safeError(pub,stage,'capture_error.json',E);
 end
 try
  diary off; path(initial.path); cd(initial.cwd); after=sessionFn('capture');
@@ -126,13 +126,14 @@ try
  cleanupOK=true;
 catch E
  rec.status='NATIVE_OWNERSHIP_HOLD'; rec.cleanup_error_id=E.identifier;
+ if ~isfield(rec,'error_id'), rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase='session_cleanup'; end
  rec.cleanup_error=safeError(pub,stage,'cleanup_error.json',E);
 end
 if ~isempty(pub)&&~isempty(pre)
  try
-  [inp,old2]=inputs(pub,root); fa=fa1Proof(pub,root); v1=v1Proof(pub,root); v2=v2Proof(pub,root); v21=v21Proof(pub,root); v22=v22Proof(pub,root); vn=nativeProof(pub,root); vr=r1Proof(pub,root,vn); [vt,rec.history_trace_post]=historyFn(pub,root,writer,'history_trace_post.json'); assert(strcmp(rec.history_trace_pre.sha256,rec.history_trace_post.sha256)); vq=q0Gate('recheck',pub,vq);
-  [sourcePost,rec.git_source_post]=q0Gate('source',pub,repo,head,releaseMain,manifestSHA,token,vt,writer,'git_native_source_post.json');
-  assert(strcmp(rec.git_source_pre.sha256,rec.git_source_post.sha256));
+  phase='historical_inputs_post'; [inp,old2]=inputs(pub,root); fa=fa1Proof(pub,root); v1=v1Proof(pub,root); v2=v2Proof(pub,root); v21=v21Proof(pub,root); v22=v22Proof(pub,root); vn=nativeProof(pub,root); vr=r1Proof(pub,root,vn); phase='history_post'; [vt,rec.history_trace_post]=historyFn(pub,root,writer,'history_trace_post.json'); phase='history_equality_recheck'; assert(strcmp(rec.history_trace_pre.sha256,rec.history_trace_post.sha256)); phase='q0_inventory_recheck'; vq=q0Gate('recheck',pub,vq);
+  phase='git_source_post'; [sourcePost,rec.git_source_post]=q0Gate('source',pub,repo,head,releaseMain,manifestSHA,token,vt,writer,'git_native_source_post.json');
+  phase='post_identity_recheck'; assert(strcmp(rec.git_source_pre.sha256,rec.git_source_post.sha256));
   post=struct('inputs',{inp},'source',{sourcePost},'dependency',{dependencyProof(pub,cas,zipPath,old2)},'fa1',{fa},'v1',{v1},'v2',{v2},'v21',{v21},'v22',{v22},'native_v1',{vn},'native_r1',{vr},'native_r2',{vt},'q0',{vq},'markers',{markers(pub,root,old2,fa,v1,v2,v21,v22,vn,vr,vt,vq,marker,consumed)});
   rec.proof_post=proofReceipts(pub,stage,post,'post');
   assert(numel(rec.proof_post)==13&&rec.proof_post{7}.bytes<=2^17&&rec.proof_post{8}.bytes<=2^17&&rec.proof_post{9}.bytes<=2^17&&rec.proof_post{10}.bytes<=2^17&&rec.proof_post{11}.bytes<=2^17&&rec.proof_post{12}.bytes<=2^17&&rec.proof_post{13}.bytes<=2^17);
@@ -141,10 +142,10 @@ if ~isempty(pub)&&~isempty(pre)
   if consumed, assert(isequaln(rec.marker,pub('hash',marker))); end
   postOK=true;
  catch E
-  rec.status='NATIVE_INTEGRITY_HOLD'; rec.post_error=safeError(pub,stage,'post_error.json',E);
+  rec.status='NATIVE_INTEGRITY_HOLD'; rec.post_error_id=E.identifier; rec.post_error_message=E.message(1:min(end,1024)); rec.post_failure_phase=phase; if ~isfield(rec,'error_id'), rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase=phase; end; rec.post_error=safeError(pub,stage,'post_error.json',E);
   try
-   f=fullfile(stage,'history_trace_post.json'); if isfile(f), rec.history_trace_post_failure=pub('hash',f); end
-  catch W, rec.history_trace_post_secondary_id=W.identifier; end
+   rec.trace_disposition_post=q0Gate('trace_disposition',pub,stage,{'history_trace_post.json','git_native_source_post.json'},E,struct2cell(rec));
+  catch W, rec.trace_inspection_post_secondary_id=W.identifier; end
  end
 end
 if ~isempty(pub)

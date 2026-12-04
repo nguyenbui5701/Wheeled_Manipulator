@@ -1,7 +1,7 @@
 {
-  "schema": "NLP_NATIVE_V1_R3_SECTION72_Q0_C2_SOURCE_ONLY_V5",
+  "schema": "NLP_NATIVE_V1_R3_SECTION73_Q0_C2_SOURCE_ONLY_V6",
   "parent": "27bcc301306c739b820d8e043ab08e3ad59980da",
-  "source_main": "0b262d193dedfdc60418e091da570dab7ce5d47f",
+  "source_main": "7d1b5eac97067e3fa469825b95981628cfc6bf86",
   "source_go_comment": 7412861809,
   "actual_review": 6186864726,
   "backend": "N0_FAST_A_AD_IPOPT_NATIVE_V1",
@@ -932,10 +932,10 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
-      "blob": "bbd38aec017d0e3e49d35b77c08c1381398046be",
+      "blob": "d007ef40f8071177344457d58ce72972be7ab803",
       "mode": "100644",
-      "sha256": "ff1607cfa7bd809b32ba98a8801a76a7ba82aafec2aa3da806ae2e71b5b8f120",
-      "bytes": 26973
+      "sha256": "f09f284a7c6e6cace1eeb12d42e760199d833883355a09c5045ad66434f4172d",
+      "bytes": 39138
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_channel.m",
@@ -974,45 +974,45 @@
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
-      "blob": "26b54b654f330117b0906293af1eb4faa6783dc2",
+      "blob": "bb23f59e923b763cf7581142c1430fcb4f060c55",
       "mode": "100644",
-      "sha256": "71c32fdd204c0be3517d08ed600e33a9ec88131dc3597bb5f38668c0598a8f93",
-      "bytes": 34539
+      "sha256": "e4a72f5f4e47e4cb15d359e860ccfc1718d84ff53930b4e9f026c6823e90578b",
+      "bytes": 41124
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_entry.m",
-      "blob": "3c7a831758abe6b238e05b4a71eec9fc78a12d5a",
+      "blob": "ce5af67476c83cd082ee1162833fddd5cafc898c",
       "mode": "100644",
-      "sha256": "44398d78c9d59861d34ec516d77e9c92831db00e2a1af48071f2db7891e68dfa",
-      "bytes": 15187
+      "sha256": "53f2621f7e591fd14c31d04ca598744d11b4d634bd0779ab1dc96d99aceef791",
+      "bytes": 16074
     },
     {
       "path": "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_offline_entry.m",
-      "blob": "9b392658850da05a9f9c83d47255a5e53e6974d1",
+      "blob": "a6d5cb76062dd6c9b0d8998f92e681c3b5e9224d",
       "mode": "100644",
-      "sha256": "c7589553a077cdb42713850bb42a83868f645ae3f9055ba8bab39771fb90c3a1",
-      "bytes": 63287
+      "sha256": "8c5671ec5ecf85c20454e72a998d463166babaf082b30ff1467922d47b7f77b2",
+      "bytes": 64740
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "a0594fc2107016e7428545b7fa4df359ed947e11",
+      "blob": "b86a43fb3f55a334c674e619aabf78b00a9f75a7",
       "mode": "100644",
-      "sha256": "2c4ce6a3153b3600c56292f75c677b2ed6684c4cf80cedf5095e088b66bf508e",
-      "bytes": 21219
+      "sha256": "1e83c8c55e22532ae6f9f519491b76a1ab9a893e49c0b0016387b5fd70ba91ea",
+      "bytes": 22514
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_AUDIT.md",
-      "blob": "0d3cdd97c5038fad383135060dce72f7a0fae05c",
+      "blob": "9dd438def8f188e3b4c62dc285bf586b2dfd882a",
       "mode": "100644",
-      "sha256": "9bae3a8924d8eba0f1af0f2747dcd7766f3b6ddb44838835612daf7c1e296d12",
-      "bytes": 75506
+      "sha256": "2ce621c9a82ada99af6d048a8fe2e07a80ea97d4633722857ee4a4681f50ee64",
+      "bytes": 81639
     },
     {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
-      "blob": "c575508c3b370a72810214d7c779b8399e1e5474",
+      "blob": "f0eb9f4d20d52ea55c0916ded8838cbd8476b30b",
       "mode": "100644",
-      "sha256": "929e592fee171e69b15dae30717a2d8d628cf3f8a96fbe6bd7bd5c5b9b3e8e3c",
-      "bytes": 1467
+      "sha256": "383768e96537d3fe4e21dcd999077280510af9262d43d7cf145fff8cad53e98a",
+      "bytes": 1274
     }
   ],
   "allowlist": [
@@ -1074,15 +1074,19 @@
     },
     "section68_source_only": true,
     "q0_fixture_delta": 0,
-    "literal_parent_chain_edges": 5,
-    "git_trace_per_source_command_count": 765,
+    "literal_parent_chain_edges": 6,
+    "git_trace_per_source_command_count": 766,
     "section72_source_only": true,
-    "git_trace_per_source_predicate_count": 3633,
+    "git_trace_per_source_predicate_count": 3637,
     "history_archive_readonly_static": true,
     "combined_archive_crc_pass": true,
     "c1_archive_crc_pass": true,
     "combined_manifest_rows_verified": 13,
-    "c1_manifest_rows_verified": 13
+    "c1_manifest_rows_verified": 13,
+    "section73_source_only": true,
+    "history_trace_schema": "R3_C2_HISTORY_TRACE_V2",
+    "git_trace_schema": "R3_C2_GIT_TRACE_V2",
+    "section73_source_counterexample_matrix": "AUDIT.md; source reasoning and text/order checks only"
   },
   "qualification": {
     "original_direct_count": 20,
@@ -1092,10 +1096,10 @@
     "q0_actual": "NOT_RUN",
     "q0_plan": {
       "path": "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_Q0_PLAN.json",
-      "blob": "a0594fc2107016e7428545b7fa4df359ed947e11",
+      "blob": "b86a43fb3f55a334c674e619aabf78b00a9f75a7",
       "mode": "100644",
-      "sha256": "2c4ce6a3153b3600c56292f75c677b2ed6684c4cf80cedf5095e088b66bf508e",
-      "bytes": 21219
+      "sha256": "1e83c8c55e22532ae6f9f519491b76a1ab9a893e49c0b0016387b5fd70ba91ea",
+      "bytes": 22514
     },
     "q0_fixture_count": 67,
     "decoder_regression_count": 24,
@@ -1112,7 +1116,8 @@
     "section65_additional": 4,
     "session_pair_cases": 2,
     "section68_fixture_delta": 0,
-    "section72_fixture_delta": 0
+    "section72_fixture_delta": 0,
+    "section73_fixture_delta": 0
   },
   "limits": {
     "prior": {
@@ -1179,10 +1184,10 @@
       "inventory_digest_input_max": 524288,
       "git_source_trace_count": 2,
       "git_source_trace_each": 1048576,
-      "git_source_command_count_each": 765,
+      "git_source_command_count_each": 766,
       "git_source_check_cap_each": 5000,
       "preconsumption_stage_bytes": 7340032,
-      "git_source_predicate_count_each": 3633,
+      "git_source_predicate_count_each": 3637,
       "history_trace_count": 2,
       "history_trace_each": 1048576,
       "history_trace_predicate_cap_each": 1200,
@@ -1202,7 +1207,7 @@
       "pre_manifest_retained": 138,
       "archive_manifest": 1,
       "stage_final": 139,
-      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction."
+      "notes": "All stage entry/suite/postproof writes share one journal. Frozen negative JSON attempts counted; log overflow receipt reserved; terminal and frozen archive manifest separately reserved. 24 MiB enforced before writes; no accepted temp/partial files. Per-file and aggregate fail closed, not proof of worst-case host RAM. Section65 adds 2*3 JSON (P06/P07 account+diagnostic+result), 2 MAT, 2 session pair result JSON; unchanged rejection/overflow/log counts and caps except Q0 MAT attempts12. No extra file for mutation subchecks. Section68: exactly two additional successful JSON receipts git_source_pre.json and git_source_post.json, each <=1MiB; 764 read-only commands per complete source proof (12 repo/list, 579 current-tree/index/disk, 173 historical-tree), bounded parsed output/return code/named predicate, partial trace on failure. Preconsumption stage cap 7MiB (previous 6MiB + 1MiB pre trace), 24MiB stage/140 JSON/12 MAT/4 log caps unchanged. Launcher trace embedded in existing launcher receipts, no extra positive launcher files. Native post-source trace +1MiB and final admission trace +64KiB, original native resource caps unchanged. Section72 adds exactly two successful history trace receipts <=1MiB each, 139 JSON+12 MAT+4 log=155 total attempts,18 rejects,1 overflow,137 preterminal/138 premanifest/139 final. 140 JSON,24MiB stage,7MiB preconsumption,64MiB raw/40MiB transport/224MiB physical unchanged. Native adds 1MiB post history trace, 56.5625MiB prospective reserve; 44/64/512MiB caps unchanged. Read-only historical ZIPs bounded 1MiB sibling,2MiB/member,8MiB total per archive; no historical extraction. Section73: no additional positive or negative trace files requested; schema V2 replaces existing trace receipts, bounded disposition embedded in existing terminal/result/error context only. Successful 139 JSON/12 MAT/4 log=155 attempts,18 rejected,1 overflow,137 preterminal/138 premanifest/139 final unchanged. Six literal parent edges,766 commands/3637 checks per complete source trace. History trace caps 1MiB/1200 rows/8KiB value unchanged; schema validations only append a predicate row on failure. Existing caps on terminals/error/publication preserved, overflow fail closed. Native reserve 56.5625MiB unchanged; no host sizing proof."
     },
     "native_git_trace": {
       "initial_repo": 65536,
@@ -1633,10 +1638,10 @@
     "G4": "NOT_RUN",
     "T005": "HELD"
   },
-  "correction_parent": "081b151b09b8a3d42114dcbdb08bfeddebfbb76a",
-  "source_review": 6189481819,
-  "reviewed_manifest_sha256": "e68cfd5496ae29b514b1263a195c2a1708c9345bd91fb43bf238084c179b6bde",
-  "reviewed_manifest_bytes": 51224,
+  "correction_parent": "c1f519ca6d59800b4b00200b3e6180d916e40874",
+  "source_review": 6190250282,
+  "reviewed_manifest_sha256": "97370313b187b786b7f04a6d0e1202ae46a5a7ff19dcb71e32bb1b4a5a438d41",
+  "reviewed_manifest_bytes": 55940,
   "corrected_paths": [
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_history.m",
     "Source/experiments/T004/fast/n0_fast_nlp_native_v1_r3_q0_gate.m",
@@ -1647,5 +1652,24 @@
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_READINESS.md",
     "Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json"
   ],
-  "actual_q0_c1_review_comment": 7412680880
+  "actual_q0_c1_review_comment": 7412680880,
+  "section73_source_review_url": "https://github.com/nguyenbui5701/Wheeled_Manipulator/pull/12#pullrequestreview-6190250282",
+  "failure_evidence": {
+    "schema_history": "R3_C2_HISTORY_TRACE_V2",
+    "schema_git": "R3_C2_GIT_TRACE_V2",
+    "last_completed_separate": true,
+    "failed_predicate_only_observed": true,
+    "failed_trace_link": "exact receipt name + tagged producer exception + producer SHA256/bytes + readback + primary error identity",
+    "dispositions": [
+      "PASS",
+      "FAILED",
+      "PARTIAL_NOT_RECORDED",
+      "PARTIAL_UNATTRIBUTED",
+      "PUBLICATION_FAILURE",
+      "VALIDATION_FAILURE"
+    ],
+    "positive_file_delta": 0,
+    "extra_fixture_delta": 0,
+    "actual": "NOT_RUN"
+  }
 }

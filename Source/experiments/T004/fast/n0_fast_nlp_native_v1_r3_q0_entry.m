@@ -1,6 +1,6 @@
 function final=n0_fast_nlp_native_v1_r3_q0_entry(repo,head,releaseMain,manifestSHA,approval,attempt,sessionFn)
 % Q0 is a distinct one-use pure MATLAB infrastructure stage. No CasADi calls.
-token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO'; sourceMain='0b262d193dedfdc60418e091da570dab7ce5d47f';
+token='SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO'; sourceMain='7d1b5eac97067e3fa469825b95981628cfc6bf86';
 assert(strcmp(approval,token)&&~strcmp(releaseMain,sourceMain)&&~isempty(regexp(releaseMain,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(head,'^[0-9a-f]{40}$','once'))&&~isempty(regexp(manifestSHA,'^[0-9a-f]{64}$','once')),'R3:Held','Separate exact Q0 release required');
 root='D:\dktn\Results\T004'; assert(isfolder(root)&&strcmpi(canon(root),root)&&isfolder(repo)&&strcmpi(canon(repo),repo)&&strcmp(fileparts(attempt),root)&&strcmpi(canon(attempt),attempt)&&startsWith(attempt,[root '\FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_']));
 assert(strcmpi([mfilename('fullpath') '.m'],fullfile(repo,'Source','experiments','T004','fast','n0_fast_nlp_native_v1_r3_q0_entry.m')));
@@ -9,7 +9,7 @@ initial=sessionFn('capture'); stage=fullfile(attempt,'stage'); outer=fullfile(at
 assert(java.io.File(stage).mkdir()&&java.io.File(outer).mkdir()&&java.io.File(bundle).mkdir());
 marker=fullfile(root,'FAST_A',['CONSUMED_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_' head '.marker']);
 rec=struct('status','STOP_NOT_INVOKED','head',head,'main',releaseMain,'manifest_sha256',manifestSHA,'token',token,'pid',feature('getpid'),'attempt',attempt,'repo',repo,'matlab',version,'os',system_dependent('getos'),'outer_process_rc','NOT_APPLICABLE_INTERACTIVE','retry_count',0,'consumed',false,'actual_casadi_calls',0,'actual_graph_calls',0,'actual_optimizer_calls',0,'actual_trajectories',0,'truth_access',0,'candidate_application',0,'utc_start',utc());
-pub=[]; ch=[]; historyFn=[]; gate=[]; pre=[]; hist=[]; suite=[]; identityOK=false; cleanupOK=false; completed=false;
+pub=[]; ch=[]; historyFn=[]; gate=[]; pre=[]; hist=[]; suite=[]; identityOK=false; cleanupOK=false; completed=false; phase='host_preflight';
 try
  assert(ispc&&strcmp(computer('arch'),'win64')&&strcmp(version('-release'),'2023b')&&contains(version,'23.2.0.2515942')&&usejava('jvm'));
  assert(~any(rec.pid==[23672 9880 13616 4520 21964 22908 6392 19732 7660 2180 12236 11868 10600 2756 13636 17340 23048 9740 16112 7780])&&fresh(initial));
@@ -19,33 +19,33 @@ try
  pub=@n0_fast_pub; historyFn=@n0_fast_nlp_native_v1_r3_history; gate=@n0_fast_nlp_native_v1_r3_q0_gate;
  ch=n0_fast_nlp_native_v1_r3_channel(pub,stage); emit=ch.emit;
  rec.session_initial=ch.sized('session_initial.json',initial,2^21);
- [hist,rec.history_trace_pre]=historyFn(pub,root,ch.sized,'history_trace_pre.json'); rec.history_pre=ch.sized('history_pre.json',hist,2^17);
- [pre,rec.git_pre]=gate('source',pub,repo,head,releaseMain,manifestSHA,token,hist,ch.sized,'git_source_pre.json');
- rec.source_pre=ch.sized('source_pre.json',pre,2^20);
+ phase='history_pre'; [hist,rec.history_trace_pre]=historyFn(pub,root,ch.sized,'history_trace_pre.json'); phase='history_pre_proof_write'; rec.history_pre=ch.sized('history_pre.json',hist,2^17);
+ phase='git_source_pre'; [pre,rec.git_pre]=gate('source',pub,repo,head,releaseMain,manifestSHA,token,hist,ch.sized,'git_source_pre.json');
+ phase='source_pre_proof_write'; rec.source_pre=ch.sized('source_pre.json',pre,2^20);
  markers(hist,marker,false);
- raw=pub('hash',fullfile(root,'FAST_Q5B_NLP_NATIVE_V1_R1_7f7bd408-a471-4ed7-a725-212ae9e98cf0','stage','fixture_native_0_inventory_raw.json'));
+ phase='decoder_source_read'; raw=pub('hash',fullfile(root,'FAST_Q5B_NLP_NATIVE_V1_R1_7f7bd408-a471-4ed7-a725-212ae9e98cf0','stage','fixture_native_0_inventory_raw.json'));
  assert(raw.bytes==977&&strcmp(raw.sha256,'2d9785dccc4f9b3f381a596c7a446f4be948daa06a792cb80baa53f46f8d0b1d'));
  q=pub('readjson',raw.path); assert(isequal(q.char_codes,double(n0_fast_nlp_native_v1_r3_decoder('matrix'))));
- rec.parser=emit('q0_parser.json',pureParser(repo,pub,gate)); % only pure MATLAB source
- wr=gate('wrapper_rows',pub,hist); wlinks=cell(10,1); unresolved=0;
+ phase='parser'; rec.parser=emit('q0_parser.json',pureParser(repo,pub,gate)); % only pure MATLAB source
+ phase='wrapper_audit'; wr=gate('wrapper_rows',pub,hist); wlinks=cell(10,1); unresolved=0;
  for j=1:10, wlinks{j}=emit(sprintf('wrapper_%02d.json',j),wr{j}); unresolved=unresolved+wr{j}.unresolved_selectors; end
  rec.wrapper_audit=emit('wrapper_readonly.json',struct('rows',{wlinks},'count',10,'actual_api_called',false,'actual_return_types_verified',false,'unresolved_selectors',unresolved,'host_binding','UNVERIFIED_NATIVE_RUNTIME'));
 
- rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',12,'mat_retained_max',10,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'git_trace_max',2,'git_trace_cap',2^20,'history_proof_max',2,'history_cap',2^17,'history_trace_max',2,'history_trace_cap',2^20,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));
+ phase='resource_and_marker_gate'; rec.size_plan=emit('size_plan.json',struct('json_attempts_max',140,'routine_json_cap',2^16,'mat_attempts_max',12,'mat_retained_max',10,'mat_cap',2^20,'mat_temp_peak_extra',2^20,'log_attempts_max',4,'log_retained_max',3,'log_cap',2^21,'source_proof_max',2,'source_cap',2^20,'git_trace_max',2,'git_trace_cap',2^20,'history_proof_max',2,'history_cap',2^17,'history_trace_max',2,'history_trace_cap',2^20,'session_cap',2^21,'stage_cap',24*2^20,'manifest_reserved_bytes',2^18,'stage_retained_max',156,'raw_cap',64*2^20,'archive_cap',512*2^20,'disk_reserve',224*2^20));
  rec.attestation=input('Fresh independent session, no competing heavy task, unused R3-Q0 authorization? Type T004_UNUSED_CONFIRMED: ','s'); assert(strcmp(rec.attestation,'T004_UNUSED_CONFIRMED'));
  assert(fresh(sessionFn('capture'))&&bytes(stage)<=7*2^20&&isequaln(pub('hash',rec.git_pre.path),rec.git_pre)&&isequaln(pub('hash',rec.history_trace_pre.path),rec.history_trace_pre)&&isequaln(pub('hash',rec.history_pre.path),rec.history_pre)&&isequaln(pub('hash',rec.source_pre.path),rec.source_pre)); markers(hist,marker,false);
  assert(java.io.File(marker).createNewFile(),'R3:Consumed','Exclusive marker failed'); rec.consumed=true; rec.marker=pub('hash',marker); assert(rec.marker.bytes==0&&rec.marker.crc32==0);
  rec.status='STARTED'; emit('STARTED.json',rec);
- suite=n0_fast_nlp_native_v1_r3_q0_suite(pub,ch,raw); rec.suite=suite.receipt;
+ phase='q0_suite'; suite=n0_fast_nlp_native_v1_r3_q0_suite(pub,ch,raw); rec.suite=suite.receipt;
  rec.status='Q0_CHECKS_RECORDED';
 catch E
- rec.error_id=E.identifier; rec.error_message=E.message; disp(getReport(E,'extended','hyperlinks','off'));
+ rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase=phase; disp(getReport(E,'extended','hyperlinks','off'));
  if rec.consumed, rec.status='Q0_STOP_PARTIAL'; else, rec.status='STOP_NOT_INVOKED'; end
  if ~isempty(pub)&&~isempty(ch)
   try, rec.error=ch.sized('runtime_error.json',errorData(E),2^18); catch W, rec.secondary_error_id=W.identifier; end
   try
-   f=fullfile(stage,'history_trace_pre.json'); if isfile(f), rec.history_trace_failure=pub('hash',f); end
-  catch W, rec.history_trace_secondary_id=W.identifier; end
+   rec.trace_disposition_pre=gate('trace_disposition',pub,stage,{'history_trace_pre.json','git_source_pre.json'},E,struct2cell(rec));
+  catch W, rec.trace_inspection_secondary_id=W.identifier; end
  end
 end
 try
@@ -55,22 +55,26 @@ try
  cleanupOK=true;
 catch E
  rec.cleanup_error_id=E.identifier; rec.status='Q0_CLEANUP_HOLD';
+ if ~isfield(rec,'error_id'), rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase='session_cleanup'; end
 end
 if ~isempty(pre)&&~isempty(hist)
  try
-  [h2,rec.history_trace_post]=historyFn(pub,root,ch.sized,'history_trace_post.json'); [p2,rec.git_post]=gate('source',pub,repo,head,releaseMain,manifestSHA,token,h2,ch.sized,'git_source_post.json');
-  assert(strcmp(rec.git_pre.sha256,rec.git_post.sha256)&&strcmp(rec.history_trace_pre.sha256,rec.history_trace_post.sha256));
+  phase='history_post'; [h2,rec.history_trace_post]=historyFn(pub,root,ch.sized,'history_trace_post.json'); phase='git_source_post'; [p2,rec.git_post]=gate('source',pub,repo,head,releaseMain,manifestSHA,token,h2,ch.sized,'git_source_post.json');
+  phase='post_identity_recheck'; assert(strcmp(rec.git_pre.sha256,rec.git_post.sha256)&&strcmp(rec.history_trace_pre.sha256,rec.history_trace_post.sha256));
   assert(isequaln(h2,hist)&&isequaln(pre,p2)); markers(h2,marker,rec.consumed);
   rec.history_post=ch.sized('history_post.json',h2,2^17); rec.source_post=ch.sized('source_post.json',p2,2^20);
   assert(strcmp(rec.history_pre.sha256,rec.history_post.sha256)&&strcmp(rec.source_pre.sha256,rec.source_post.sha256));
   if rec.consumed, assert(isequaln(pub('hash',marker),rec.marker)); end
   identityOK=true;
  catch E
-  rec.identity_error_id=E.identifier; rec.status='Q0_IDENTITY_HOLD';
-  if ~isfield(rec,'error_id'), rec.error_id=E.identifier; rec.error_message=E.message; end
+  rec.identity_error_id=E.identifier; rec.identity_error_message=E.message(1:min(end,1024)); rec.post_failure_phase=phase; rec.status='Q0_IDENTITY_HOLD';
+  if ~isfield(rec,'error_id'), rec.error_id=E.identifier; rec.error_message=E.message(1:min(end,1024)); rec.failure_phase=phase; end
   try
-   f=fullfile(stage,'history_trace_post.json'); if isfile(f), rec.history_trace_post_failure=pub('hash',f); end
-  catch W, rec.history_trace_post_secondary_id=W.identifier; end
+   report=getReport(E,'extended','hyperlinks','off'); rec.post_error_context=report(1:min(numel(report),4096));
+  catch W, rec.post_error_context_secondary_id=W.identifier; end
+  try
+   rec.trace_disposition_post=gate('trace_disposition',pub,stage,{'history_trace_post.json','git_source_post.json'},E,struct2cell(rec));
+  catch W, rec.trace_inspection_post_secondary_id=W.identifier; end
  end
 end
 rec.cleanup_pass=cleanupOK; rec.identity_pass=identityOK; rec.utc_end=utc();

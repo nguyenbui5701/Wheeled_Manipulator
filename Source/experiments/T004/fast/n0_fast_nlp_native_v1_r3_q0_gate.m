@@ -3,12 +3,14 @@ function [v,traceId]=n0_fast_nlp_native_v1_r3_q0_gate(action,pub,varargin)
 % computation during native R3; reconstruction/receipt verification only.
 traceId=[];
 switch action
+ case 'trace_disposition'
+  v=traceDisposition(pub,varargin{:});
  case 'source'
   [v,traceId]=sourceAudit(pub,varargin{:});
  case 'repo'
-  [v,traceId]=repoAudit(varargin{:});
+  [v,traceId]=repoAudit(pub,varargin{:});
  case 'git'
-  [v,traceId]=singleGit(varargin{:});
+  [v,traceId]=singleGit(pub,varargin{:});
  case 'parser_specs'
   e='Source/experiments/T004/fast/'; c='Source/controllers/nmpc/fast/'; n='n0_fast_nlp_native_v1_r3_';
   paths={[e 'n0_fast_pub.m'],[e 'n0_fast_nlp_native_v1_r1_session.m'],[c 'n0_fast_nlp_native_v1_r2_inventory.m'],[e n 'typed.m'],[e n 'decoder.m'],[e n 'io.m'],[e n 'first.m'],[e n 'schema.m'],[e n 'channel.m'],[e n 'history.m'],[e n 'q0_gate.m'],[e n 'q0_suite.m'],[e n 'q0_verify.m'],[e n 'q0_entry.m']};
@@ -20,7 +22,7 @@ switch action
   v=wrapperRows(pub,varargin{1});
  case 'admit'
   repo=varargin{1}; root=varargin{2}; head=varargin{3}; main=varargin{4}; ms=varargin{5}; source=varargin{6}; history=varargin{7}; writer=varargin{8};
-  [task,releaseId]=singleGit(repo,['show ' main ':Task/T004.md'],0,'native_q0_release',writer,'git_q0_release.json',@(s)releaseOK(s,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO',head,ms));
+  [task,releaseId]=singleGit(pub,repo,['show ' main ':Task/T004.md'],0,'native_q0_release',writer,'git_q0_release.json',@(s)releaseOK(s,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO',head,ms));
   sections=regexp(task,'(?m)^## ','split'); task=sections{end};
   % Future separate SA release binds exact accepted Q0 disposition.
   a=line(task,'R3_Q0_ATTEMPT','FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_[0-9a-f-]{36}');
@@ -47,8 +49,8 @@ switch action
   s=n0_fast_nlp_native_v1_r3_q0_verify(pub,rr.suite,source);
   assert(s.total_count==67&&strcmp(rr.repo,repo)&&strcmp(lr.repo,repo)&&strcmp(rr.attempt,folder)&&strcmp(lr.attempt,folder)&&rr.consumed&&rr.retry_count==0&&strcmp(rr.token,q.token)&&strcmp(lr.token,q.token)&&strcmp(lr.main,rr.main));
   assert(strcmp(lr.base,'27bcc301306c739b820d8e043ab08e3ad59980da')&&strcmp(rr.main,lr.main)&&~isempty(regexp(rr.main,'^[0-9a-f]{40}$','once')));
-  [~,ancestorId]=singleGit(repo,['merge-base --is-ancestor ' rr.main ' ' main],0,'q0_release_ancestor',writer,'git_q0_ancestor.json',@(s)isempty(s));
-  [~,historicalReleaseId]=singleGit(repo,['show ' rr.main ':Task/T004.md'],0,'q0_exact_historical_release',writer,'git_q0_historical_release.json',@(s)releaseOK(s,q.token,head,ms));
+  [~,ancestorId]=singleGit(pub,repo,['merge-base --is-ancestor ' rr.main ' ' main],0,'q0_release_ancestor',writer,'git_q0_ancestor.json',@(s)isempty(s));
+  [~,historicalReleaseId]=singleGit(pub,repo,['show ' rr.main ':Task/T004.md'],0,'q0_exact_historical_release',writer,'git_q0_historical_release.json',@(s)releaseOK(s,q.token,head,ms));
   initial=linked(pub,lr.initial_session,fullfile(folder,'launcher_session_initial.json'));
   launchPre=linked(pub,lr.preflight,fullfile(folder,'launcher_preflight.json'));
   launchIntent=linked(pub,lr.entry_intent,fullfile(folder,'launcher_entry_intent.json'));
@@ -57,10 +59,10 @@ switch action
   for k={'head','base','main','token','repo','attempt','manifest_sha256','pid','matlab','os','initial_source','initial_session','git_checks'}
    f=k{1}; assert(isequaln(launchPre.(f),lr.(f))&&isequaln(launchIntent.(f),lr.(f)));
   end
-  lc=rows(lr.git_checks); assert(ismember(numel(lc),[113 116])&&all(cellfun(@(x)x.pass&&x.rc==x.expected_rc,lc)),'R3:LauncherGitTrace','Launcher Git trace incomplete');
-  li=cellfun(@(x)x.id,lc,'UniformOutput',false); assert(numel(unique(li))==numel(li)&&all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','detached','clean','origin','autocrlf','remote_refs','fetch','release'},li)));
-  chain={head,'081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
-  for j=1:5
+  lc=rows(lr.git_checks); assert(ismember(numel(lc),[114 117])&&all(cellfun(@(x)x.pass&&x.rc==x.expected_rc,lc)),'R3:LauncherGitTrace','Launcher Git trace incomplete');
+  li=cellfun(@(x)x.id,lc,'UniformOutput',false); assert(numel(unique(li))==numel(li)&&all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','parent_6','detached','clean','origin','autocrlf','remote_refs','fetch','release'},li)));
+  chain={head,'c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
+  for j=1:6
    ix=find(strcmp(li,sprintf('parent_%d',j))); assert(isscalar(ix)&&strcmp(lc{ix}.parsed,[chain{j} ' ' chain{j+1}]));
   end
   session=linked(pub,rr.session_initial,fullfile(folder,'stage','session_initial.json'));
@@ -135,72 +137,113 @@ end
 function v=rows(v), if isstruct(v), v=num2cell(v); end; assert(iscell(v)); v=v(:); end
 function [v,id]=sourceAudit(pub,repo,head,main,ms,token,old,writer,name)
 % One bounded trace per source pass, outside immutable source rows.
-t=gitTrace(repo,writer,name,2^20);
+t=gitTrace(pub,repo,writer,name,2^20);
 try
  base='27bcc301306c739b820d8e043ab08e3ad59980da';
  repoChecks(t,head,main,base,token,ms);
+ t.scope('source:L7');
  mp='Results/T004/FAST_A/FAST_Q5B_NLP_NATIVE_V1_R3_MANIFEST.json'; mid=pub('hash',fullfile(repo,strrep(mp,'/','\')));
+ t.scope('source:L8');
  t.check('manifest_sha256',strcmp(mid.sha256,ms));
+ t.scope('source:L9');
  sm=pub('readjson',mid.path);
- t.check('manifest_contract',strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'081b151b09b8a3d42114dcbdb08bfeddebfbb76a')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD')&&strcmp(sm.q0_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO')&&strcmp(sm.proposed_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO')&&sm.active_runtime_tokens==0);
+ t.scope('source:L10');
+ t.check('manifest_contract',strcmp(sm.parent,base)&&strcmp(sm.correction_parent,'c1f519ca6d59800b4b00200b3e6180d916e40874')&&strcmp(sm.self_excluded,mp)&&strcmp(sm.runtime,'PROPOSED_HELD')&&strcmp(sm.q0_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_Q0_C2_GO')&&strcmp(sm.proposed_token,'SA_T004_FAST_Q5B_NLP_NATIVE_V1_R3_GO')&&sm.active_runtime_tokens==0);
+ t.scope('source:L11');
  p=rows(sm.preserved); a=rows(sm.added); rr=rows(pub('readjson',old.source_pre.path));
+ t.scope('source:L12');
  t.check('manifest_counts',numel(p)==173&&numel(rr)==173&&numel(a)==19&&sm.final_tree_count==193);
+ t.scope('source:L13');
  paths=cellstr(splitlines(string(t.run('tracked_paths','ls-files',0))));
+ t.scope('source:L14');
  expected=[cellfun(@(x)x.path,p,'UniformOutput',false);cellfun(@(x)x.path,a,'UniformOutput',false);{mp}];
+ t.scope('source:L15');
  t.check('tracked_paths_exact',numel(unique(expected))==193&&numel(paths)==193&&isequal(sort(expected(:)),sort(paths(:))));
+ t.scope('source:L16');
  oldPaths=cellfun(@(x)x.path,rr,'UniformOutput',false); t.check('historical_unique',numel(unique(oldPaths))==173);
+ t.scope('source:L17');
  v=cell(numel(expected),1);
+ t.scope('source:L18');
  for k=1:numel(expected)
+  t.scope('source:L19');
   n=expected{k}; key=sprintf('source_%03d_',k);
+  t.scope('source:L20');
   t.check([key 'path'],~isempty(regexp(n,'^[A-Za-z0-9_. /-]+$','once'))&&~any(strcmp(strsplit(n,'/'),'..')));
+  t.scope('source:L21');
   file=fullfile(repo,strrep(n,'/','\')); t.check([key 'canonical'],strcmpi(char(java.io.File(file).getCanonicalPath()),file)&&startsWith(lower(file),[lower(repo) '\']));
+  t.scope('source:L22');
   b=t.run([key 'head_blob'],sprintf('rev-parse "HEAD:%s"',n),0);
-  h=t.run([key 'disk_blob'],sprintf('hash-object --no-filters -- "%s"',file),0); t.check([key 'disk_match'],strcmp(h,b)); id=pub('hash',file);
+  t.scope('source:L23');
+  h=t.run([key 'disk_blob'],sprintf('hash-object --no-filters -- "%s"',file),0); t.check([key 'disk_match'],strcmp(h,b)); t.scope([key 'raw_hash']); id=pub('hash',file);
   if k<=173
-   z=p{k}; j=find(strcmp(oldPaths,n)); t.check([key 'historical_path'],isscalar(j)); o=rr{j};
+   t.scope('source:L25');
+   z=p{k}; j=find(strcmp(oldPaths,n)); t.check([key 'historical_path'],isscalar(j)); t.scope([key 'historical_row']); o=rr{j};
+   t.scope('source:L26');
    t.check([key 'historical_identity'],strcmp(b,z.blob)&&strcmp(o.blob,z.blob)&&strcmp(o.mode,z.mode)&&id.bytes==o.identity.bytes&&id.crc32==o.identity.crc32&&strcmp(id.sha256,o.identity.sha256));
+   t.scope('source:L27');
    br=t.run([key 'base_tree'],sprintf('ls-tree %s -- "%s"',base,n),0); t.check([key 'base_mode'],startsWith(br,[z.mode ' blob ' b char(9)]));
   elseif k<numel(expected)
+   t.scope('source:L29');
    z=a{k-173}; t.check([key 'manifest_member'],strcmp(b,z.blob)&&id.bytes==z.bytes&&strcmp(id.sha256,z.sha256)&&strcmp(z.mode,'100644'));
   else
+   t.scope('source:L31');
    z=struct('mode','100644'); t.check([key 'manifest_identity'],isequaln(id,mid));
   end
+  t.scope('source:L33');
   ix=t.run([key 'index'],sprintf('ls-files --stage -- "%s"',n),0); t.check([key 'index_mode'],startsWith(ix,[z.mode ' ' b ' 0' char(9)]));
   v{k}=struct('path',n,'blob',b,'mode',z.mode,'identity',id);
  end
 catch E
- t.failure(E); rethrow(E)
+ E=t.failure(E); rethrow(E)
 end
-id=t.finish(true,''); assertTrace(pub('readjson',id.path),head);
+id=t.finish(true,'');
+try, assertTrace(readTrace(pub,id),head); catch E, E=addCause(E,MException('R3:TraceValidation','%s',name)); rethrow(E); end
 end
-function [v,id]=repoAudit(repo,head,main,base,token,ms,writer,name)
-t=gitTrace(repo,writer,name,2^16);
-try, repoChecks(t,head,main,base,token,ms); catch E, t.failure(E); rethrow(E); end
+function [v,id]=repoAudit(pub,repo,head,main,base,token,ms,writer,name)
+t=gitTrace(pub,repo,writer,name,2^16);
+try, repoChecks(t,head,main,base,token,ms); catch E, E=t.failure(E); rethrow(E); end
 v=true; id=t.finish(true,'');
 end
-function [v,id]=singleGit(repo,cmd,rc,key,writer,name,predicate)
-t=gitTrace(repo,writer,name,2^16);
-try, v=t.run(key,cmd,rc); t.check([key '_predicate'],predicate(v)); catch E, t.failure(E); rethrow(E); end
+function [v,id]=singleGit(pub,repo,cmd,rc,key,writer,name,predicate)
+t=gitTrace(pub,repo,writer,name,2^16);
+try, v=t.run(key,cmd,rc); t.scope([key '_predicate_evaluate']); t.check([key '_predicate'],predicate(v)); catch E, E=t.failure(E); rethrow(E); end
 id=t.finish(true,'');
 end
 function repoChecks(t,head,main,base,token,ms)
+t.scope('repo:L53');
 t.check('literal_identities',all(cellfun(@(x)~isempty(regexp(x,'^[0-9a-f]{40}$','once')),{head,main,base}))&&~isempty(regexp(ms,'^[0-9a-f]{64}$','once')));
+t.scope('repo:L54');
 v=t.run('head','rev-parse HEAD',0); t.check('head_exact',strcmp(v,head));
-chain={head,'081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6',base};
-for k=1:5
+t.scope('repo:L55');
+chain={head,'c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6',base};
+t.scope('repo:L56');
+for k=1:6
+ t.scope('repo:L57');
  key=sprintf('parent_%d',k); v=t.run(key,['rev-list --parents -n 1 ' chain{k}],0);
+ t.scope('repo:L58');
  t.check([key '_exact'],strcmp(v,[chain{k} ' ' chain{k+1}]));
 end
+t.scope('repo:L60');
 v=t.run('clean','status --porcelain --untracked-files=all',0); t.check('clean_exact',isempty(v));
+t.scope('repo:L61');
 v=t.run('detached','symbolic-ref -q HEAD',1); t.check('detached_exact',isempty(v));
+t.scope('repo:L62');
 v=t.run('autocrlf','config --local --get core.autocrlf',0); t.check('autocrlf_exact',strcmp(v,'false'));
+t.scope('repo:L63');
 v=t.run('origin','remote get-url origin',0); t.check('origin_exact',strcmp(v,'https://github.com/nguyenbui5701/Wheeled_Manipulator.git'));
+t.scope('repo:L64');
 refs={'main','task/t004-nominal-nmpc','task/t004-fast-q5b-fwi-v1','task/t004-fast-q5b-fwi-v2','task/t004-fast-q5b-fwi-v21','task/t004-fast-q5b-fwi-v22','task/t004-fast-q5b-nlp-native-v1','task/t004-fast-q5b-nlp-native-v1-r1','task/t004-fast-q5b-nlp-native-v1-r2','task/t004-fast-q5b-nlp-native-v1-r3'};
+t.scope('repo:L65');
 shas={main,'2de6f453504660ed0ab4f13ad771290fa78f4569','2f433af1c27670340bc18c3e19a8b1286a313a0f','4910c09184d8502c0d641275c5a62405f5ed19bc','9550d2e49f9746aca70da19856c391badefd9662','d4e6edb0d57ab5ae86c50a4ad46766dc2d7a5029','02aa5e3f1235d204858b68b633f5f34003186bbe','a123d292ff5e8d608ede298bb871219ccfe8b215',base,head};
+t.scope('repo:L66');
 fullRefs=strcat('refs/heads/',refs);
+t.scope('repo:L67');
 v=t.run('remote_refs',['ls-remote origin ' strjoin(fullRefs,' ')],0); lines=splitlines(string(v));
+t.scope('repo:L68');
 for k=1:10, t.check(['ref_' num2str(k)],sum(lines==string([shas{k} char(9) fullRefs{k}]))==1); end
+t.scope('repo:L69');
 v=t.run('release',['show ' main ':Task/T004.md'],0);
+t.scope('repo:L70');
 t.check('release_token_exact',releaseOK(v,token,head,ms));
 end
 function ok=releaseOK(v,token,head,ms)
@@ -210,59 +253,143 @@ function ok=releaseOK(v,token,head,ms)
 sections=regexp(v,'(?m)^## ','split'); active=sections{end}; l=splitlines(string(active));
 ok=sum(l==string(['GO ONLY ' token]))==1&&sum(l==string(['OWNER_APPROVED_RUNTIME ' token]))==1&&contains(active,head)&&contains(active,ms);
 end
-function t=gitTrace(repo,writer,name,cap)
-events={}; checks={}; closed=false;
-t=struct('run',@run,'check',@check,'finish',@finish,'failure',@failure);
+function t=gitTrace(pub,repo,writer,name,cap)
+events={}; checks={}; closed=false; active='git_start'; lastCompleted=''; failedPredicate='';
+t=struct('run',@run,'check',@check,'finish',@finish,'failure',@failure,'scope',@scope);
+ function scope(key), active=key; failedPredicate=''; end
  function v=run(key,cmd,want)
+  scope([key '_safety']);
   check([key '_safe'],ischar(repo)&&isrow(repo)&&isempty(regexp(repo,'["%&|<>^!\r\n]','once'))&&ischar(cmd)&&isrow(cmd)&&isempty(regexp(cmd,'[%&|<>^!\r\n]','once')));
-  [rc,raw]=system(sprintf('git -C "%s" %s 2>&1',repo,cmd)); v=strtrim(raw);
-  b=uint8(unicode2native(raw,'UTF-8')); md=java.security.MessageDigest.getInstance('SHA-256');
+  scope([key '_system']); [rc,raw]=system(sprintf('git -C "%s" %s 2>&1',repo,cmd)); v=strtrim(raw);
+  scope([key '_output_digest']); b=uint8(unicode2native(raw,'UTF-8')); md=java.security.MessageDigest.getInstance('SHA-256');
   if ~isempty(b), md.update(typecast(b(:),'int8')); end
   digest=lower(reshape(dec2hex(typecast(md.digest(),'uint8'),2)',1,[]));
   % Only parsed hashes/known public identities, never raw stderr or task text.
-  parsed=''; if rc==want
+  scope([key '_parse']); parsed=''; if rc==want
    if ~isempty(regexp(v,'^[0-9a-f]{40}( [0-9a-f]{40})?$','once'))||strcmp(v,'false')||strcmp(v,'https://github.com/nguyenbui5701/Wheeled_Manipulator.git'), parsed=v;
    elseif startsWith(cmd,'ls-remote ')&&numel(v)<=4096&&all(~cellfun('isempty',regexp(cellstr(splitlines(string(v))),'^[0-9a-f]{40}\trefs/heads/[A-Za-z0-9/_-]+$','once'))), parsed=v;
    elseif startsWith(cmd,'ls-tree ')||startsWith(cmd,'ls-files --stage '), m=regexp(v,'^[0-9]{6} (blob )?[0-9a-f]{40}( 0)?','match','once'); if ~isempty(m), parsed=m; end
    end
   end
-  events{end+1}=struct('id',key,'command',cmd,'rc',rc,'expected_rc',want,'output_bytes',numel(b),'output_sha256',digest,'parsed',parsed,'empty',isempty(v));
+  scope([key '_record']); events{end+1}=struct('id',key,'command',cmd,'rc',rc,'expected_rc',want,'output_bytes',numel(b),'output_sha256',digest,'parsed',parsed,'empty',isempty(v));
   check([key '_rc'],rc==want);
   check([key '_output_bound'],numel(b)<=2^20);
  end
  function check(key,ok)
-  assert(numel(checks)<5000&&numel(events)<1000,'R3:GitTraceBound','Git trace row bound');
-  checks{end+1}=struct('id',key,'pass',logical(ok));
-  assert(ok,'R3:GitPredicate','%s',key);
+  scope(['predicate_record:' key]); assert(numel(checks)<5000&&numel(events)<1000,'R3:GitTraceBound','Git trace row bound');
+  checks{end+1}=struct('id',key,'pass',logical(ok)); active=['predicate:' key];
+  if ~ok, failedPredicate=key; error('R3:GitPredicate','%s',key); end
+  lastCompleted=key; scope('between_predicates');
  end
  function id=finish(pass,err)
-  assert(~closed); closed=true;
-  x=struct('schema','R3_C2_GIT_TRACE_V1','pass',pass,'error_id',err,'commands',{events},'checks',{checks});
-  assert(numel(unicode2native([jsonencode(x,'PrettyPrint',true) newline],'UTF-8'))<=cap,'R3:GitTraceBound','Git trace byte bound');
-  id=writer(name,x,cap);
+  operation=active; predicate=failedPredicate; if pass, operation=''; predicate=''; end
+  try
+   assert(~closed); closed=true;
+   x=struct('schema','R3_C2_GIT_TRACE_V2','pass',pass,'error_id',err,'failed_operation',operation,'failed_predicate',predicate,'last_completed_predicate',lastCompleted,'commands',{events},'checks',{checks});
+   assert(numel(unicode2native([jsonencode(x,'PrettyPrint',true) newline],'UTF-8'))<=cap,'R3:GitTraceBound','Git trace byte bound');
+   id=writer(name,x,cap);
+  catch W
+   W=addCause(W,MException('R3:TracePublication','%s',name)); rethrow(W)
+  end
+  try
+   assert(isequaln(readTrace(pub,id),jsondecode(jsonencode(x))),'R3:GitTraceReadback','Trace readback differs');
+  catch W
+   W=addCause(W,MException('R3:TraceValidation','%s',name)); rethrow(W)
+  end
  end
- function failure(E)
-  try, finish(false,E.identifier); catch W, fprintf(2,'GIT_PRIMARY=%s GIT_TRACE_SECONDARY=%s\n',E.identifier,W.identifier); end
+ function E=failure(E)
+  E=addCause(E,MException('R3:TraceFailure','%s',name));
+  try
+   fid=finish(false,E.identifier); E=addCause(E,MException('R3:TraceIdentity','%s|%s|%d',name,fid.sha256,fid.bytes));
+  catch W
+   E=addCause(E,MException('R3:TraceSecondary','%s',name)); E=addCause(E,W);
+   fprintf(2,'GIT_PRIMARY=%s GIT_TRACE_SECONDARY=%s\n',E.identifier,W.identifier);
+  end
  end
 end
 function assertTrace(x,head)
-assert(strcmp(x.schema,'R3_C2_GIT_TRACE_V1')&&x.pass&&isempty(x.error_id));
+assert(strcmp(x.schema,'R3_C2_GIT_TRACE_V2')&&x.pass&&isempty(x.error_id)&&isempty(x.failed_predicate)&&isempty(x.failed_operation)&&~isempty(x.last_completed_predicate));
 c=rows(x.commands); k=rows(x.checks); assert(~isempty(c)&&~isempty(k)&&numel(c)<1000&&numel(k)<5000);
 assert(all(cellfun(@(r)r.rc==r.expected_rc&&r.output_bytes<=2^20,c))&&all(cellfun(@(r)r.pass,k)));
-ids=cellfun(@(r)r.id,c,'UniformOutput',false); assert(all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','clean','detached','autocrlf','origin','remote_refs','release','tracked_paths'},ids)));
-assert(numel(c)==765&&numel(unique(ids))==765&&numel(k)==3633); % 13 repo/list commands + 193*3 + 173 base-tree
-chain={head,'081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
+ids=cellfun(@(r)r.id,c,'UniformOutput',false); assert(all(ismember({'head','parent_1','parent_2','parent_3','parent_4','parent_5','parent_6','clean','detached','autocrlf','origin','remote_refs','release','tracked_paths'},ids)));
+assert(numel(c)==766&&numel(unique(ids))==766&&numel(k)==3637); % 14 repo/list commands + 193*3 + 173 base-tree
+chain={head,'c1f519ca6d59800b4b00200b3e6180d916e40874','081b151b09b8a3d42114dcbdb08bfeddebfbb76a','b690407436a6d24928c5b69154df4a78d57620d1','f500612bc90d567fc8cd9ac90c602db432c18f21','6224c2873bf12e767a100e30796ea814fa6ab3f6','27bcc301306c739b820d8e043ab08e3ad59980da'};
 assert(strcmp(c{1}.id,'head')&&strcmp(c{1}.parsed,head));
-for j=1:5
+for j=1:6
  a=c{j+1}; assert(strcmp(a.id,sprintf('parent_%d',j))&&strcmp(a.command,['rev-list --parents -n 1 ' chain{j}])&&strcmp(a.parsed,[chain{j} ' ' chain{j+1}]));
 end
-ci=cellfun(@(r)r.id,k,'UniformOutput',false); assert(all(ismember({'head_exact','parent_1_exact','parent_2_exact','parent_3_exact','parent_4_exact','parent_5_exact','clean_exact','detached_exact','autocrlf_exact','origin_exact','release_token_exact','manifest_sha256','manifest_contract','manifest_counts','tracked_paths_exact'},ci)));
+ci=cellfun(@(r)r.id,k,'UniformOutput',false); assert(all(ismember({'head_exact','parent_1_exact','parent_2_exact','parent_3_exact','parent_4_exact','parent_5_exact','parent_6_exact','clean_exact','detached_exact','autocrlf_exact','origin_exact','release_token_exact','manifest_sha256','manifest_contract','manifest_counts','tracked_paths_exact'},ci)));
 end
 function assertHistoryTrace(x)
-assert(strcmp(x.schema,'R3_C2_HISTORY_TRACE_V1')&&x.pass&&isempty(x.first_error_id)&&isempty(x.failed_predicate));
+assert(strcmp(x.schema,'R3_C2_HISTORY_TRACE_V2')&&x.pass&&isempty(x.first_error_id)&&isempty(x.failed_predicate)&&isempty(x.failed_operation)&&~isempty(x.last_completed_predicate));
 a=rows(x.checks); assert(~isempty(a)&&numel(a)<=1200&&all(cellfun(@(v)v.pass,a)));
 ids=cellfun(@(v)v.id,a,'UniformOutput',false);
 assert(all(ismember({'Q0_sibling_role','Q0_C1_sibling_role','Q0_marker_absence','Q0_C1_marker_absence','marker_unique','Q0_C1_launcher_session_return','Q0_generated_receipt_pin','Q0_C1_generated_receipt_pin'},ids)));
+end
+function x=readTrace(pub,id)
+assert(isstruct(id)&&isscalar(id)&&ischar(id.path)&&id.bytes<=2^20&&isequaln(pub('hash',id.path),id),'R3:TraceIdentity','Trace identity mismatch');
+x=pub('readjson',id.path); assert(isequaln(pub('hash',id.path),id),'R3:TraceIdentity','Trace mutated during read');
+end
+function v=traceDisposition(pub,stage,names,E,known)
+% Caller supplied allowlist only; exception tags are exact name matches.
+% No inference that a file's existence implies predicate failure.
+v={};
+for k=1:numel(names)
+ name=names{k}; path=fullfile(stage,name);
+ failure=tagged(E,'R3:TraceFailure',name); publication=tagged(E,'R3:TracePublication',name); validation=tagged(E,'R3:TraceValidation',name); secondary=tagged(E,'R3:TraceSecondary',name);
+ row=struct('name',name,'disposition','NOT_RECORDED','identity',[],'observed_pass',[],'failure_operation','','failed_predicate','','recorded_error_id','','primary_error_id',E.identifier,'secondary_trace_failure',secondary,'inspection_error_id','');
+ if ~isfile(path)
+  if hasKnown(known,path), row.disposition='VALIDATION_FAILURE'; row.inspection_error_id='R3:ReturnedTraceMissing';
+  elseif publication||secondary, row.disposition='PUBLICATION_FAILURE'; elseif validation, row.disposition='VALIDATION_FAILURE'; elseif failure, row.disposition='PARTIAL_NOT_RECORDED'; else, continue; end
+ else
+  try
+   id=pub('hash',path); assert(strcmpi(id.path,path)&&id.bytes<=2^20); verifyKnown(known,id); x=readTrace(pub,id);
+   hist=startsWith(name,'history_trace_');
+   if hist
+    assert(strcmp(x.schema,'R3_C2_HISTORY_TRACE_V2')); err=x.first_error_id;
+   else
+    assert(strcmp(x.schema,'R3_C2_GIT_TRACE_V2')); err=x.error_id;
+   end
+   assert(islogical(x.pass)&&isscalar(x.pass)&&ischar(err)&&ischar(x.failed_operation)&&ischar(x.failed_predicate)&&ischar(x.last_completed_predicate));
+   ck=rows(x.checks);
+   assert(all(cellfun(@(a)isstruct(a)&&isscalar(a)&&islogical(a.pass)&&isscalar(a.pass)&&ischar(a.id),ck)));
+   if x.pass
+    assert(isempty(err)&&isempty(x.failed_operation)&&isempty(x.failed_predicate)&&~isempty(ck)&&all(cellfun(@(a)a.pass,ck)));
+   else
+    assert(~isempty(x.failed_operation));
+    % If a false predicate row exists, it must be the named failed predicate.
+    bad=ck(cellfun(@(a)~a.pass,ck)); assert(isempty(bad)||(numel(bad)==1&&strcmp(bad{1}.id,x.failed_predicate)));
+   end
+   bound=tagged(E,'R3:TraceIdentity',sprintf('%s|%s|%d',name,id.sha256,id.bytes));
+   row.identity=id; row.observed_pass=x.pass; row.recorded_error_id=err; row.failure_operation=x.failed_operation; row.failed_predicate=x.failed_predicate;
+   if validation, row.disposition='VALIDATION_FAILURE';
+   elseif publication, row.disposition='PUBLICATION_FAILURE';
+   elseif x.pass&&failure, row.disposition='VALIDATION_FAILURE'; row.inspection_error_id='R3:TraceFailureContentMismatch';
+   elseif x.pass, row.disposition='PASS';
+   elseif failure&&bound&&strcmp(err,E.identifier), row.disposition='FAILED';
+   elseif secondary, row.disposition='PUBLICATION_FAILURE';
+   else, row.disposition='PARTIAL_UNATTRIBUTED';
+   end
+  catch W
+   row.disposition='VALIDATION_FAILURE'; row.inspection_error_id=W.identifier;
+  end
+ end
+ v{end+1}=row;
+end
+end
+function ok=hasKnown(known,path)
+ok=false; for k=1:numel(known), a=known{k}; if isstruct(a)&&isscalar(a)&&isfield(a,'path')&&ischar(a.path)&&strcmpi(a.path,path), ok=true; return; end; end
+end
+function verifyKnown(known,id)
+% Compare already returned links when present; do not manufacture a link for
+% a subtrace whose producer threw before returning it.
+for k=1:numel(known)
+ a=known{k}; if isstruct(a)&&isscalar(a)&&isfield(a,'path')&&ischar(a.path)&&strcmpi(a.path,id.path), assert(isequaln(a,id),'R3:TraceIdentity','Returned trace changed'); end
+end
+end
+function ok=tagged(E,id,name)
+ok=strcmp(E.identifier,id)&&strcmp(E.message,name);
+for k=1:numel(E.cause), if tagged(E.cause{k},id,name), ok=true; return; end; end
 end
 function b=readMember(z,e,n)
 assert(n>=0&&n<=64*2^20); ch=java.nio.channels.Channels.newChannel(z.getInputStream(e)); own=onCleanup(@()ch.close());
